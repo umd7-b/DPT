@@ -1,0 +1,43 @@
+{
+  "pages_reviewed": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60],
+  "method": "Viewed each individual PNG through view_image at the supplied 685x969 render (1.15 scale), not only extracted text or a contact sheet. Inspected formulas, full-width tables, repeated headers, images/captions, headings and page footers.",
+  "page_findings": [
+    {"page":41,"finding":"External-query flow diagram is complete, readable, and correctly labelled as a principle diagram. Caption remains attached. Table4.1 starts with its caption/header and first data row, without clipping."},
+    {"page":42,"finding":"Table4.1 continuation repeats the header. All14module rows finish within the page. Long code identifiers wrap inside cells but do not overlap adjacent cells or extend beyond the table."},
+    {"page":43,"finding":"Section4.3 heading and prose are readable. Component-distance, median and fusion equations are visible; calibration table4.2 has complete borders and values. Long Chi-square line is close to the right text margin but remains on the page."},
+    {"page":44,"finding":"Section4.4 begins with supporting prose. Query/candidate photos preserve proportions, filenames and caption. Table4.3 starts cleanly; no heading is stranded."},
+    {"page":45,"finding":"Table4.3 continuation repeats its header and completes the selected vector values. Histogram/vector explanations are readable. Table4.4 caption/header and first two rows appear together."},
+    {"page":46,"finding":"Confirmed right-edge clipping of the final expanded Fusion-sum equation. Table4.4 continuation, Top5 table4.5 and SQL example otherwise remain within the page. Section4.5 heading has a supporting paragraph beneath it."},
+    {"page":47,"finding":"Five-mode comparison image shows allfivequery/result rows, 25results and attached caption. Faces are clear and undistorted. Embedded tiny filename/score labels require PDF zoom but no image content is clipped. Supporting interpretation stays within margins."},
+    {"page":48,"finding":"Section4.6 heading and preprocessing/extraction explanation have no orphan or overflow. Import-page screenshot is undistorted and caption remains attached. FineUIlabels are small at print scale; the prose supplies the process detail."},
+    {"page":49,"finding":"Crop/preview and confirmed-preview screenshots both fit with their captions. Crop rectangle and query previews are clear; no figure or caption is split/cut."},
+    {"page":50,"finding":"Actual extraction-state screenshot and caption fit correctly. Large lower whitespace results from the next tall figure moving intact to the next page; this is not a blank page or an orphaned caption."},
+    {"page":51,"finding":"Completed externalTop5 screenshot and its caption fit completely. Query and five returned faces are clear. Reencoded/recropped evidence explanation and fullpixelhash wrap within the page."},
+    {"page":52,"finding":"ExternalTop5 table4.6 is complete and readable. Section4.7 heading has explanatory prose. Table4.7 caption/header and first three rows fit without clipping."},
+    {"page":53,"finding":"Table4.7 continuation repeats the header. Scientific-notation exponent in the oracle-error result wraps awkwardly across lines; remaining counts/results/source paths fit. Test-count and browser-parity explanation is readable."},
+    {"page":54,"finding":"Section4.8 and subsections4.8.1–4.8.3 are correctly nested and followed by prose. Coverage ratio and limits are readable. No headings are left alone at the page bottom."},
+    {"page":55,"finding":"Advantages/limits table4.8 fits with caption. Subsection4.8.4 has supporting prose; performance table4.9 starts with caption/header and multiple rows. No clipping."},
+    {"page":56,"finding":"Performance table4.9 continuation repeats header and includes SQLload/query measurements. Benchmark method/hardware prose wraps correctly. Subsection4.8.5 starts with supporting text; no orphan heading."},
+    {"page":57,"finding":"Limitations, future-work and conclusion headings/prose are readable. Subsection4.8.6 and4.9 each have supporting paragraphs. Longrepositoryfilenames wrap without leaving the page."},
+    {"page":58,"finding":"Conclusion continues for roughlyonequarterpage; text and page number are intact. Remaining whitespace is caused by references beginning on a separate page, not by an empty inserted page."},
+    {"page":59,"finding":"References heading and entries1–10 are intact. Longfilepaths/hashes wrap within the page. Justified path-heavy paragraphs have visible widewordspacing, but no clipping, placeholders or citationtooltokens."},
+    {"page":60,"finding":"References11–18 finish cleanly within margins. Footerpage60 is visible. No clipped finalparagraph, orphan heading or extra blank page."}
+  ],
+  "issues": [
+    {
+      "page":46,
+      "severity":"major",
+      "description":"The final expanded equation beginning D = 0.171987572717 + 0.161483556585 + 0.059932898329 + 0.144892472277 = 0.538296454408 extends beyond the physical right page edge. The final digits of the result are visibly clipped. This violates the requirement for complete readable formulas.",
+      "suggested_fix":"Split the equation into two display lines without changing numbers: one line for the four contributions, followed by a separate line D ≈ 0.538296454408. Re-render and visually recheck this page and any pagination changes."
+    },
+    {
+      "page":53,
+      "severity":"minor",
+      "description":"In Table4.7 Oracle external row, the narrow resultcell splits scientific notation 3,553×10⁻¹⁵ across lines, leaving part of the exponent on the next line.",
+      "suggested_fix":"Use compact equivalent notation 3,553e−15 in that cell, or slightly increase result-column width, while preserving the numeric value and table width. Recheck the repeated-header continuation."
+    }
+  ],
+  "all_assigned_pages_reviewed":true,
+  "document_or_pdf_edited":false,
+  "review_scope":"Initial60pagePDF; page46requiresfix before acceptance. Root is separately reviewing page46 and may record a subsequent corrected render."
+}

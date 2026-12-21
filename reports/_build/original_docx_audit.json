@@ -1,0 +1,1493 @@
+{
+  "path": "report\\Báo Cáo.docx",
+  "sha256": "a7d6229607169e294a26d09233660056b1fa0379871cf6ac807d7fef03fa1dce",
+  "blocks": [
+    {
+      "i": 0,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 1,
+      "equations": 0
+    },
+    {
+      "i": 1,
+      "tag": "p",
+      "style": null,
+      "text": "HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 2,
+      "tag": "p",
+      "style": null,
+      "text": "KHOA CÔNG NGHỆ THÔNG TIN 1",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 3,
+      "tag": "p",
+      "style": null,
+      "text": " ",
+      "drawings": 1,
+      "equations": 0
+    },
+    {
+      "i": 4,
+      "tag": "p",
+      "style": null,
+      "text": "BÁO CÁO BÀI TẬP LỚN",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 5,
+      "tag": "p",
+      "style": null,
+      "text": "MÔN HỌC: HỆ CƠ SỞ DỮ LIỆU ĐA PHƯƠNG TIỆN",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 6,
+      "tag": "p",
+      "style": null,
+      "text": "LỚP: 03    ",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 7,
+      "tag": "p",
+      "style": null,
+      "text": " NHÓM BÀI TẬP LỚN: 06",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 8,
+      "tag": "p",
+      "style": null,
+      "text": "ĐỀ TÀI",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 9,
+      "tag": "p",
+      "style": null,
+      "text": "XÂY DỰNG HỆ CƠ SỞ DỮ LIỆU LƯU TRỮVÀ TÌM KIẾM ẢNH CHÂN DUNG PHỤ NỮ",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 10,
+      "tag": "p",
+      "style": null,
+      "text": "NỘI DUNG 1 VÀ NỘI DUNG 2",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 11,
+      "tag": "p",
+      "style": null,
+      "text": "Giảng viên: Nguyễn Đình Hoá",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 12,
+      "tag": "p",
+      "style": null,
+      "text": "Sinh viên :",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 13,
+      "tag": "p",
+      "style": null,
+      "text": "Trần Nguyễn Nhật Quang            B23DCCN694 ",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 14,
+      "tag": "p",
+      "style": null,
+      "text": "Vũ Văn Huy         B23DCCN413",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 15,
+      "tag": "p",
+      "style": null,
+      "text": "Phạm Anh Tú       B23DCCN875",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 16,
+      "tag": "p",
+      "style": null,
+      "text": " ",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 17,
+      "tag": "p",
+      "style": null,
+      "text": "Hà Nội năm 2026",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 18,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 19,
+      "tag": "p",
+      "style": "Heading1",
+      "text": "MỤC LỤC",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 20,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 21,
+      "tag": "tbl",
+      "style": null,
+      "text": "YÊU CẦU ĐỀ BÀI3PHẦN 1: XÂY DỰNG BỘ DỮ LIỆU31.1. Mô tả dữ liệu31.2. Tiêu chí lựa chọn41.3. Tiền xử lý và chuẩn hóa ảnh41.4. Đặc điểm giống và khác nhau của các chân dung41.4.1. Đặc điểm giống nhau41.4.2. Đặc điểm khác nhau5PHẦN 2: XÂY DỰNG BỘ THUỘC TÍNH52.1. Nguyên tắc xây dựng bộ thuộc tính52.2. Bộ thuộc tính A: Đặc trưng hình học khuôn mặt (150 chiều)62.2.1. Định nghĩa62.2.2. Quy trình trích xuất62.2.3. Thành phần của bộ A62.2.4. Lý do lựa chọn72.2.5. Giá trị thông tin72.3. Bộ thuộc tính B: Đặc trưng hình ảnh (144 chiều)82.3.1. B1 - Histogram màu HSV của vùng da và tóc (96 chiều)82.3.2. B2 - Mô-men màu CIE-Lab (12 chiều mỗi vùng)82.3.3. B3 - Thống kê Hue vòng (12 chiều mỗi vùng)92.4. Bộ thuộc tính C: Đặc trưng kết cấu và cấu trúc biên khuôn mặt (560 chiều)92.4.1. Định nghĩa92.4.2. Quy trình trích xuất92.4.3. Thành phần của bộ C102.4.4. Lý do lựa chọn102.4.5. Giá trị thông tin102.5. Kết hợp, chuẩn hóa và tổng hợp bộ thuộc tính112.5.1. Vector đặc trưng của một ảnh112.5.2. Chuẩn hóa112.5.3. Kết hợp độ đo tương đồng122.5.4. Kết luận12",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 22,
+      "tag": "p",
+      "style": "Heading1",
+      "text": "YÊU CẦU ĐỀ BÀI",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 23,
+      "tag": "p",
+      "style": null,
+      "text": "Xây dựng hệ CSDL lưu trữ và tìm kiếm ảnh chân dung phụ nữ. Báo cáo này trình bày hai yêu cầu đầu tiên của đề bài:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 24,
+      "tag": "p",
+      "style": null,
+      "text": "Xây dựng hoặc sưu tầm bộ dữ liệu gồm ít nhất 1000 file ảnh mặt/chân dung phụ nữ. Các ảnh có cùng kích thước; mỗi ảnh chứa một khuôn mặt phụ nữ, nằm giữa ảnh, chụp thẳng; vật thể trong ảnh có tỉ lệ khung hình tương đồng giữa các ảnh (định dạng ảnh tùy chọn). Mô tả những đặc điểm giống và khác nhau của các chân dung đã thu thập.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 25,
+      "tag": "p",
+      "style": null,
+      "text": "Xây dựng một hoặc vài bộ thuộc tính để nhận diện các chân dung phụ nữ khác nhau trong bộ dữ liệu. Các bộ thuộc tính phải gồm những đặc trưng giúp tìm sự tương đồng và những đặc trưng giúp tìm sự khác biệt giữa các chân dung. Trình bày cụ thể từng loại đặc trưng cùng giá trị thông tin của chúng.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 26,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 27,
+      "tag": "p",
+      "style": "Heading1",
+      "text": "PHẦN 1: XÂY DỰNG BỘ DỮ LIỆU",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 28,
+      "tag": "p",
+      "style": "Heading2",
+      "text": "1.1. Mô tả dữ liệu",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 29,
+      "tag": "p",
+      "style": null,
+      "text": "Để phục vụ việc xây dựng và thử nghiệm hệ thống, nhóm xây dựng bộ dữ liệu chân dung phụ nữ với các đặc điểm sau:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 30,
+      "tag": "tbl",
+      "style": null,
+      "text": "Thuộc tínhGiá trịSố lượng1.438 ảnh, trong đó có 1135 người phân biệt, 303 ảnh là cảm xúc của cùng một ngườiNguồn dữ liệuBộ ảnh khuôn mặt từ bộ chuẩn CFD và HFPhương thức thu thậpDùng script Python đọc file nhãn thuộc tính, giữ lại ảnh nhãn nữ; chạy bộ phát hiện khuôn mặt để loại ảnh không đạt tiêu chíNội dungẢnh chân dung phụ nữ, chụp thẳng, một khuôn mặt, nằm giữa ảnhĐịnh dạng filePNG(chất lượng 95), không gian màu RGBKích thước256 × 256 pixel sau chuẩn hóa, tỉ lệ khung hình 1:1Cách lưu trữTên file theo mã ảnh (cfd_final_*, hf_merged_*); metadata lưu riêng trong CSDL",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 31,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 32,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 1,
+      "equations": 0
+    },
+    {
+      "i": 33,
+      "tag": "p",
+      "style": null,
+      "text": "Hình 1. Bộ ảnh mỗi người một ảnh khác nhau",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 34,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 1,
+      "equations": 0
+    },
+    {
+      "i": 35,
+      "tag": "p",
+      "style": null,
+      "text": "Hình 2. Bộ ảnh một người có nhiều cảm xúc khác nhau",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 36,
+      "tag": "p",
+      "style": "Heading2",
+      "text": "1.2. Tiêu chí lựa chọn",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 37,
+      "tag": "p",
+      "style": null,
+      "text": "Nhằm bảo đảm tính đồng nhất của dữ liệu đầu vào và giảm thiểu ảnh hưởng từ các yếu tố nhiễu trong quá trình trích xuất đặc trưng, tập dữ liệu ảnh chân dung được lựa chọn dựa trên năm tiêu chí quy chuẩn. Thứ nhất, về tính đơn nhất của đối tượng, mỗi tệp ảnh chỉ chứa duy nhất một khuôn mặt phụ nữ ở vị trí tiền cảnh, không xuất hiện khuôn mặt phụ nhằm bảo đảm tính toàn vẹn khi gán nhãn và đối sánh. Thứ hai, về tư thế và góc chụp, các ảnh được thu thập theo góc chụp chính diện, với góc xoay ngang và góc nghiêng nhỏ hơn 5° và tâm khuôn mặt được căn giữa khung hình nhằm giảm thiểu biến dạng phối cảnh. Thứ ba, về độ phân giải và độ che phủ, khuôn mặt chiếm khoảng 70% đến 90%, có trung vị là 78,6% chiều cao ảnh; các vùng đặc trưng chính như mắt, mũi và miệng không bị che khuất bởi phụ kiện, tay hoặc tóc nhằm bảo toàn thông tin cấu trúc. Thứ tư, về kích thước và tỉ lệ, toàn bộ ảnh được chuẩn hóa về độ phân giải 256 × 256 pixel với tỉ lệ khung hình 1:1, trong đó đường nối tâm hai mắt được căn chỉnh nằm trên một trục ngang cố định để đồng nhất không gian biểu diễn. Cuối cùng, tập dữ liệu duy trì tính đa dạng sinh trắc học có kiểm soát thông qua sự phân bố tự nhiên về độ tuổi (từ 18 đến 60 tuổi), sắc tộc, kiểu tóc và điều kiện chiếu sáng, đáp ứng mục tiêu phân tích tính tương đồng cũng như phân biệt giữa các cá thể trong hệ thống.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 38,
+      "tag": "p",
+      "style": "Heading2",
+      "text": "1.3. Tiền xử lý và chuẩn hóa ảnh",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 39,
+      "tag": "p",
+      "style": null,
+      "text": "Ảnh gốc có kích thước, góc chụp và vị trí khuôn mặt khác nhau, nên được đưa về cùng một khuôn chuẩn theo các bước sau:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 40,
+      "tag": "p",
+      "style": null,
+      "text": "1.Phát hiện khuôn mặt: dùng bộ phát hiện khuôn mặt để lấy khung bao quanh mặt; ảnh có 0 hoặc nhiều hơn 1 khuôn mặt bị loại.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 41,
+      "tag": "p",
+      "style": null,
+      "text": "2.Xác định điểm mốc: lấy 478 điểm mốc (MediaPipe Face Landmarker) ánh xạ về 68 điểm , trong đó có tâm hai mắt, đầu mũi và hai khóe miệng.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 42,
+      "tag": "p",
+      "style": null,
+      "text": "3.Căn chỉnh (alignment): xoay ảnh để đường nối hai mắt nằm ngang, sau đó phóng to hoặc thu nhỏ sao cho khoảng cách hai mắt có trung vị bằng 29.45% (Min 27,23% - Max 32,61%)  chiều rộng ảnh, tâm hai mắt đặt tại 40% chiều cao ảnh.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 43,
+      "tag": "p",
+      "style": null,
+      "text": "Tâm hai mắt Ceyes được tính bằng: Ceyes = (Pleft_eye + Pright_eye) / 2, trong đó Pleft_eye và Pright_eye là tọa độ của mắt trái và mắt phải.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 44,
+      "tag": "p",
+      "style": null,
+      "text": "4.Cắt và đổi kích thước: cắt vùng chân dung (đỉnh đầu đến cằm, kèm một phần tóc và vai) theo khuôn vuông rồi đưa về 256 × 256 pixel bằng nội suy bicubic.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 45,
+      "tag": "p",
+      "style": null,
+      "text": "5.Lưu trữ: ghi ảnh ra file PNG và ghi metadata (mã ảnh, đường dẫn, vị trí hai mắt) vào CSDL.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 46,
+      "tag": "p",
+      "style": "Heading2",
+      "text": "1.4. Đặc điểm giống và khác nhau của các chân dung",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 47,
+      "tag": "p",
+      "style": null,
+      "text": "Các chân dung trong bộ dữ liệu giống nhau ở bố cục và cấu trúc khuôn mặt, nhưng khác nhau ở hình dáng, màu sắc, chi tiết bề mặt và điều kiện chụp. Sự phân biệt này quyết định việc chọn thuộc tính ở Phần 2.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 48,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "1.4.1. Đặc điểm giống nhau",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 49,
+      "tag": "tbl",
+      "style": null,
+      "text": "NhómĐặc điểm chungBố cụcCùng kích thước 256 × 256, tỉ lệ 1:1; một khuôn mặt nằm giữa ảnh; hai mắt cùng nằm trên một hàng ngang ở cùng độ caoGóc chụpChụp thẳng, góc xoay nhỏ, nhìn thẳng vào ống kínhCấu trúc khuôn mặtĐủ các bộ phận theo cùng một thứ tự: hai lông mày, hai mắt, mũi, miệng, cằm; mặt có tính đối xứng tương đối qua trục dọc giữa mặtGiới tính và độ tuổiCùng là phụ nữ trưởng thành, trong độ tuổi 18-60Dữ liệu ảnhCùng không gian màu RGB, cùng định dạng PNG, cùng mức nén",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 50,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 51,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "1.4.2. Đặc điểm khác nhau",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 52,
+      "tag": "tbl",
+      "style": null,
+      "text": "NhómĐặc điểm khác biệtHình dạng khuôn mặtTỉ lệ rộng/dài, độ rộng xương hàm, độ nhọn cằm, độ cao tránBộ phận khuôn mặtHình dạng và kích thước mắt, độ cong lông mày, độ rộng mũi, độ dày môi, khoảng cách giữa các bộ phậnMàu daSắc độ và tông daTócMàu, độ dài, kiểu và độ che phủ tránMàu mắtMàu mống mắtBiểu cảmMức độ mở miệng, độ nhướn lông màyĐộ tuổiNếp nhăn, độ săn da",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 53,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 54,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 55,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 56,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 57,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 58,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 59,
+      "tag": "p",
+      "style": "Heading1",
+      "text": "PHẦN 2: XÂY DỰNG BỘ THUỘC TÍNH",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 60,
+      "tag": "p",
+      "style": "Heading2",
+      "text": "2.1. Nguyên tắc xây dựng bộ thuộc tính",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 61,
+      "tag": "p",
+      "style": null,
+      "text": "Tất cả ảnh đều là phụ nữ, chụp thẳng, cùng kích thước và đã căn chỉnh. Vì vậy, bộ thuộc tính cần mô tả được những khác biệt tinh hơn như: tỉ lệ khuôn mặt, màu da, tóc, kết cấu bề mặt và nét riêng của từng người.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 62,
+      "tag": "p",
+      "style": null,
+      "text": "Nhóm xây dựng 3 bộ thuộc tính bổ sung cho nhau, mỗi bộ nhìn khuôn mặt từ một góc độ:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 63,
+      "tag": "tbl",
+      "style": null,
+      "text": "BộTênNhìn khuôn mặt ở góc độKích thước vectorAĐặc trưng hình họcHình dạng, tỉ lệ cấu trúc và vị trí các bộ phận nhân trắc học150BĐặc trưng màu sắc vùng da và tócPhân bố màu HSV 2D, mô-men màu CIE-Lab và thống kê Hue vòng trên vùng da và vùng tóc144C (C1 + C2)Đặc trưng kết cấu và cấu trúc biênKết cấu sáng–tối cục bộ LBP theo 4 vùng giải phẫu (C1: 236 chiều) và phân bố hướng biên Root-HOG (C2: 324 chiều)560",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 64,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 65,
+      "tag": "p",
+      "style": null,
+      "text": "Mỗi đặc trưng được chọn để đáp ứng ít nhất một trong hai vai trò mà đề bài yêu cầu:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 66,
+      "tag": "p",
+      "style": null,
+      "text": "Tìm sự tương đồng: đặc trưng phải ổn định khi khuôn mặt thay đổi nhẹ về ánh sáng, biểu cảm hay kích thước, để hai ảnh có cùng nét giống nhau cho khoảng cách nhỏ. Đặc trưng này được so sánh bằng khoảng cách nhỏ hoặc độ tương đồng cosine lớn.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 67,
+      "tag": "p",
+      "style": null,
+      "text": "Tìm sự khác biệt: đặc trưng phải có độ phân tán lớn giữa các người khác nhau, để hai ảnh khác nhau cho khoảng cách lớn. Độ phân tán đo bằng độ lệch chuẩn của đặc trưng trên toàn bộ 1.438 ảnh.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 68,
+      "tag": "p",
+      "style": null,
+      "text": "Một đặc trưng tốt có phương sai giữa các người lớn và phương sai trong cùng một người nhỏ. Hai tính chất này chính là giá trị thông tin của đặc trưng và được phân tích ở các mục sau.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 69,
+      "tag": "p",
+      "style": "Heading2",
+      "text": "2.2. Bộ thuộc tính A: Đặc trưng hình học khuôn mặt (150 chiều)",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 70,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.2.1. Định nghĩa",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 71,
+      "tag": "p",
+      "style": null,
+      "text": "Đặc trưng hình học mô tả hình dạng khuôn mặt và vị trí tương đối giữa các bộ phận, dựa trên các điểm mốc trên mặt. Bộ A gồm hai phần: tọa độ điểm mốc chuẩn hóa (A1) và các tỉ lệ hình học (A2).",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 72,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.2.2. Quy trình trích xuất",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 73,
+      "tag": "p",
+      "style": null,
+      "text": "Ảnh đã căn chỉnh → phát hiện 478 điểm mốc → Ánh xạ về 68 điểm mốc → trừ tâm hai mắt → chia cho khoảng cách hai mắt → ghép thành vector.",
+      "drawings": 1,
+      "equations": 0
+    },
+    {
+      "i": 74,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 75,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 76,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 77,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 78,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 79,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 80,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 81,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 82,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 1,
+      "equations": 0
+    },
+    {
+      "i": 83,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 84,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 85,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 86,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 87,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 88,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 89,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 90,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 91,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 92,
+      "tag": "p",
+      "style": null,
+      "text": "Với điểm mốc thứ i có tọa độ p_i, tâm hai mắt c và khoảng cách hai mắt d, tọa độ chuẩn hóa là:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 93,
+      "tag": "p",
+      "style": null,
+      "text": "p'_i = (p_i − c) / d,  i = 1, ..., 68",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 94,
+      "tag": "p",
+      "style": null,
+      "text": "Phép chia cho d làm đặc trưng không phụ thuộc kích thước khuôn mặt trong ảnh.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 95,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.2.3. Thành phần của bộ A",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 96,
+      "tag": "p",
+      "style": null,
+      "text": "A1: tọa độ điểm mốc chuẩn hóa (136 chiều):  68 điểm × 2 tọa độ (x, y), mô tả toàn bộ đường viền mặt, lông mày, mắt, mũi và miệng.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 97,
+      "tag": "p",
+      "style": null,
+      "text": "A2: 14 tỉ lệ hình học (14 chiều): Mỗi tỉ lệ là một số thực (hoặc một góc tính bằng độ), tính từ điểm mốc:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 98,
+      "tag": "tbl",
+      "style": null,
+      "text": "STTTỉ lệ / gócMô tả1Rộng gò má / cao mặtPhân biệt mặt rộng, tròn với mặt dài, thon2Khoảng cách hai mắt / cao mặtMô tả độ tách tương đối của hai mắt3Bề ngang mắt trái / khoảng cách hai mắtMô tả kích thước tương đối mắt trái4Bề ngang mắt phải / khoảng cách hai mắtMô tả kích thước tương đối mắt phải5Độ mở mi mắt tráiPhân biệt mắt mở lớn hoặc hẹp; nhạy với chớp mắt6Độ mở mi mắt phảiTương tự cho mắt phải; hỗ trợ xem bất đối xứng7Rộng cánh mũi / khoảng cách hai mắtMũi rộng hay hẹp so với phần giữa khuôn mặt8Rộng miệng / khoảng cách hai mắtMiệng rộng hay nhỏ theo thang mặt9Độ mở môi / khoảng cách hai mắtMiệng đóng, hé hoặc mở; nhạy với biểu cảm10Khoảng cách trung điểm mắt–mũi / khoảng cách hai mắtVị trí dọc của mũi11Khoảng cách trung điểm mắt–khóe miệng / khoảng cách hai mắtQuan hệ dọc giữa nửa trên và nửa dưới mặt12Khoảng cách chóp mũi–đáy cằm / cao mặtChiều dài phần dưới khuôn mặt13Rộng xương hàm / cao mặtMô tả hàm vuông, rộng hoặc thuôn14Góc xương hàm tại cằmMô tả cằm nhọn hay tròn; chuẩn hóa về miền thống nhất",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 99,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 100,
+      "tag": "p",
+      "style": null,
+      "text": "Công thức tính khoảng cách Euclid giữa hai điểm mốc pi = (xi, yi) và pj = (xj, yj):",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 101,
+      "tag": "p",
+      "style": null,
+      "text": "d( pi, pj ) = √[ ( xi − xj )2 + ( yi − yj )2 ]",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 102,
+      "tag": "p",
+      "style": null,
+      "text": "Công thức tính góc xương hàm tại cằm tạo bởi đỉnh cằm pchin và hai điểm góc hàm trái/phải pjaw_L, pjaw_R thông qua hai vector u = pjaw_L − pchin và v = pjaw_R − pchin:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 103,
+      "tag": "p",
+      "style": null,
+      "text": "θchin = arccos(  (u · v)  /  (‖ u ‖ · ‖ v ‖)  )",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 104,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 105,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.2.4. Lý do lựa chọn",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 106,
+      "tag": "p",
+      "style": null,
+      "text": "Bộ đặc trưng hình học được lựa chọn dựa trên nền tảng nhân trắc học khuôn mặt kết hợp kỹ thuật định vị điểm mốc hiện đại. Việc chọn 68 điểm mốc giải phẫu chuẩn thay vì đưa toàn bộ 478 điểm của MediaPipe vào vector giúp giảm sự dư thừa dữ liệu và làm cho cấu trúc vector dễ giải thích hơn. Hơn nữa, việc kết hợp cả tọa độ điểm mốc chuẩn hóa (136 chiều) lẫn các tỉ lệ và góc nhân trắc tổng hợp (14 chiều) giúp mô tả trực tiếp hình thái học khuôn mặt mà không bị sai lệch bởi phép tịnh tiến hay tỉ lệ phóng đại.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 107,
+      "tag": "p",
+      "style": null,
+      "text": "Bên cạnh đó, mỗi chiều của Bộ A được chuẩn hóa Z-score theo thống kê (μ_j, σ_j) của tập ảnh kho và đối sánh bằng khoảng cách Euclid, giúp tối ưu hóa dung lượng lưu trữ và tốc độ truy vấn. Đặc biệt, bộ thuộc tính này giữ được tính ổn định cao khi ảnh thay đổi màu sắc hoặc độ sáng môi trường.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 108,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.2.5. Giá trị thông tin",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 109,
+      "tag": "p",
+      "style": null,
+      "text": "Về khả năng tìm kiếm sự tương đồng, bộ đặc trưng A nhận ra các ảnh có cùng dạng mặt, vị trí tương đối giữa mắt–mũi–miệng và đường viền hàm tương tự nhau. Khi hai ảnh có hình thái khuôn mặt tương đồng, khoảng cách Euclid giữa hai vector hình học đã chuẩn hóa sẽ nhỏ; đồng thời đặc trưng này tương đối bền vững trước sự thay đổi của màu da, màu tóc và độ sáng.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 110,
+      "tag": "p",
+      "style": null,
+      "text": "Về khả năng tìm kiếm sự khác biệt, các tỉ lệ và góc nhân trắc giúp phân tách rõ rệt các dạng hình thái khuôn mặt khác nhau trên tập 1.438 ảnh, chẳng hạn như phân biệt mặt dài với mặt tròn, cằm nhọn với cằm tròn, xương hàm rộng với hàm thuôn hẹp, hay mắt gần nhau với mắt xa nhau.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 111,
+      "tag": "p",
+      "style": null,
+      "text": "Tuy nhiên, bộ đặc trưng A cũng có hạn chế nhất định: các điểm mốc vùng môi, độ mở mắt và vị trí má sẽ thay đổi khi nhân vật cười hoặc biểu cảm, cũng như phụ thuộc trực tiếp vào độ chính xác của bộ phát hiện landmark. Do đó, Bộ A không được xem là bằng chứng định danh tuyệt đối mà đóng vai trò là một nhóm thông tin hình thái cốt lõi kết hợp cùng Bộ B và Bộ C.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 112,
+      "tag": "p",
+      "style": "Heading2",
+      "text": "2.3. Bộ thuộc tính B: Đặc trưng hình ảnh (144 chiều)",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 113,
+      "tag": "p",
+      "style": null,
+      "text": "Bộ thuộc tính B mô tả phân bố màu sắc của hai vùng giải phẫu tách biệt: vùng da và vùng tóc. Mỗi vùng được trích xuất 3 nhóm đặc trưng màu sắc tạo thành vector 72 chiều; ghép hai vùng da và tóc thu được tổng kích thước 144 chiều (72 × 2 = 144):",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 114,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 115,
+      "tag": "tbl",
+      "style": null,
+      "text": "MãĐặc trưngSố chiều một vùngSố chiều hai vùng (Da + Tóc)B1Histogram màu HSV hai chiều (12 Hue × 4 Saturation)4896B2Mô-men màu CIE-Lab (Mean, Std, Skewness, Kurtosis trên 3 kênh L*, a*, b*)1224B3Thống kê Hue vòng (Histogram 10 bin Hue + Circular Mean + Circular Std)1224",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 116,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 117,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.3.1. B1 - Histogram màu HSV của vùng da và tóc (96 chiều)",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 118,
+      "tag": "p",
+      "style": null,
+      "text": "Trên từng vùng quan tâm hợp lệ (vùng da và vùng tóc), ảnh RGB được chuyển đổi sang không gian màu HSV, trong đó Hue (H) biểu diễn sắc màu, Saturation (S) biểu diễn độ bão hòa và Value (V) biểu diễn độ sáng. Hệ thống xây dựng histogram hai chiều trên hai kênh H và S với 12 khoảng Hue và 4 khoảng Saturation, tạo thành 48 bin (12 × 4 = 48 chiều) cho mỗi vùng. Histogram sau đó được chuẩn hóa L1 để tổng 48 phần tử bằng 1, giúp biểu diễn tỉ lệ phân bố màu thay vì số điểm ảnh tuyệt đối và so sánh được các vùng có diện tích hơi khác nhau.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 119,
+      "tag": "p",
+      "style": null,
+      "text": "Giá trị thông tin của histogram HSV 2D nằm ở việc tách sắc màu và độ bão hòa khỏi kênh độ sáng V, giúp mô tả phổ màu da và màu tóc ổn định hơn so với không gian RGB truyền thống. Dù vẫn chịu ảnh hưởng nhất định từ cân bằng trắng hoặc bóng đổ, thành phần này nắm bắt tốt sự tương đồng về tông màu chủ đạo cũng như sự khác biệt về độ rực màu giữa các chân dung.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 120,
+      "tag": "p",
+      "style": null,
+      "text": "Công thức chuẩn hóa L1 cho vector histogram h = (h_1, h_2, ..., h_K) với K = 48 bin:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 121,
+      "tag": "p",
+      "style": null,
+      "text": "h'_k = h_k / ∑i=1..K h_i,  k = 1, ..., K",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 122,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.3.2. B2 - Mô-men màu CIE-Lab (12 chiều mỗi vùng)",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 123,
+      "tag": "p",
+      "style": null,
+      "text": "Không gian màu CIE-Lab được thiết kế gần với cảm nhận thị giác của con người, bao gồm kênh độ sáng cảm nhận L*, trục lục–đỏ a* và trục lam–vàng b*. Với mỗi kênh trong 3 kênh (L*, a*, b*) trên từng vùng (da và tóc), hệ thống tính 4 đại lượng thống kê (mô-men màu): trung bình (μ - biểu diễn mức màu trung tâm), độ lệch chuẩn (σ - biểu diễn độ phân tán), độ lệch (skewness - biểu diễn tính bất đối xứng của phân bố) và độ nhọn (kurtosis - biểu diễn mức tập trung và đuôi phân bố), tạo thành 4 × 3 = 12 chiều mỗi vùng.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 124,
+      "tag": "p",
+      "style": null,
+      "text": "Giá trị thông tin của mô-men màu CIE-Lab: trong khi giá trị trung bình μ phản ánh tông màu chung giúp tìm các ảnh có cùng sắc độ da hoặc tóc, thì độ lệch chuẩn σ, skewness và kurtosis lại định lượng mức độ đồng nhất, sự xuất hiện của các vùng bóng sáng và cấu trúc phân bố màu sâu bên trong vùng mà chỉ riêng giá trị trung bình không thể hiện được.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 125,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.3.3. B3 - Thống kê Hue vòng (12 chiều mỗi vùng)",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 126,
+      "tag": "p",
+      "style": null,
+      "text": "Do kênh sắc độ Hue là đại lượng tuần hoàn (các giá trị ở đầu và cuối vòng màu gần nhau về mặt thị giác dù giá trị số cách xa nhau), việc chỉ dùng trung bình số học thông thường sẽ gây sai lệch. Do đó, hệ thống trích xuất 12 chiều thống kê Hue vòng cho mỗi vùng, bao gồm: một histogram 10 bin trên kênh Hue (miền OpenCV từ 0 đến 180, chuẩn hóa L1) cùng 2 đại lượng thống kê tuần hoàn là Trung bình vòng (Circular Mean) và Độ lệch chuẩn vòng (Circular Standard Deviation) được tính thông qua phép chiếu góc φ_i = 2π·h_i / 180 lên đường tròn lượng giác và chuẩn hóa về miền [0, 1].",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 127,
+      "tag": "p",
+      "style": null,
+      "text": "Thành phần Hue vòng bổ sung chặt chẽ cho histogram HSV 2D nhờ cách lượng tử hóa chi tiết hơn trên trục sắc màu (10 bin) kết hợp cùng tâm và độ phân tán tuần hoàn chính xác. Khi ghép toàn bộ các thành phần của hai vùng da và tóc (chuẩn hóa L1 cho các histogram và chuẩn hóa theo thống kê kho cho các mô-men) rồi chuẩn hóa Z-score theo từng chiều bằng tham số của kho ảnh trước tính khoảng cách Euclid trên 144 chiều, Bộ B giúp tìm kiếm hiệu quả các ảnh có tông da, mức bão hòa và màu tóc tương đồng, đồng thời phân biệt rõ các phân bố màu khác nhau ngay cả khi hình học khuôn mặt gần giống nhau.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 128,
+      "tag": "p",
+      "style": "Heading2",
+      "text": "2.4. Bộ thuộc tính C: Đặc trưng kết cấu và cấu trúc biên khuôn mặt (560 chiều)",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 129,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.4.1. Định nghĩa",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 130,
+      "tag": "p",
+      "style": null,
+      "text": "Bên cạnh hình học nhân trắc (Bộ A) và phân bố màu sắc (Bộ B), bề mặt khuôn mặt còn chứa lượng lớn thông tin vi mô và cấu trúc biên đặc trưng như độ mịn hay chi tiết tần số cao của da, nếp nhăn vùng trán, khóe mắt, rãnh mũi–má, cũng như hướng và cường độ đường biên tại lông mày, mí mắt, sống mũi, bờ môi và đường hàm. Bộ thuộc tính C được thiết kế để lượng hóa toàn diện các đặc tính này thông qua sự kết hợp của hai thành phần bổ trợ nhau: Bộ C1 – Kết cấu Local Binary Pattern (LBP) theo vùng giải phẫu (236 chiều) và Bộ C2 – Cấu trúc hướng biên Root-HOG (324 chiều), tạo nên vector tổng hợp gồm 560 chiều.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 131,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.4.2. Quy trình trích xuất",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 132,
+      "tag": "p",
+      "style": null,
+      "text": "Quy trình trích xuất bộ đặc trưng C được thực hiện đồng bộ trên ảnh chân dung đã căn chỉnh thông qua hai nhánh xử lý C1 và C2:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 133,
+      "tag": "p",
+      "style": null,
+      "text": "1. Nhánh trích xuất đặc trưng kết cấu cục bộ LBP theo vùng (Bộ C1 - 236 chiều):",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 134,
+      "tag": "p",
+      "style": null,
+      "text": "- Bước 1 (Chia 4 vùng giải phẫu theo điểm mốc): Dựa trên các điểm mốc khuôn mặt, hệ thống phân chia khuôn mặt thành 4 vùng giải phẫu độc lập: (1) Trán và vùng lông mày; (2) Má trái; (3) Má phải; (4) Mũi và miệng. Việc chia vùng theo landmark giúp các vùng tính toán bám sát cấu trúc giải phẫu và giữ lại thông tin vị trí không gian của kết cấu.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 135,
+      "tag": "p",
+      "style": null,
+      "text": "- Bước 2 (Tính mã LBP8,2): Trên kênh mức xám, với mỗi điểm ảnh trung tâm có mức xám g_c, hệ thống lấy P = 8 điểm lân cận trên đường tròn bán kính R = 2 và tính mã nhị phân cục bộ theo công thức:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 136,
+      "tag": "p",
+      "style": null,
+      "text": "LBP8,2 = ∑p=0..7 s(g_p − g_c)·2p, trong đó s(x) = 1 nếu x ≥ 0 và s(x) = 0 nếu x < 0.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 137,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 138,
+      "tag": "p",
+      "style": null,
+      "text": "- Bước 3 (Ánh xạ mẫu uniform 59 bin và chuẩn hóa): Hệ thống sử dụng biến thể uniform không bất biến quay. Một chuỗi 8 bit vòng được gọi là uniform khi có tối đa 2 lần chuyển bit 0↔1, gồm: 2 mẫu không chuyển bit, 8 × 7 = 56 mẫu có đúng 2 lần chuyển bit (tổng cộng 58 mẫu uniform riêng biệt) và 1 bin gom tất cả các mẫu không uniform, tạo thành đúng 58 + 1 = 59 bin. Mỗi vùng trong 4 vùng giải phẫu tạo ra một histogram 59 bin chuẩn hóa L1, ghép theo thứ tự cố định thu được vector C1 có 4 × 59 = 236 chiều.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 139,
+      "tag": "p",
+      "style": null,
+      "text": "2. Nhánh trích xuất đặc trưng cấu trúc hướng biên Root-HOG (Bộ C2 - 324 chiều):",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 140,
+      "tag": "p",
+      "style": null,
+      "text": "- Bước 1 (Xác định ROI và lưới cell): Hệ thống trích xuất khung ROI khuôn mặt có kích thước cố định rộng 160 × cao 192 pixel và chia thành lưới 4 × 4 cell; mỗi cell có kích thước rộng 160 / 4 = 40 pixel và cao 192 / 4 = 48 pixel.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 141,
+      "tag": "p",
+      "style": null,
+      "text": "- Bước 2 (Tính gradient và histogram hướng tại mỗi cell): Tại mỗi điểm ảnh, tính đạo hàm theo phương ngang và dọc: G_x = I(x+1, y) − I(x−1, y) và G_y = I(x, y+1) − I(x, y−1). Từ đó xác định độ lớn m = √(G_x2 + G_y2) và hướng θ = atan2(G_y, G_x) quy về miền không dấu [0°, 180°]. Mỗi cell tích lũy độ lớn m vào histogram gồm 9 bin hướng.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 142,
+      "tag": "p",
+      "style": null,
+      "text": "- Bước 3 (Tạo block và chuẩn hóa Root-HOG): Các cell được gom thành các block kích thước 2 × 2 cell trượt theo bước 1 cell. Trên lưới 4 × 4 cell có (4 − 2 + 1) × (4 − 2 + 1) = 3 × 3 = 9 block; mỗi block chứa 2 × 2 × 9 = 36 giá trị, tạo nên tổng cộng 9 × 36 = 324 chiều. Để giảm sự thống trị của một số biên quá mạnh và tăng vai trò của các cấu trúc biên mảnh, histogram trong block được biến đổi căn bậc hai kiểu Root: h'_i = √(h_i / (∑_j h_j + ε)), sau đó toàn bộ vector 324 chiều được chuẩn hóa L2 để tạo thành vector C2.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 143,
+      "tag": "p",
+      "style": null,
+      "text": "Công thức khoảng cách Chi-square giữa hai vector histogram LBP h_1 và h_2 có K = 236 chiều:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 144,
+      "tag": "p",
+      "style": null,
+      "text": "d(h_1, h_2) = 0.5 · ∑k=1..K [ (h_1,k − h_2,k)2 / (h_1,k + h_2,k + ε) ]",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 145,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.4.3. Thành phần của bộ C",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 146,
+      "tag": "p",
+      "style": null,
+      "text": "Bộ đặc trưng C được cấu trúc thành hai thành phần bổ sung chặt chẽ cho nhau ở hai cấp độ không gian (vi mô cục bộ và cấu trúc biên vùng) với tổng kích thước 560 chiều:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 147,
+      "tag": "tbl",
+      "style": null,
+      "text": "NhómTên đặc trưng thành phầnPhương pháp tính / Phạm vi biểu diễnSố chiềuC1Kết cấu LBP theo vùng giải phẫuHistogram LBP8,2 mẫu uniform (nri_uniform, 59 bin chuẩn hóa L1) tính trên 4 vùng giải phẫu: (1) Trán và lông mày, (2) Má trái, (3) Má phải, (4) Mũi và miệng236 chiều (4 vùng × 59 bin)C2Cấu trúc hướng biên Root-HOGHistogram 9 hướng gradient không dấu [0°, 180°] trên ROI 160 × 192 pixel (lưới 4 × 4 cell cỡ 40 × 48, 9 block cỡ 2 × 2 cell), chuẩn hóa căn bậc hai Root-HOG và chuẩn hóa L2 toàn vector324 chiều (9 block × 36 giá trị)",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 148,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.4.4. Lý do lựa chọn",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 149,
+      "tag": "p",
+      "style": null,
+      "text": "Việc kết hợp đồng thời LBP theo vùng (C1) và Root-HOG (C2) trong Bộ thuộc tính C mang lại cơ sở khoa học vững chắc nhờ tính bổ khuyết giữa hai phương pháp mô tả bề mặt và hình thái biên:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 150,
+      "tag": "p",
+      "style": null,
+      "text": "Thứ nhất, LBP (C1) nhấn mạnh mối quan hệ sáng–tối cục bộ giữa điểm ảnh trung tâm và các điểm lân cận, qua đó phản ánh tốt kết cấu vi mô như vùng da mịn, lỗ chân lông, nếp gấp, rìa lông mày hay bờ môi. Do chỉ phụ thuộc vào dấu của hiệu mức xám s(g_p − g_c), mã LBP bền vững hơn giá trị mức xám thô trước các biến đổi độ sáng đơn điệu. Việc chia theo 4 vùng giải phẫu dựa trên landmark giúp hệ thống phân biệt rõ kết cấu xuất hiện ở trán với kết cấu ở má hoặc vùng mũi–miệng.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 151,
+      "tag": "p",
+      "style": null,
+      "text": "Thứ hai, Root-HOG (C2) bổ sung cho LBP bằng cách mô tả phân bố hướng và cường độ biên ở phạm vi không gian lớn hơn (từng cell 40 × 48 pixel và block 2 × 2 cell trên ROI 160 × 192). Trong khi LBP không nắm bắt trực tiếp hướng đường bao liên tục, HOG lại mô tả rất tốt hình dạng đường viền hàm, độ cong lông mày, mí mắt, hai bên sống mũi và khuôn miệng. Phép chuẩn hóa Root-HOG (lấy căn bậc hai chuẩn L1 rồi chuẩn hóa L2) giúp làm dịu ảnh hưởng của các biên gắt hoặc bóng đổ cục bộ, làm tăng khả năng phân biệt cấu trúc khuôn mặt.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 152,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.4.5. Giá trị thông tin",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 153,
+      "tag": "p",
+      "style": null,
+      "text": "Đối với thành phần C1 (LBP - 236 chiều), giá trị thông tin được thể hiện qua khả năng phân tích kết cấu bề mặt vi mô ở cả hai khía cạnh tương đồng và khác biệt. Về khả năng tìm sự tương đồng, các khuôn mặt có cấu trúc bề mặt vi mô tương đồng ở trán, hai má và vùng mũi–miệng sẽ tạo ra phân bố tần suất 59 bin LBP gần nhau, dẫn đến khoảng cách đạt giá trị nhỏ, đồng thời duy trì tính ổn định tốt khi độ sáng thay đổi đơn điệu. Về khả năng tìm sự khác biệt, sự khác nhau về độ mịn của da, mức độ nếp nhăn vùng trán, khóe mắt, rãnh mũi–má cũng như mật độ chi tiết quanh lông mày và môi sẽ làm thay đổi rõ rệt phân bố histogram tại các bin tần suất nhỏ. Mặc dù vậy, thành phần này vẫn tồn tại hạn chế nhất định khi nhạy với nhiễu ảnh, thao tác làm sắc nét quá mức, sự chênh lệch độ phân giải (ảnh mờ so với ảnh quá nét) và không trực tiếp đo khoảng cách hình học toàn cục.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 154,
+      "tag": "p",
+      "style": null,
+      "text": "Tương tự, đối với thành phần C2 (Root-HOG - 324 chiều), giá trị thông tin được phản ánh qua việc lượng hóa cấu trúc hướng biên. Về khả năng tìm sự tương đồng, các chân dung có cấu trúc đường hàm, dáng lông mày, mí mắt, sống mũi và viền môi tương tự nhau sẽ tạo ra phân bố hướng gradient tương đồng tại các block tương ứng, giúp khoảng cách đạt giá trị nhỏ. Về khả năng tìm sự khác biệt, sự khác biệt về độ góc cạnh hay bầu tròn của xương hàm, độ cong của lông mày và hình dáng các bộ phận làm biến đổi trực tiếp histogram 9 hướng tại từng block trong 9 block không gian, giúp phân tách tốt các khuôn mặt có cấu trúc biên khác nhau. Tuy nhiên, hạn chế của HOG là nhạy với sai lệch căn chỉnh, thay đổi biểu cảm (làm biến đổi biên môi và má), tóc che phủ mặt hoặc các đường biên giả do bóng đổ gắt tạo ra.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 155,
+      "tag": "p",
+      "style": "Heading2",
+      "text": "2.5. Kết hợp, chuẩn hóa và tổng hợp bộ thuộc tính",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 156,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.5.1. Vector đặc trưng của một ảnh",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 157,
+      "tag": "p",
+      "style": null,
+      "text": "Mỗi ảnh được biểu diễn bằng bốn vector ứng với ba bộ thuộc tính, lưu thành ba cột riêng trong CSDL để có thể so sánh từng bộ hoặc kết hợp cả ba:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 158,
+      "tag": "tbl",
+      "style": null,
+      "text": "VectorGồmSố chiềuBộ A136 (toạ độ 68) + 14 (tỉ lệ trắc học)150Bộ B2 vùng Da & Tóc × (48 HSV 2D + 12 CIE-Lab + 12 Hue vòng)144Bộ C14 vùng giải phẫu × 59 bin LBP (nri_uniform)236Bộ C29 block (2 × 2 cell) × 36 giá trị hướng gradient (Root-HOG)324",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 159,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 160,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.5.2. Chuẩn hóa",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 161,
+      "tag": "p",
+      "style": null,
+      "text": "Quá trình chuẩn hóa được thực hiện ở hai cấp độ: chuẩn hóa nội bộ từng vector đặc trưng và chuẩn hóa khoảng cách giữa các bộ thuộc tính trước khi kết hợp:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 162,
+      "tag": "p",
+      "style": null,
+      "text": "Chuẩn hóa ở cấp độ vector đặc trưng:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 163,
+      "tag": "p",
+      "style": null,
+      "text": "Bộ A: Do các tọa độ và tỉ lệ nhân trắc có độ phân tán khác nhau, từng chiều j của Bộ A được chuẩn hóa Z-score trên tập ảnh kho: z_j = (x_j − μ_j) / (σ_j + ε). Ảnh truy vấn sử dụng lại đúng bộ tham số (μ_j, σ_j) đã lưu của kho.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 164,
+      "tag": "p",
+      "style": null,
+      "text": "Bộ B: Các lược đồ phân bố màu (HSV 2D 48 bin và Hue 10 bin) được chuẩn hóa L1 để tổng tần suất bằng 1; các thống kê vòng được đưa về miền [0, 1] và các mô-men màu CIE-Lab được chuẩn hóa theo thống kê của kho dữ liệu trước khi ghép nối.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 165,
+      "tag": "p",
+      "style": null,
+      "text": "Bộ C1 và C2: Mỗi histogram 59 bin của 4 vùng trong Bộ C1 được chuẩn hóa L1 độc lập; các block trong Bộ C2 được chuẩn hóa căn bậc hai kiểu Root-HOG và chuẩn hóa L2 trên toàn bộ vector 324 chiều.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 166,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 167,
+      "tag": "p",
+      "style": null,
+      "text": "Chuẩn hóa khoảng cách giữa các bộ bằng trung vị (Median Normalization):",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 168,
+      "tag": "p",
+      "style": null,
+      "text": "Các khoảng cách thành phần dA, dB, dC1, dC2 được tính bằng các độ đo khác nhau (Euclid cho A, B, C2 và Chi-square cho C1) trên các không gian có số chiều khác nhau nên không cùng thang đo và không thể cộng trực tiếp giá trị thô. Với mỗi bộ k ∈ {A, B, C1, C2}, hệ thống tính trung vị khoảng cách trên một tập cặp ảnh đại diện từ kho dữ liệu:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 169,
+      "tag": "p",
+      "style": null,
+      "text": "m_k = median { d_k(i, j) }",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 170,
+      "tag": "p",
+      "style": null,
+      "text": "Khoảng cách của từng bộ sau đó được chuẩn hóa bằng cách chia cho giá trị trung vị tương ứng:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 171,
+      "tag": "p",
+      "style": null,
+      "text": "d̃_k(Q, I) = d_k(Q, I) / (m_k + ε)",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 172,
+      "tag": "p",
+      "style": null,
+      "text": "Việc sử dụng trung vị (median) thay cho trung bình giúp phép chuẩn hóa bền vững, ít bị lệch bởi một số cặp ảnh có khoảng cách cực đoan. Sau bước này, mức khoảng cách điển hình của cả bốn thành phần đều dao động quanh giá trị 1, giúp các trọng số kết hợp phản ánh đúng tầm quan trọng tương đối của từng bộ.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 173,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.5.3. Kết hợp độ đo tương đồng",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 174,
+      "tag": "p",
+      "style": null,
+      "text": "Khoảng cách tổng hợp D(Q, I) giữa ảnh truy vấn Q và ảnh trong kho I được xác định bằng tổng có trọng số của bốn khoảng cách thành phần đã chuẩn hóa trung vị:",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 175,
+      "tag": "p",
+      "style": null,
+      "text": "D(Q, I) = wA·d̃A + wB·d̃B + wC1·d̃C1 + wC2·d̃C2,    với wA + wB + wC1 + wC2 = 1,   w_k ≥ 0",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 176,
+      "tag": "p",
+      "style": null,
+      "text": "Ảnh trong kho có giá trị D(Q, I) càng nhỏ thì càng tương đồng với ảnh truy vấn Q; kết quả tìm kiếm được sắp xếp theo thứ tự D(Q, I) tăng dần để trích xuất các chân dung giống nhất. Hệ thống lưu giữ đồng thời cả khoảng cách tổng hợp D lẫn bốn khoảng cách thành phần (d̃A, d̃B, d̃C1, d̃C2) nhằm giải thích rõ hai ảnh giống hoặc khác nhau ở tiêu chí nào (hình học, màu sắc, kết cấu cục bộ hay hướng biên).",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 177,
+      "tag": "p",
+      "style": "Heading3",
+      "text": "2.5.4. Kết luận",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 178,
+      "tag": "p",
+      "style": null,
+      "text": "Bộ thuộc tính 854 chiều được thiết kế và mô tả chân dung phụ nữ ở bốn góc độ bổ sung chặt chẽ cho nhau: Bộ A (150 chiều) nắm giữ hình thái học và tỉ lệ nhân trắc của khuôn mặt; Bộ B (144 chiều) biểu diễn phân bố màu sắc vùng da và màu tóc; Bộ C1 (236 chiều) mô tả kết cấu sáng–tối cục bộ theo bốn vùng giải phẫu; và Bộ C2 (324 chiều) lượng hóa cấu trúc hướng biên của các bộ phận và đường bao khuôn mặt. Việc chuẩn hóa riêng từng bộ, cùng phương pháp chuẩn hóa khoảng cách theo trung vị giúp các nhóm thông tin không lấn át nhau và cung cấp nền tảng dữ liệu đầu vào cho hệ cơ sở dữ liệu lưu trữ và tìm kiếm ảnh chân dung phụ nữ.",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 179,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 180,
+      "tag": "p",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    },
+    {
+      "i": 181,
+      "tag": "sectPr",
+      "style": null,
+      "text": "",
+      "drawings": 0,
+      "equations": 0
+    }
+  ],
+  "media": [
+    [
+      "word/media/image2.png",
+      249032
+    ],
+    [
+      "word/media/image3.png",
+      68550
+    ],
+    [
+      "word/media/image1.png",
+      102950
+    ],
+    [
+      "word/media/image5.png",
+      2569201
+    ],
+    [
+      "word/media/image4.png",
+      158917
+    ],
+    [
+      "word/media/image6.png",
+      2325586
+    ]
+  ],
+  "sections": [
+    "<ns0:sectPr xmlns:ns0=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><ns0:pgSz ns0:h=\"16834\" ns0:w=\"11909\" ns0:orient=\"portrait\" /><ns0:pgMar ns0:bottom=\"1138\" ns0:top=\"1138\" ns0:left=\"1699\" ns0:right=\"1138\" ns0:header=\"720\" ns0:footer=\"720\" /><ns0:pgNumType ns0:start=\"1\" /></ns0:sectPr>"
+  ],
+  "styles": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r<w:styles xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:wne=\"http://schemas.microsoft.com/office/word/2006/wordml\" xmlns:sl=\"http://schemas.openxmlformats.org/schemaLibrary/2006/main\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:pic=\"http://schemas.openxmlformats.org/drawingml/2006/picture\" xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:lc=\"http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas\" xmlns:dgm=\"http://schemas.openxmlformats.org/drawingml/2006/diagram\" xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\" xmlns:wpg=\"http://schemas.microsoft.com/office/word/2010/wordprocessingGroup\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns=\"http://schemas.microsoft.com/office/tasks/2019/documenttasks\" xmlns:cr=\"http://schemas.microsoft.com/office/comments/2020/reactions\"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Cambria\" w:cs=\"Cambria\" w:eastAsia=\"Cambria\" w:hAnsi=\"Cambria\"/><w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"en\"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"200\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type=\"table\" w:styleId=\"TableNormal\" w:default=\"1\"><w:name w:val=\"TableNormal\"/><w:tblPr><w:tblCellMar><w:top w:w=\"100.0\" w:type=\"dxa\"/><w:left w:w=\"100.0\" w:type=\"dxa\"/><w:bottom w:w=\"100.0\" w:type=\"dxa\"/><w:right w:w=\"100.0\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr></w:style><w:style w:type=\"paragraph\" w:styleId=\"Normal\" w:default=\"1\"><w:name w:val=\"normal\"/></w:style><w:style w:type=\"paragraph\" w:styleId=\"Heading1\"><w:name w:val=\"heading 1\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/><w:pPr><w:keepNext w:val=\"1\"/><w:keepLines w:val=\"1\"/><w:spacing w:after=\"0\" w:before=\"480\" w:lineRule=\"auto\"/></w:pPr><w:rPr><w:rFonts w:ascii=\"Calibri\" w:cs=\"Calibri\" w:eastAsia=\"Calibri\" w:hAnsi=\"Calibri\"/><w:b w:val=\"1\"/><w:bCs w:val=\"1\"/><w:color w:val=\"000000\"/><w:sz w:val=\"28\"/><w:szCs w:val=\"28\"/></w:rPr></w:style><w:style w:type=\"paragraph\" w:styleId=\"Heading2\"><w:name w:val=\"heading 2\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/><w:pPr><w:keepNext w:val=\"1\"/><w:keepLines w:val=\"1\"/><w:spacing w:after=\"0\" w:before=\"200\" w:lineRule=\"auto\"/></w:pPr><w:rPr><w:rFonts w:ascii=\"Calibri\" w:cs=\"Calibri\" w:eastAsia=\"Calibri\" w:hAnsi=\"Calibri\"/><w:b w:val=\"1\"/><w:bCs w:val=\"1\"/><w:color w:val=\"000000\"/><w:sz w:val=\"26\"/><w:szCs w:val=\"26\"/></w:rPr></w:style><w:style w:type=\"paragraph\" w:styleId=\"Heading3\"><w:name w:val=\"heading 3\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/><w:pPr><w:keepNext w:val=\"1\"/><w:keepLines w:val=\"1\"/><w:spacing w:after=\"0\" w:before=\"200\" w:lineRule=\"auto\"/></w:pPr><w:rPr><w:rFonts w:ascii=\"Calibri\" w:cs=\"Calibri\" w:eastAsia=\"Calibri\" w:hAnsi=\"Calibri\"/><w:b w:val=\"1\"/><w:bCs w:val=\"1\"/><w:color w:val=\"000000\"/></w:rPr></w:style><w:style w:type=\"paragraph\" w:styleId=\"Heading4\"><w:name w:val=\"heading 4\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/><w:pPr><w:keepNext w:val=\"1\"/><w:keepLines w:val=\"1\"/><w:spacing w:after=\"0\" w:before=\"200\" w:lineRule=\"auto\"/></w:pPr><w:rPr><w:rFonts w:ascii=\"Calibri\" w:cs=\"Calibri\" w:eastAsia=\"Calibri\" w:hAnsi=\"Calibri\"/><w:b w:val=\"1\"/><w:bCs w:val=\"1\"/><w:i w:val=\"1\"/><w:iCs w:val=\"1\"/><w:color w:val=\"4f81bd\"/></w:rPr></w:style><w:style w:type=\"paragraph\" w:styleId=\"Heading5\"><w:name w:val=\"heading 5\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/><w:pPr><w:keepNext w:val=\"1\"/><w:keepLines w:val=\"1\"/><w:spacing w:after=\"0\" w:before=\"200\" w:lineRule=\"auto\"/></w:pPr><w:rPr><w:rFonts w:ascii=\"Calibri\" w:cs=\"Calibri\" w:eastAsia=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"244061\"/></w:rPr></w:style><w:style w:type=\"paragraph\" w:styleId=\"Heading6\"><w:name w:val=\"heading 6\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/><w:pPr><w:keepNext w:val=\"1\"/><w:keepLines w:val=\"1\"/><w:spacing w:after=\"0\" w:before=\"200\" w:lineRule=\"auto\"/></w:pPr><w:rPr><w:rFonts w:ascii=\"Calibri\" w:cs=\"Calibri\" w:eastAsia=\"Calibri\" w:hAnsi=\"Calibri\"/><w:i w:val=\"1\"/><w:iCs w:val=\"1\"/><w:color w:val=\"244061\"/></w:rPr></w:style><w:style w:type=\"paragraph\" w:styleId=\"Title\"><w:name w:val=\"Title\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/><w:pPr><w:pBdr><w:bottom w:color=\"4f81bd\" w:space=\"4\" w:sz=\"8\" w:val=\"single\"/></w:pBdr><w:spacing w:after=\"300\" w:line=\"240\" w:lineRule=\"auto\"/></w:pPr><w:rPr><w:rFonts w:ascii=\"Calibri\" w:cs=\"Calibri\" w:eastAsia=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"52\"/><w:szCs w:val=\"52\"/></w:rPr></w:style><w:style w:type=\"paragraph\" w:styleId=\"Subtitle\"><w:name w:val=\"Subtitle\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/><w:pPr/><w:rPr><w:rFonts w:ascii=\"Calibri\" w:cs=\"Calibri\" w:eastAsia=\"Calibri\" w:hAnsi=\"Calibri\"/><w:i w:val=\"1\"/><w:iCs w:val=\"1\"/><w:color w:val=\"4f81bd\"/><w:sz w:val=\"24\"/><w:szCs w:val=\"24\"/></w:rPr></w:style><w:style w:type=\"paragraph\" w:styleId=\"TableofFigures\"><w:name w:val=\"table of figures\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/></w:style><w:style w:type=\"table\" w:styleId=\"Table1\"><w:basedOn w:val=\"TableNormal\"/><w:tblPr><w:tblStyleRowBandSize w:val=\"1\"/><w:tblStyleColBandSize w:val=\"1\"/></w:tblPr></w:style><w:style w:type=\"table\" w:styleId=\"Table2\"><w:basedOn w:val=\"TableNormal\"/><w:pPr><w:spacing w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/></w:pPr><w:tblPr><w:tblStyleRowBandSize w:val=\"1\"/><w:tblStyleColBandSize w:val=\"1\"/><w:tblCellMar><w:top w:w=\"0.0\" w:type=\"dxa\"/><w:left w:w=\"108.0\" w:type=\"dxa\"/><w:bottom w:w=\"0.0\" w:type=\"dxa\"/><w:right w:w=\"108.0\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr></w:style><w:style w:type=\"table\" w:styleId=\"Table3\"><w:basedOn w:val=\"TableNormal\"/><w:pPr><w:spacing w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/></w:pPr><w:tblPr><w:tblStyleRowBandSize w:val=\"1\"/><w:tblStyleColBandSize w:val=\"1\"/><w:tblCellMar><w:top w:w=\"0.0\" w:type=\"dxa\"/><w:left w:w=\"108.0\" w:type=\"dxa\"/><w:bottom w:w=\"0.0\" w:type=\"dxa\"/><w:right w:w=\"108.0\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr></w:style><w:style w:type=\"table\" w:styleId=\"Table4\"><w:basedOn w:val=\"TableNormal\"/><w:pPr><w:spacing w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/></w:pPr><w:tblPr><w:tblStyleRowBandSize w:val=\"1\"/><w:tblStyleColBandSize w:val=\"1\"/><w:tblCellMar><w:top w:w=\"0.0\" w:type=\"dxa\"/><w:left w:w=\"108.0\" w:type=\"dxa\"/><w:bottom w:w=\"0.0\" w:type=\"dxa\"/><w:right w:w=\"108.0\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr></w:style><w:style w:type=\"table\" w:styleId=\"Table5\"><w:basedOn w:val=\"TableNormal\"/><w:pPr><w:spacing w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/></w:pPr><w:tblPr><w:tblStyleRowBandSize w:val=\"1\"/><w:tblStyleColBandSize w:val=\"1\"/><w:tblCellMar><w:top w:w=\"0.0\" w:type=\"dxa\"/><w:left w:w=\"108.0\" w:type=\"dxa\"/><w:bottom w:w=\"0.0\" w:type=\"dxa\"/><w:right w:w=\"108.0\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr></w:style><w:style w:type=\"table\" w:styleId=\"Table6\"><w:basedOn w:val=\"TableNormal\"/><w:pPr><w:spacing w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/></w:pPr><w:tblPr><w:tblStyleRowBandSize w:val=\"1\"/><w:tblStyleColBandSize w:val=\"1\"/><w:tblCellMar><w:top w:w=\"0.0\" w:type=\"dxa\"/><w:left w:w=\"108.0\" w:type=\"dxa\"/><w:bottom w:w=\"0.0\" w:type=\"dxa\"/><w:right w:w=\"108.0\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr></w:style><w:style w:type=\"table\" w:styleId=\"Table7\"><w:basedOn w:val=\"TableNormal\"/><w:pPr><w:spacing w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/></w:pPr><w:tblPr><w:tblStyleRowBandSize w:val=\"1\"/><w:tblStyleColBandSize w:val=\"1\"/><w:tblCellMar><w:top w:w=\"0.0\" w:type=\"dxa\"/><w:left w:w=\"108.0\" w:type=\"dxa\"/><w:bottom w:w=\"0.0\" w:type=\"dxa\"/><w:right w:w=\"108.0\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr></w:style><w:style w:type=\"table\" w:styleId=\"Table8\"><w:basedOn w:val=\"TableNormal\"/><w:tblPr><w:tblStyleRowBandSize w:val=\"1\"/><w:tblStyleColBandSize w:val=\"1\"/></w:tblPr></w:style><w:style w:type=\"table\" w:styleId=\"Table9\"><w:basedOn w:val=\"TableNormal\"/><w:pPr><w:spacing w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/></w:pPr><w:tblPr><w:tblStyleRowBandSize w:val=\"1\"/><w:tblStyleColBandSize w:val=\"1\"/><w:tblCellMar><w:top w:w=\"0.0\" w:type=\"dxa\"/><w:left w:w=\"108.0\" w:type=\"dxa\"/><w:bottom w:w=\"0.0\" w:type=\"dxa\"/><w:right w:w=\"108.0\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr></w:style></w:styles>",
+  "headers_footers": {}
+}

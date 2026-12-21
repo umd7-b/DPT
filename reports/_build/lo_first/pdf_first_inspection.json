@@ -1,0 +1,329 @@
+{
+  "page_count": 60,
+  "outline": [
+    [
+      1,
+      "YÊU CẦU ĐỀ BÀI",
+      4
+    ],
+    [
+      1,
+      "PHẦN 1: XÂY DỰNG BỘ DỮ LIỆU",
+      5
+    ],
+    [
+      2,
+      "1.1. Mô tả dữ liệu",
+      5
+    ],
+    [
+      2,
+      "1.2. Tiêu chí lựa chọn",
+      6
+    ],
+    [
+      2,
+      "1.3. Tiền xử lý và chuẩn hóa ảnh",
+      6
+    ],
+    [
+      2,
+      "1.4. Đặc điểm giống và khác nhau của các chân dung",
+      7
+    ],
+    [
+      3,
+      "1.4.1. Đặc điểm giống nhau",
+      7
+    ],
+    [
+      3,
+      "1.4.2. Đặc điểm khác nhau",
+      7
+    ],
+    [
+      1,
+      "PHẦN 2: XÂY DỰNG BỘ THUỘC TÍNH",
+      8
+    ],
+    [
+      2,
+      "2.1. Nguyên tắc xây dựng bộ thuộc tính",
+      8
+    ],
+    [
+      2,
+      "2.2. Bộ thuộc tính A: Đặc trưng hình học khuôn mặt (150 chiều)",
+      9
+    ],
+    [
+      3,
+      "2.2.1. Định nghĩa",
+      9
+    ],
+    [
+      3,
+      "2.2.2. Quy trình trích xuất",
+      9
+    ],
+    [
+      3,
+      "2.2.3. Thành phần của bộ A",
+      10
+    ],
+    [
+      3,
+      "2.2.4. Lý do lựa chọn",
+      12
+    ],
+    [
+      3,
+      "2.2.5. Giá trị thông tin",
+      12
+    ],
+    [
+      2,
+      "2.3. Bộ thuộc tính B: Đặc trưng hình ảnh (144 chiều)",
+      12
+    ],
+    [
+      3,
+      "2.3.1. B1 - Histogram màu HSV của vùng da và tóc (96 chiều)",
+      13
+    ],
+    [
+      3,
+      "2.3.2. B2 - Mô-men màu CIE-Lab (12 chiều mỗi vùng)",
+      14
+    ],
+    [
+      3,
+      "2.3.3. B3 - Thống kê Hue vòng (12 chiều mỗi vùng)",
+      14
+    ],
+    [
+      2,
+      "2.4. Bộ thuộc tính C: Đặc trưng kết cấu và cấu trúc biên khuôn mặt (560 chiều)",
+      14
+    ],
+    [
+      3,
+      "2.4.1. Định nghĩa",
+      14
+    ],
+    [
+      3,
+      "2.4.2. Quy trình trích xuất",
+      15
+    ],
+    [
+      3,
+      "2.4.3. Thành phần của bộ C",
+      16
+    ],
+    [
+      3,
+      "2.4.4. Lý do lựa chọn",
+      16
+    ],
+    [
+      3,
+      "2.4.5. Giá trị thông tin",
+      17
+    ],
+    [
+      2,
+      "2.5. Kết hợp, chuẩn hóa và tổng hợp bộ thuộc tính",
+      17
+    ],
+    [
+      3,
+      "2.5.1. Vector đặc trưng của một ảnh",
+      17
+    ],
+    [
+      3,
+      "2.5.2. Chuẩn hóa",
+      18
+    ],
+    [
+      3,
+      "2.5.3. Kết hợp độ đo tương đồng",
+      19
+    ],
+    [
+      3,
+      "2.5.4. Kết luận",
+      19
+    ],
+    [
+      1,
+      "PHẦN 3: TRIỂN KHAI TRÍCH XUẤT ĐẶC TRƯNG VÀ XÂY DỰNG CƠ SỞ DỮ LIỆU",
+      20
+    ],
+    [
+      2,
+      "3.1. Môi trường và công nghệ triển khai",
+      20
+    ],
+    [
+      2,
+      "3.2. Kiến trúc tổng thể hệ thống trích xuất",
+      21
+    ],
+    [
+      2,
+      "3.3. Triển khai Bộ A — 150 chiều",
+      22
+    ],
+    [
+      2,
+      "3.4. Triển khai Bộ B — 144 chiều",
+      24
+    ],
+    [
+      2,
+      "3.5. Triển khai Bộ C1 — LBP 236 chiều",
+      25
+    ],
+    [
+      2,
+      "3.6. Triển khai Bộ C2 — Root-HOG 324 chiều",
+      27
+    ],
+    [
+      2,
+      "3.7. Kết quả trích xuất đặc trưng toàn kho",
+      30
+    ],
+    [
+      2,
+      "3.8. Thiết kế cơ sở dữ liệu",
+      30
+    ],
+    [
+      2,
+      "3.9. Quy trình nhập và quản trị dữ liệu",
+      36
+    ],
+    [
+      2,
+      "3.10. Kiểm thử cơ sở dữ liệu",
+      37
+    ],
+    [
+      1,
+      "PHẦN 4: XÂY DỰNG HỆ THỐNG TÌM KIẾM ẢNH TƯƠNG ĐỒNG VÀ ĐÁNH GIÁ KẾT QUẢ",
+      39
+    ],
+    [
+      2,
+      "4.1. Mục tiêu và yêu cầu hệ thống",
+      39
+    ],
+    [
+      2,
+      "4.2. Sơ đồ khối và dữ liệu vào/ra của hệ thống — yêu cầu 4a",
+      39
+    ],
+    [
+      2,
+      "4.3. Tính toán độ tương đồng",
+      43
+    ],
+    [
+      2,
+      "4.4. Ví dụ tính toán trung gian — đáp ứng yêu cầu 4b",
+      44
+    ],
+    [
+      2,
+      "4.5. Minh họa năm phương pháp truy vấn",
+      46
+    ],
+    [
+      2,
+      "4.6. Truy vấn bằng ảnh import từ bên ngoài gallery",
+      48
+    ],
+    [
+      2,
+      "4.7. Kết quả kiểm thử hệ thống",
+      52
+    ],
+    [
+      2,
+      "4.8. Đánh giá kết quả — yêu cầu 4c",
+      54
+    ],
+    [
+      3,
+      "4.8.1. Tính đúng đắn và tính nhất quán",
+      54
+    ],
+    [
+      3,
+      "4.8.2. Độ bao phủ dữ liệu và xử lý thiếu đặc trưng",
+      54
+    ],
+    [
+      3,
+      "4.8.3. Kết quả truy hồi và vai trò từng bộ đặc trưng",
+      54
+    ],
+    [
+      3,
+      "4.8.4. Hiệu năng và phạm vi phép đo",
+      55
+    ],
+    [
+      3,
+      "4.8.5. Hạn chế hiện tại và các điểm cần xác minh",
+      56
+    ],
+    [
+      3,
+      "4.8.6. Hướng phát triển",
+      57
+    ],
+    [
+      2,
+      "4.9. Kết luận",
+      57
+    ],
+    [
+      1,
+      "TÀI LIỆU THAM KHẢO",
+      59
+    ]
+  ],
+  "blank_pages": [],
+  "font_names": {
+    "BAAAAA+TimesNewRomanPS-BoldMT": 60,
+    "CAAAAA+TimesNewRomanPSMT": 60,
+    "DAAAAA+TimesNewRomanPS-BoldMT": 60,
+    "EAAAAA+TimesNewRomanPS-BoldMT": 60,
+    "FAAAAA+TimesNewRomanPS-BoldMT": 60,
+    "GAAAAA+TimesNewRomanPS-BoldMT": 60,
+    "HAAAAA+Cambria": 60,
+    "IAAAAA+TimesNewRomanPS-BoldMT": 60,
+    "JAAAAA+TimesNewRomanPSMT": 60,
+    "KAAAAA+TimesNewRomanPSMT": 60,
+    "LAAAAA+TimesNewRomanPSMT": 60,
+    "MAAAAA+OpenSymbol": 60,
+    "NAAAAA+MS-UIGothic": 60,
+    "OAAAAA+TimesNewRomanPS-ItalicMT": 60,
+    "PAAAAA+TimesNewRomanPS-ItalicMT": 60,
+    "QAAAAA+TimesNewRomanPS-ItalicMT": 60,
+    "RAAAAA+TimesNewRomanPS-BoldMT": 60,
+    "SAAAAA+TimesNewRomanPSMT": 60,
+    "TAAAAA+TimesNewRomanPS-ItalicMT": 60,
+    "UAAAAA+TimesNewRomanPSMT": 60,
+    "VAAAAA+OpenSymbol": 60,
+    "WAAAAA+TimesNewRomanPS-BoldMT": 60,
+    "XAAAAA+TimesNewRomanPSMT": 60,
+    "YAAAAA+Consolas": 60,
+    "ZAAAAA+TimesNewRomanPS-BoldMT": 60,
+    "ABAAAA+TimesNewRomanPSMT": 60
+  }
+}

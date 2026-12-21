@@ -1,0 +1,17 @@
+{
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.9",
+  "logical_cpus": 16,
+  "cpu_registry": {
+    "ProcessorNameString": "AMD Ryzen 7 7840H with Radeon 780M Graphics",
+    "Identifier": "AMD64 Family 25 Model 116 Stepping 1",
+    "VendorIdentifier": "AuthenticAMD"
+  },
+  "cpu_source": "HKLM\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0",
+  "ram_physical_bytes": 16312553472,
+  "ram_source": "kernel32.GlobalMemoryStatusEx.ullTotalPhys",
+  "ram_physical_GiB": 15.192249298095703,
+  "benchmark_artifact": "reports/_build/database_fusion_evidence.json",
+  "benchmark_artifact_sha256": "65e0d33e885d5dd737622a0646f4d1216b9427635d10d94b48f132acc74d253e",
+  "scope": "Read-only hardware inventory on the same execution host; benchmark timing source remains database_fusion_evidence.benchmark; concurrent report work was active."
+}

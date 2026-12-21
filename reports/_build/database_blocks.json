@@ -1,0 +1,234 @@
+[
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.8. Thiết kế cơ sở dữ liệu"
+  },
+  {
+    "type": "p",
+    "text": "Hệ thống dùng SQLite để quản trị metadata ảnh, phiên bản đặc trưng, vector, tham số chuẩn hóa, hiệu chuẩn khoảng cách và lịch sử tìm kiếm. Ảnh được tham chiếu bằng đường dẫn và SHA-256; các vector được lưu trực tiếp dưới dạng BLOB có khai báo kiểu dữ liệu. Lựa chọn SQLite, tên bảng/cột và cơ chế migration là quy ước triển khai của nhóm; tài liệu nền tảng không bắt buộc một DBMS hoặc một thiết kế SQL cụ thể."
+  },
+  {
+    "type": "p",
+    "text": "CSDL hiện hành là database/four_feature_v1/data/portrait_four_features_v1.sqlite3. Lược đồ được kiểm tra trực tiếp bằng sqlite_master, PRAGMA table_info và PRAGMA foreign_key_list. CSDL có 27 bảng: 19 bảng kế thừa và 8 bảng mở rộng bốn bộ. Migration bổ sung không ALTER cột cũ, giữ PRAGMA user_version=1 để tương thích luồng A/B; phiên bản mở rộng FOUR_FEATURE_SQLITE_v1 được quản lý riêng trong FourFeatureMigrations."
+  },
+  {
+    "type": "table",
+    "caption": "Bảng 3.7. Các nhóm bảng và số bản ghi kiểm trực tiếp từ SQLite",
+    "headers": [
+      "Nhóm",
+      "Bảng và số dòng",
+      "Vai trò"
+    ],
+    "rows": [
+      [
+        "Ảnh/người",
+        "Images: 1438; Persons: 407; DatasetVersions: 1",
+        "Metadata nguồn; person_id chỉ có khi có chứng cứ từ metadata"
+      ],
+      [
+        "Tọa độ mắt",
+        "EyeCoordinates: 1441; EyeCoordinateSources: 1438; EyeMeasurementAttempts: 1438; EyeMeasurementBatches: 1",
+        "Phép đo audit và nguồn đo; không đồng nhất với alignment lịch sử"
+      ],
+      [
+        "Đặc trưng",
+        "FeatureVersions: 4; FeatureVectors: 5752; NormalizationStages: 3",
+        "4 phiên bản; 5751 vector valid + 1 trạng thái missing"
+      ],
+      [
+        "Hiệu chuẩn",
+        "Calibrations: 2; CalibrationComponents: 6; CalibrationCandidates: 2874; CalibrationPairs: 40000; CalibrationPairDistances: 120000",
+        "Đồng thời giữ AB cũ và hiệu chuẩn bốn bộ"
+      ],
+      [
+        "Lịch sử AB",
+        "RetrievalRuns: 18; QueryVectors: 36; RetrievalResults: 80",
+        "Lịch sử kế thừa, tách với truy vấn bốn bộ"
+      ],
+      [
+        "Liên kết/khóa bốn bộ",
+        "FourFeatureVectorBindings: 5751; FourFeatureVersionLocks: 4; FourFeatureArtifacts: 8; FourFeatureMigrations: 1",
+        "Khóa version, row index, hash vector và artifact nguồn"
+      ],
+      [
+        "Lịch sử bốn bộ",
+        "FourFeatureRuns: 6; FourFeatureRunComponents: 24; FourFeatureResults: 125; FourFeatureCalibrations: 1",
+        "Mỗi run có bốn tham chiếu thành phần; năm mode Top-5"
+      ],
+      [
+        "Thông tin schema",
+        "SchemaInfo: 1",
+        "Phiên bản và hash tài liệu nền tảng"
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Bảng 3.7 mô tả snapshot được kiểm tra khi biên soạn, không phải số truy vấn tối đa của phần mềm. Ba nhóm thuộc tính A/B/C được ánh xạ thành bốn feature_name A/B/C1/C2; C1 và C2 cùng logical_group=C nhưng có dimension, schema và normalization riêng. Tổng 854 chiều chỉ là tổng kích thước bốn vector, không được ghép lại để tính một khoảng cách Euclid chung."
+  },
+  {
+    "type": "p",
+    "text": "Hình 3.7a–d là bốn lược đồ con trích từ schema SQLite thật. PK và FK ghép được giữ nguyên, mũi tên nối bảng cha tới bảng con. Một số bảng neo xuất hiện lại để đọc quan hệ xuyên nhóm; đây là cùng một bảng vật lý. Những cột dữ liệu phụ được lược bớt trong hình để giữ khả năng đọc, không bổ sung bảng giả."
+  },
+  {
+    "type": "figure",
+    "path": "reports/assets/erd_3_7a.png",
+    "caption": "Hình 3.7a. ERD thực tế: ảnh, người, phiên bản dataset và phép đo mắt; dựng từ PRAGMA SQLite.",
+    "width_inches": 6.1
+  },
+  {
+    "type": "figure",
+    "path": "reports/assets/erd_3_7b.png",
+    "caption": "Hình 3.7b. ERD thực tế: vector độc lập, phiên bản, chuẩn hóa và liên kết provenance.",
+    "width_inches": 6.1
+  },
+  {
+    "type": "figure",
+    "path": "reports/assets/erd_3_7c.png",
+    "caption": "Hình 3.7c. ERD thực tế: hiệu chuẩn và lịch sử truy vấn bốn bộ; FK tới Images/VersionLocks được thể hiện ở lược đồ liên quan.",
+    "width_inches": 6.1
+  },
+  {
+    "type": "figure",
+    "path": "reports/assets/erd_3_7d.png",
+    "caption": "Hình 3.7d. ERD thực tế: ứng viên hiệu chuẩn và lịch sử A/B kế thừa.",
+    "width_inches": 6.1
+  },
+  {
+    "type": "p",
+    "text": "Quan hệ Images–FeatureVersions là N–N thông qua FeatureVectors, có PK(image_id, feature_version). FK(image_id, a_row_index) trỏ tới Images; FK(feature_version, dtype, dimension) trỏ tới FeatureVersions. Vì vậy không thể chỉ đổi metadata dimension mà giữ payload cũ. UNIQUE(feature_version, feature_row_index) ngăn hai ảnh dùng chung một hàng vector trong cùng bộ. FourFeatureVectorBindings dùng cùng PK và FK tới FeatureVectors, là liên kết 0..1–1 để đối chiếu độc lập hash vector, hash ảnh và vị trí hàng nguồn."
+  },
+  {
+    "type": "p",
+    "text": "Calibrations–FeatureVersions là N–N qua CalibrationComponents(calibration_id, feature_version), mỗi liên kết mang một median. CalibrationPairDistances tham chiếu đồng thời một cặp đã lấy mẫu và một thành phần hiệu chuẩn. FourFeatureRunComponents liên kết run với bốn version/weight/median đã dùng; FourFeatureResults có PK(run_id, mode, rank) và UNIQUE(run_id, mode, image_id). Trigger FourFeatureResult_contract từ chối self-match, ứng viên ngoài giao hiệu chuẩn, rank vượt top_k, run không khả dụng hoặc run chưa có đủ bốn tham chiếu thành phần."
+  },
+  {
+    "type": "p",
+    "text": "Vector valid được tuần tự hóa bằng IEEE 754 float64 little-endian (<f8), thứ tự C, không đổi sang float32. BLOB có 8×dimension byte: A 1200, B 1152, C1 1888 và C2 2592 byte. vector_sha256 bảo vệ payload; schema_hash, stats_hash, feature_version và provenance_json mô tả công thức/chuẩn hóa/nguồn. Trạng thái B thiếu của hf_merged_00209 có vector_data=NULL, feature_row_index=NULL và lý do hair:missing_empty(0<100); không thay bằng vector 0."
+  },
+  {
+    "type": "p",
+    "text": "NormalizationStages giữ nguyên ba artifact thống kê A/B. C1/C2 chuẩn hóa nội bộ theo từng vector nên không tạo thống kê fitted giả. Các bảng FourFeatureArtifacts và VersionLocks khóa byte artifact cùng định nghĩa phiên bản. Hai calibration AB và bốn bộ cùng tồn tại: tổng 40000 cặp và 120000 khoảng cách thành phần; riêng bốn bộ là 20000 cặp/80000 khoảng cách."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.9. Quy trình nhập và quản trị dữ liệu"
+  },
+  {
+    "type": "p",
+    "text": "Luồng nhập bắt đầu bằng đọc metadata, đối chiếu image_id và hash ảnh, kiểm dimension/dtype/tính hữu hạn của vector, gắn đúng feature_version và kiểm hash artifact. Chương trình sử dụng SQLite backup API để tạo CSDL đích mới từ bản A/B đã có, thực hiện migration và INSERT trong transaction, từ chối ghi đè đích tồn tại. Các bộ được JOIN theo image_id; row index chỉ định vị trong đúng bộ và đúng version, không dựa vào ROWID hoặc thứ tự SELECT."
+  },
+  {
+    "type": "p",
+    "text": "Sau INSERT, chương trình SELECT BLOB, kiểm chiều dài, SHA-256 và giải mã bằng numpy.frombuffer với dtype đã lưu, rồi đối chiếu bytes với vector nguồn. Khi truy vấn, SqlFourGallery đọc vector, thống kê và calibration từ SQLite, kiểm binding/version/nguồn và tái sử dụng các hàm số học đã nghiệm thu. Lịch sử bốn bộ được ghi atomically vào Runs, RunComponents và Results; truy vấn không lưu sử dụng persist=False hoặc tùy chọn --no-save."
+  },
+  {
+    "type": "p",
+    "text": "Các câu SQL dưới đây đã chạy thành công trên kết nối read-only của CSDL hiện hành. Chúng lần lượt lấy ảnh, mô tả payload vector, JOIN trạng thái của ảnh thiếu, liệt kê dữ liệu thiếu và đọc lịch sử. SQL dùng đúng tên bảng/cột trong schema; kết quả đầy đủ được lưu trong bằng chứng biên soạn."
+  },
+  {
+    "type": "code",
+    "text": "SELECT image_id,filename,width,height,source FROM Images WHERE image_id='cfd_final_00001';"
+  },
+  {
+    "type": "p",
+    "text": "Kết quả: cfd_final_00001, cfd_final_00001.png, 256×256, nguồn cfd."
+  },
+  {
+    "type": "code",
+    "text": "SELECT feature_version,status,dimension,dtype,length(vector_data) AS bytes FROM FeatureVectors WHERE image_id='cfd_final_00001' ORDER BY feature_version;"
+  },
+  {
+    "type": "p",
+    "text": "Kết quả: bốn hàng valid có dimension 150/144/236/324, dtype <f8; payload tương ứng 1200/1152/1888/2592 byte."
+  },
+  {
+    "type": "code",
+    "text": "SELECT i.filename,f.feature_name,v.dimension,v.status FROM Images i JOIN FeatureVectors v USING(image_id) JOIN FeatureVersions f USING(feature_version) WHERE i.image_id='hf_merged_00209' ORDER BY f.feature_name;"
+  },
+  {
+    "type": "p",
+    "text": "Kết quả: hf_merged_00209 có A150, C1_236, C2_324 valid; B144 missing."
+  },
+  {
+    "type": "code",
+    "text": "SELECT image_id,feature_version,missing_reason FROM FeatureVectors WHERE status='missing';"
+  },
+  {
+    "type": "p",
+    "text": "Kết quả duy nhất: hf_merged_00209, B144_report_v2.0.0, hair:missing_empty(0<100)."
+  },
+  {
+    "type": "code",
+    "text": "SELECT r.query_image_id,r.status,COUNT(x.rank) AS saved_top5_rows FROM FourFeatureRuns r LEFT JOIN FourFeatureResults x USING(run_id) GROUP BY r.run_id ORDER BY r.query_image_id;"
+  },
+  {
+    "type": "p",
+    "text": "Kết quả: sáu runs; năm query đủ đặc trưng mỗi run có 25 dòng (năm chế độ × Top-5), query HF00209 không có kết quả xếp hạng. Không đồng nhất 125 dòng lưu với 35900 dòng đối chiếu thứ hạng đầy đủ."
+  },
+  {
+    "type": "p",
+    "text": "Sao lưu sử dụng SQLite backup API vào một tệp đích mới, sau đó mở read-only để kiểm integrity_check, foreign_key_check, số dòng và toàn bộ kết quả truy vấn. Khôi phục không chỉ cần tệp mở được: phải bảo toàn payload, calibration và full ranking. Bản backup và restored nghiệm thu có cùng SHA-256 0d40f0fc248813e52590620d52bfe0a68efe8df5a2088c12714f38dae8050949."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.10. Kiểm thử cơ sở dữ liệu"
+  },
+  {
+    "type": "table",
+    "caption": "Bảng 3.8. Bằng chứng kiểm chứng cơ sở dữ liệu",
+    "headers": [
+      "Phép kiểm",
+      "Quy mô/kết quả",
+      "Ý nghĩa"
+    ],
+    "rows": [
+      [
+        "Round-trip IEEE",
+        "5751/5751 BLOB exact so với NPY nguồn",
+        "Không mất thông tin khi ghi/đọc float64"
+      ],
+      [
+        "Trạng thái vector",
+        "5752 hàng; 5751 valid + 1 missing",
+        "Bảo toàn thiếu dữ liệu, không zero-fill"
+      ],
+      [
+        "Calibration bốn bộ",
+        "20000 cặp; 80000 distance exact",
+        "Không nhầm calibration hoặc gán sai feature/version"
+      ],
+      [
+        "Full-ranking parity",
+        "35900 dòng = 5×1436×5; exact, maxabs=0 theo evidence nghiệm thu",
+        "Bảo toàn thứ tự ID và mọi trường số sau chuyển sang SQLite"
+      ],
+      [
+        "Lịch sử Top-5",
+        "6 runs; 24 component refs; 125 result rows",
+        "Lưu đúng kết quả và cả trạng thái không khả dụng"
+      ],
+      [
+        "Ràng buộc",
+        "FK/UNIQUE/CHECK/trigger và tamper tests PASS",
+        "Phát hiện ID/index/version/hash/payload không hợp lệ"
+      ],
+      [
+        "Backup/restore",
+        "Integrity ok; FK 0 lỗi; dump/full ranking exact",
+        "Khôi phục đầy đủ dữ liệu và hành vi truy vấn"
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Bảng 3.8 kết hợp bằng chứng nghiệm thu với kiểm tra trực tiếp trong lần biên soạn: 5751 payload được so lại bytes với từng hàng NPY nguồn, integrity_check trả ok, foreign_key_check không có vi phạm và các số dòng khớp. Ngoài kiểm tra tệp full_ranking_comparison.csv đủ 35900 dòng all_fields_exact=True, lần biên soạn đã tái chạy read-only năm query ở cả năm mode với top_k=1436: toàn bộ 35900 image_id, score, bốn khoảng cách thô/normalized và D khớp chính xác artifact nghiệm thu; 80000 khoảng cách calibration cũng khớp từng scalar đã lưu. Không phát sinh lịch sử mới và SHA-256 CSDL trước/sau không đổi. Kiểm chứng thứ hạng này so adapter SQLite với luồng file trên cùng hàm số học; tính đúng số học độc lập được kiểm riêng bằng oracle scalar math.fsum của Fusion, tránh coi hai đường đọc dùng chung công thức là hai oracle độc lập."
+  },
+  {
+    "type": "p",
+    "text": "Bộ nghiệm thu SQLite đã chạy 176 test PASS, gồm 140 regression A/B/C1/C2/Fusion, 19 test CSDL kế thừa và 17 test SQLite bốn bộ. Đây là một lần chạy gồm các nhóm có giao với báo cáo trước; không cộng 176 với 140 để quảng cáo số test độc lập. Các test hỏng payload/FK/UNIQUE và backup dùng bản sao RAM/tệp tạm, không sửa artifact đã nghiệm thu. Nguồn: database/four_feature_v1/evidence/tests.log; vector_roundtrip.csv; full_ranking_comparison.csv; verification.json; docs/audits/FOUR_FEATURE_DATABASE_VERIFICATION.md."
+  }
+]

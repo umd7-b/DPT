@@ -1,0 +1,184 @@
+[
+  {
+    "metric": "Ảnh",
+    "expected": 1438,
+    "sql": "SELECT count(*) FROM Images;",
+    "rows": [
+      [
+        1438
+      ]
+    ]
+  },
+  {
+    "metric": "Persons records",
+    "expected": 407,
+    "sql": "SELECT count(*) FROM Persons;",
+    "rows": [
+      [
+        407
+      ]
+    ]
+  },
+  {
+    "metric": "Tọa độ mắt records",
+    "expected": 1441,
+    "sql": "SELECT count(*) FROM EyeCoordinates;",
+    "rows": [
+      [
+        1441
+      ]
+    ]
+  },
+  {
+    "metric": "Ảnh có phép đo mắt",
+    "expected": 1438,
+    "sql": "SELECT count(DISTINCT image_id) FROM EyeCoordinates;",
+    "rows": [
+      [
+        1438
+      ]
+    ]
+  },
+  {
+    "metric": "Vai trò audit",
+    "expected": "1441 records / 1438 ảnh",
+    "sql": "SELECT coordinate_role,count(*),count(DISTINCT image_id) FROM EyeCoordinates GROUP BY coordinate_role;",
+    "rows": [
+      [
+        "audit_remeasurement",
+        1441,
+        1438
+      ]
+    ]
+  },
+  {
+    "metric": "Ảnh person_id NULL",
+    "expected": 728,
+    "sql": "SELECT count(*) FROM Images WHERE person_id IS NULL;",
+    "rows": [
+      [
+        728
+      ]
+    ]
+  },
+  {
+    "metric": "Tổng feature status records",
+    "expected": 5752,
+    "sql": "SELECT count(*) FROM FeatureVectors;",
+    "rows": [
+      [
+        5752
+      ]
+    ]
+  },
+  {
+    "metric": "Tổng vector valid",
+    "expected": 5751,
+    "sql": "SELECT count(*) FROM FeatureVectors WHERE status='valid';",
+    "rows": [
+      [
+        5751
+      ]
+    ]
+  },
+  {
+    "metric": "Ảnh đủ bốn vector",
+    "expected": 1437,
+    "sql": "SELECT count(*) FROM (SELECT image_id FROM FeatureVectors WHERE status='valid' GROUP BY image_id HAVING count(DISTINCT feature_version)=4);",
+    "rows": [
+      [
+        1437
+      ]
+    ]
+  },
+  {
+    "metric": "Feature versions",
+    "expected": 4,
+    "sql": "SELECT count(*) FROM FeatureVersions;",
+    "rows": [
+      [
+        4
+      ]
+    ]
+  },
+  {
+    "metric": "Bản ghi normalization",
+    "expected": 3,
+    "sql": "SELECT count(*) FROM NormalizationStages;",
+    "rows": [
+      [
+        3
+      ]
+    ]
+  },
+  {
+    "metric": "FourFeatureRuns",
+    "expected": 6,
+    "sql": "SELECT count(*) FROM FourFeatureRuns;",
+    "rows": [
+      [
+        6
+      ]
+    ]
+  },
+  {
+    "metric": "FourFeatureRunComponents",
+    "expected": 24,
+    "sql": "SELECT count(*) FROM FourFeatureRunComponents;",
+    "rows": [
+      [
+        24
+      ]
+    ]
+  },
+  {
+    "metric": "FourFeatureResults",
+    "expected": 125,
+    "sql": "SELECT count(*) FROM FourFeatureResults;",
+    "rows": [
+      [
+        125
+      ]
+    ]
+  },
+  {
+    "metric": "VectorBindings",
+    "expected": 5751,
+    "sql": "SELECT count(*) FROM FourFeatureVectorBindings;",
+    "rows": [
+      [
+        5751
+      ]
+    ]
+  },
+  {
+    "metric": "Calibrations",
+    "expected": 2,
+    "sql": "SELECT count(*) FROM Calibrations;",
+    "rows": [
+      [
+        2
+      ]
+    ]
+  },
+  {
+    "metric": "Tổng cặp mọi calibration",
+    "expected": 40000,
+    "sql": "SELECT count(*) FROM CalibrationPairs;",
+    "rows": [
+      [
+        40000
+      ]
+    ]
+  },
+  {
+    "metric": "Tổng khoảng cách mọi calibration",
+    "expected": 120000,
+    "sql": "SELECT count(*) FROM CalibrationPairDistances;",
+    "rows": [
+      [
+        120000
+      ]
+    ]
+  }
+]

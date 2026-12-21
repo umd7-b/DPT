@@ -1,0 +1,198 @@
+[
+  {
+    "title": "1. Metadata ảnh",
+    "sql": "SELECT image_id,filename,source,width,height,person_id,dataset_version FROM Images WHERE image_id='cfd_final_00001';",
+    "rows": [
+      {
+        "image_id": "cfd_final_00001",
+        "filename": "cfd_final_00001.png",
+        "source": "cfd",
+        "width": 256,
+        "height": 256,
+        "person_id": "dataset_v1_1_review_checked5:AF:200",
+        "dataset_version": "dataset_HF_CFD_final:immutable_v1"
+      }
+    ]
+  },
+  {
+    "title": "2. Bốn vector của ảnh",
+    "sql": "SELECT f.feature_name,v.feature_version,length(v.vector_data) AS payload_bytes FROM FeatureVectors v JOIN FeatureVersions f USING(feature_version) WHERE v.image_id='cfd_final_00001' ORDER BY f.feature_name;",
+    "rows": [
+      {
+        "feature_name": "A",
+        "feature_version": "A150_report_v2.0.0",
+        "payload_bytes": 1200
+      },
+      {
+        "feature_name": "B",
+        "feature_version": "B144_report_v2.0.0",
+        "payload_bytes": 1152
+      },
+      {
+        "feature_name": "C1",
+        "feature_version": "C1_LBP236_FULL_ROI_V04_v1",
+        "payload_bytes": 1888
+      },
+      {
+        "feature_name": "C2",
+        "feature_version": "C2_ROOT_HOG324_FULL_v1",
+        "payload_bytes": 2592
+      }
+    ]
+  },
+  {
+    "title": "3. Kiểu và trạng thái",
+    "sql": "SELECT f.feature_name,v.dimension,v.dtype,v.status FROM FeatureVectors v JOIN FeatureVersions f USING(feature_version) WHERE v.image_id='cfd_final_00001' ORDER BY f.feature_name;",
+    "rows": [
+      {
+        "feature_name": "A",
+        "dimension": 150,
+        "dtype": "<f8",
+        "status": "valid"
+      },
+      {
+        "feature_name": "B",
+        "dimension": 144,
+        "dtype": "<f8",
+        "status": "valid"
+      },
+      {
+        "feature_name": "C1",
+        "dimension": 236,
+        "dtype": "<f8",
+        "status": "valid"
+      },
+      {
+        "feature_name": "C2",
+        "dimension": 324,
+        "dtype": "<f8",
+        "status": "valid"
+      }
+    ]
+  },
+  {
+    "title": "4. Ảnh thiếu bộ đặc trưng",
+    "sql": "SELECT i.image_id,f.feature_name,coalesce(v.status,'absent_row') AS status,v.missing_reason FROM Images i CROSS JOIN FourFeatureVersionLocks l JOIN FeatureVersions f ON f.feature_version=l.feature_version LEFT JOIN FeatureVectors v ON v.image_id=i.image_id AND v.feature_version=l.feature_version WHERE v.image_id IS NULL OR v.status<>'valid' ORDER BY i.image_id,f.feature_name;",
+    "rows": [
+      {
+        "image_id": "hf_merged_00209",
+        "feature_name": "B",
+        "status": "missing",
+        "missing_reason": "hair:missing_empty(0<100)"
+      }
+    ]
+  },
+  {
+    "title": "5. Calibration bốn bộ",
+    "sql": "SELECT f.feature_name,k.median,c.epsilon FROM FourFeatureCalibrations x JOIN Calibrations c USING(calibration_id) JOIN CalibrationComponents k USING(calibration_id) JOIN FeatureVersions f USING(feature_version) WHERE x.calibration_id='FUSION_AB_C1_C2_v1:frozen_AB_v2_pairs' ORDER BY f.feature_name;",
+    "rows": [
+      {
+        "feature_name": "A",
+        "median": 16.44198984041917,
+        "epsilon": 1e-08
+      },
+      {
+        "feature_name": "B",
+        "median": 10.81430055226477,
+        "epsilon": 1e-08
+      },
+      {
+        "feature_name": "C1",
+        "median": 0.30520587913351654,
+        "epsilon": 1e-08
+      },
+      {
+        "feature_name": "C2",
+        "median": 0.21819130381743668,
+        "epsilon": 1e-08
+      }
+    ]
+  },
+  {
+    "title": "6. Lịch sử ảnh query",
+    "sql": "SELECT run_id,query_image_id,status,top_k,candidate_count FROM FourFeatureRuns WHERE query_image_id='cfd_final_00001' ORDER BY created_at,run_id;",
+    "rows": [
+      {
+        "run_id": "58e4aed0-260b-4963-99db-940e5cf3176a",
+        "query_image_id": "cfd_final_00001",
+        "status": "ok",
+        "top_k": 5,
+        "candidate_count": 1436
+      }
+    ]
+  },
+  {
+    "title": "7. Top-5 fusion của run",
+    "sql": "SELECT x.rank,i.filename,x.D,x.score FROM FourFeatureResults x JOIN Images i ON i.image_id=x.image_id WHERE x.run_id='58e4aed0-260b-4963-99db-940e5cf3176a' AND x.mode='fusion' ORDER BY x.rank LIMIT 5;",
+    "rows": [
+      {
+        "rank": 1,
+        "filename": "cfd_final_00038.png",
+        "D": 0.5382964544079022,
+        "score": 0.5382964544079022
+      },
+      {
+        "rank": 2,
+        "filename": "cfd_final_00031.png",
+        "D": 0.5816344476627601,
+        "score": 0.5816344476627601
+      },
+      {
+        "rank": 3,
+        "filename": "cfd_final_00034.png",
+        "D": 0.6062834572235718,
+        "score": 0.6062834572235718
+      },
+      {
+        "rank": 4,
+        "filename": "cfd_final_00443.png",
+        "D": 0.6086940416971127,
+        "score": 0.6086940416971127
+      },
+      {
+        "rank": 5,
+        "filename": "cfd_final_00029.png",
+        "D": 0.610621929810256,
+        "score": 0.610621929810256
+      }
+    ]
+  },
+  {
+    "title": "8. JOIN ảnh, kết quả và phiên bản",
+    "sql": "SELECT x.rank,i.image_id,i.source,k.kind,f.feature_version,k.weight FROM FourFeatureResults x JOIN Images i ON i.image_id=x.image_id JOIN FourFeatureRunComponents k ON k.run_id=x.run_id JOIN FeatureVersions f ON f.feature_version=k.feature_version WHERE x.run_id='58e4aed0-260b-4963-99db-940e5cf3176a' AND x.mode='fusion' AND x.rank=1 ORDER BY k.kind;",
+    "rows": [
+      {
+        "rank": 1,
+        "image_id": "cfd_final_00038",
+        "source": "cfd",
+        "kind": "a",
+        "feature_version": "A150_report_v2.0.0",
+        "weight": 0.25
+      },
+      {
+        "rank": 1,
+        "image_id": "cfd_final_00038",
+        "source": "cfd",
+        "kind": "b",
+        "feature_version": "B144_report_v2.0.0",
+        "weight": 0.25
+      },
+      {
+        "rank": 1,
+        "image_id": "cfd_final_00038",
+        "source": "cfd",
+        "kind": "c1",
+        "feature_version": "C1_LBP236_FULL_ROI_V04_v1",
+        "weight": 0.25
+      },
+      {
+        "rank": 1,
+        "image_id": "cfd_final_00038",
+        "source": "cfd",
+        "kind": "c2",
+        "feature_version": "C2_ROOT_HOG324_FULL_v1",
+        "weight": 0.25
+      }
+    ]
+  }
+]

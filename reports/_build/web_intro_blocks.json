@@ -1,0 +1,163 @@
+[
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "4.1. Mục tiêu và yêu cầu hệ thống"
+  },
+  {
+    "type": "p",
+    "text": "Hệ thống tiếp nhận một ảnh truy vấn chân dung và trả về năm ảnh gần nhất theo biểu diễn hình học, màu sắc, kết cấu hoặc hướng biên đã xây dựng. Người dùng có thể chọn một ảnh trong gallery hoặc import một ảnh tạm từ máy tính. Với ảnh gallery, hệ thống dùng vector đã lưu trong SQLite; với ảnh import, hệ thống chạy các bộ trích xuất thật trên ảnh crop được xác nhận. Đầu ra gồm ảnh truy vấn, năm ảnh kết quả, thứ hạng, tên tệp, khoảng cách thành phần và điểm Fusion khi đủ điều kiện."
+  },
+  {
+    "type": "p",
+    "text": "Kết quả được sắp theo khoảng cách tăng dần; nếu khoảng cách bằng nhau, image_id quyết định thứ tự để có kết quả tái lập. Theo hệ đặc trưng đang xét, thứ tự này tương ứng mức tương đồng giảm dần. Đây là bài toán truy hồi ảnh tương đồng, không phải bằng chứng năm kết quả có cùng danh tính. Phiên bản giao diện dùng Top-5; API cho phép top_k từ 1 đến 20."
+  },
+  {
+    "type": "p",
+    "text": "Ảnh import phải giải mã được thành một ảnh PNG/JPEG/WebP tĩnh, không vượt 10 MiB, 16 triệu pixel hoặc cạnh 8192 pixel. Vùng crop là hình vuông có tọa độ nguyên, nằm hoàn toàn trong ảnh sau xử lý EXIF; ảnh cuối có kích thước 256×256. Bước kiểm số mặt từ chối trường hợp không có mặt hoặc có nhiều mặt. Nếu thiếu một bộ đặc trưng, phiên bản Web App hiện tại trả trạng thái không đủ điều kiện, không tạo vector giả hoặc tự chia lại trọng số. Ngoài lỗi ảnh/crop, backend còn phát hiện sai phiên bản model, schema, normalization stats hoặc snapshot SQLite."
+  },
+  {
+    "type": "p",
+    "text": "Ứng dụng Portrait Atlas chạy cục bộ tại 127.0.0.1 bằng HTTP server chuẩn của Python và HTML/CSS/JavaScript. Hai đường truy vấn dùng chung gallery gồm 1437 ảnh đủ bốn bộ. Với ảnh gallery đầy đủ, loại chính image_id truy vấn còn 1436 ứng viên. Với ảnh import, chỉ loại ảnh gallery có SHA-256 trùng tệp PNG cuối; ảnh khác bytes không bị loại chỉ vì có cùng tên hoặc cùng nội dung nhìn thấy. Nguồn triển khai: app/server.py, app/external.py, app/external_config.py và app/static/."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "4.2. Sơ đồ khối và dữ liệu vào/ra của hệ thống — yêu cầu 4a"
+  },
+  {
+    "type": "p",
+    "text": "Hình 4.1 thể hiện cấu trúc đang vận hành. Frontend gửi dữ liệu qua API cục bộ; PortraitService xác thực snapshot rồi tạo SqlFourGallery từ SQLite. Vector gallery và tham số hiệu chuẩn được đọc, kiểm tra và giữ trong RAM khi khởi động. Từng request vẫn mở kết nối chỉ đọc; gallery search gọi database.four_feature.query với persist=False. Nhánh import tạo vector query riêng rồi tái sử dụng component_distances và combine của retrieval/fusion_four.py. Vì vậy, giao diện hiển thị đúng kết quả backend, không dựng lại thứ hạng bằng JavaScript."
+  },
+  {
+    "type": "figure",
+    "path": "reports/assets/search_architecture.png",
+    "caption": "Hình 4.1. Sơ đồ nguyên lý kiến trúc tìm kiếm từ source Web App, SQL API và Fusion hiện có.",
+    "width_inches": 6.1
+  },
+  {
+    "type": "p",
+    "text": "Hình 4.2 mô tả trình tự xử lý ảnh mới. Preview là PNG 256×256 do backend tạo và cũng là tệp các worker đọc. Confirm Crop chỉ chấp nhận revision hiện tại, tránh trích xuất trên crop cũ. Worker A/C1/C2 chạy trong .venv311, worker B v2 chạy trong .venv-uniface; tham số chuẩn hóa được đóng băng từ kho, không fit lại theo ảnh truy vấn. Tất cả vector phải đúng kích thước, float64 hữu hạn và đúng phiên bản trước khi tính khoảng cách. Các nhánh lỗi dừng và xóa kết quả cũ; thiếu một bộ không chuyển sang Fusion ba bộ."
+  },
+  {
+    "type": "figure",
+    "path": "reports/assets/external_query_flow.png",
+    "caption": "Hình 4.2. Sơ đồ nguyên lý xử lý query import, gồm các nhánh crop lỗi, không mặt/nhiều mặt và thiếu đặc trưng.",
+    "width_inches": 6.1
+  },
+  {
+    "type": "table",
+    "caption": "Bảng 4.1. Hợp đồng dữ liệu và chức năng từng module của luồng tìm kiếm.",
+    "headers": [
+      "Module",
+      "Chức năng",
+      "Input",
+      "Output",
+      "Code triển khai"
+    ],
+    "rows": [
+      [
+        "Giao diện",
+        "Chọn query, crop, mode và trọng số",
+        "ID/tên ảnh hoặc PNG/JPEG/WebP",
+        "HTTP request; Top-5 và bảng điểm",
+        "app/static/app.js; crop.js"
+      ],
+      [
+        "API và dịch vụ",
+        "Kiểm tra request; điều phối",
+        "JSON/bytes; top_k; 4 trọng số",
+        "JSON trạng thái/kết quả",
+        "app/server.py"
+      ],
+      [
+        "Upload/EXIF",
+        "Kiểm định dạng, xoay EXIF, RGB",
+        "Bytes ảnh, MIME; kích thước gốc",
+        "Ảnh RGB uint8 H×W×3; metadata",
+        "app/external.py: decode"
+      ],
+      [
+        "Crop/preview",
+        "Crop vuông nguyên, bicubic, confirm",
+        "RGB; x,y,size,revision",
+        "PNG 256×256 RGB; SHA-256",
+        "crop_image; ExternalStore"
+      ],
+      [
+        "Kiểm số mặt",
+        "Cùng model; cap5 để kiểm số mặt",
+        "BGR uint8 256×256×3",
+        "0/1/nhiều mặt; nhánh lỗi",
+        "external_worker.native_points"
+      ],
+      [
+        "Landmark/A",
+        "cap1; 478→68; A150; Z-score",
+        "BGR uint8; landmarks478 float32",
+        "A150 float64; receipt stats",
+        "app/external_worker.py; A_geometry"
+      ],
+      [
+        "B v2",
+        "Parser; da/tóc; hai stage chuẩn hóa",
+        "BGR uint8; model/stats đóng băng",
+        "B144 float64 hoặc missing_B",
+        "retrieval/ab_query_worker_v2.py"
+      ],
+      [
+        "C1",
+        "Bốn ROI v0.4; LBP NRI59; L1/vùng",
+        "BGR; landmarks478 float32",
+        "C1_236 float64; counts",
+        "features/C1_lbp/src/lbp236.py"
+      ],
+      [
+        "C2",
+        "ROI160×192; Root-HOG",
+        "BGR uint8 256×256×3",
+        "C2_324 float64",
+        "features/C2_hog/src/root_hog.py"
+      ],
+      [
+        "SQLite/gallery",
+        "Đọc vector, version, calibration",
+        "Snapshot SQLite chỉ đọc",
+        "Ma trận N×150/144/236/324 float64; 4 median",
+        "database/four_feature.py"
+      ],
+      [
+        "Khoảng cách",
+        "Euclid A/B/C2; Chi-square C1",
+        "Query 4 vector; gallery N=1437",
+        "4 mảng khoảng cách float64",
+        "fusion_four.component_distances"
+      ],
+      [
+        "Chuẩn hóa/Fusion",
+        "Chia median+ε; tổng có trọng số",
+        "4 khoảng cách; 4 median; weights",
+        "4 normalized distances; D",
+        "fusion_four.combine"
+      ],
+      [
+        "Xếp hạng",
+        "Loại self; sort(score,image_id)",
+        "Score từng mode; ID, metadata",
+        "5 bản ghi/mode, tối đa 25 khi so sánh",
+        "four_feature.query; rank_external"
+      ],
+      [
+        "Trình bày",
+        "Hiển thị ảnh và giải thích số học",
+        "JSON kết quả; media theo ID",
+        "Query, rank, ảnh, raw/normalized/D",
+        "app/static/app.js"
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Bảng 4.1 làm rõ sự khác biệt giữa ảnh RGB được trao đổi qua PNG và ảnh BGR mà OpenCV đọc trong worker. Lần kiểm số mặt dùng num_faces=5; lần lấy descriptor vẫn dùng num_faces=1 để giữ hành vi của bộ A đã khóa. Hai lần dùng cùng model MediaPipe, không coi việc detector trả một mặt là chứng nhận ảnh đáp ứng mọi điều kiện dataset. Crop thủ công và bicubic là luồng tiền xử lý hiện có; hệ thống ghi alignment_applied=False cho query import, chưa tái hiện hoặc chứng nhận alignment hai mắt của dữ liệu lịch sử."
+  }
+]

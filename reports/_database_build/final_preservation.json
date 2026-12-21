@@ -1,0 +1,18 @@
+{
+  "protected_files": 194,
+  "changed": [],
+  "outputs": {
+    "reports\\DATABASE_REPORT.md": {
+      "bytes": 85672,
+      "sha256": "7466663c5597ec3435efe9e3144de84b98efc1cdad7cf9e633e06d9054b455bd"
+    },
+    "reports\\DATABASE_REPORT.docx": {
+      "bytes": 1460548,
+      "sha256": "01d489bf964e14ed811c02d4c5b67764d690d53a7b084fa3ece40c24ed294429"
+    },
+    "reports\\DATABASE_REPORT.pdf": {
+      "bytes": 2471166,
+      "sha256": "02ea479293c13e6e5973229975158d7c8a9e3bb0ecc6809bcd5dbe439fd4d85e"
+    }
+  }
+}

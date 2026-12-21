@@ -1,0 +1,17 @@
+{
+  "source": "report\\Báo Cáo.docx",
+  "source_sha256": "a7d6229607169e294a26d09233660056b1fa0379871cf6ac807d7fef03fa1dce",
+  "technical_elements_preserved_exactly": 154,
+  "original_media_count": 6,
+  "original_media_hashes_preserved": true,
+  "output": "reports\\BAO_CAO_BTL_HE_CSDL_DA_PHUONG_TIEN_FULL.docx",
+  "new_blocks": 188,
+  "figure_count": 19,
+  "table_count": 17,
+  "changes_before_chapter1": [
+    "cover scope",
+    "requirements introduction and items3/4",
+    "automatic TOC and pagination"
+  ],
+  "sections": 1
+}

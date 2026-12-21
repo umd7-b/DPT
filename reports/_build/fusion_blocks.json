@@ -1,0 +1,352 @@
+[
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "4.3. Tính toán độ tương đồng"
+  },
+  {
+    "type": "p",
+    "text": "Mỗi ảnh có bốn vector độc lập. A150 và B144 dùng vector sau chuẩn hóa v2; C1 là bốn histogram L1 gồm 59 bins/vùng; C2 là Root-HOG324 đã L2 toàn vector. Các khoảng cách được tính riêng theo công thức dưới đây, với εC1=10⁻⁸. Độ đo A/B/C2 là Euclid; C1 là Chi-square có hệ số 0,5."
+  },
+  {
+    "type": "equation",
+    "text": "dA(q,i) = √[Σj=1..150 (Aq,j − Ai,j)²];   dB(q,i) = √[Σj=1..144 (Bq,j − Bi,j)²]"
+  },
+  {
+    "type": "equation",
+    "text": "dC1(q,i) = 0,5 Σj=1..236 [(C1q,j − C1i,j)² / (C1q,j + C1i,j + εC1)]"
+  },
+  {
+    "type": "equation",
+    "text": "dC2(q,i) = √[Σj=1..324 (C2q,j − C2i,j)²]"
+  },
+  {
+    "type": "p",
+    "text": "Để đưa các khoảng cách về thang so sánh, nhóm giữ nguyên 20000 cặp đại diện đã đóng băng từ gallery giao 1437 ảnh. Mỗi median mk được tính trên các khoảng cách của đúng bộ k, không dùng khoảng cách của query để fit lại. Hai median A/B kế thừa AB v2; median C1/C2 tính trên đúng các cặp đó. Bảng 4.2 ghi các giá trị đang lưu trong SQLite và artifact hiệu chuẩn."
+  },
+  {
+    "type": "table",
+    "caption": "Bảng 4.2. Median hiệu chuẩn bốn độ đo",
+    "headers": [
+      "Bộ",
+      "Khoảng cách",
+      "Median mk"
+    ],
+    "rows": [
+      [
+        "A",
+        "Euclid",
+        "16.441989840419168"
+      ],
+      [
+        "B",
+        "Euclid",
+        "10.81430055226477"
+      ],
+      [
+        "C1",
+        "Chi-square ×0,5",
+        "0.30520587913351654"
+      ],
+      [
+        "C2",
+        "Euclid",
+        "0.21819130381743668"
+      ]
+    ]
+  },
+  {
+    "type": "equation",
+    "text": "d̃k(q,i) = dk(q,i) / (mk + ε),   ε = 10⁻⁸"
+  },
+  {
+    "type": "equation",
+    "text": "D(q,i) = wA d̃A + wB d̃B + wC1 d̃C1 + wC2 d̃C2"
+  },
+  {
+    "type": "p",
+    "text": "Cấu hình thực nghiệm mặc định dùng (wA,wB,wC1,wC2)=(0,25;0,25;0,25;0,25). Bốn giá trị này là EXPERIMENTAL_EQUAL_WEIGHTS do nhóm lựa chọn; PDF không chỉ định chính xác chúng và không có bước tối ưu theo Top-5. Trọng số phải hữu hạn, không âm, tổng bằng 1 trong tolerance tuyệt đối 10⁻¹²; hệ thống không tự chia lại trọng số. Khoảng cách D càng nhỏ nghĩa là càng gần theo bốn đặc trưng đã thiết kế."
+  },
+  {
+    "type": "p",
+    "text": "Các mode A-only/B-only/C1-only/C2-only xếp theo khoảng cách thô tương ứng; Fusion xếp theo D. Cả năm mode dùng cùng giao gallery đủ bốn vector để so sánh cùng tập ứng viên. Query gallery đủ đặc trưng có 1436 ứng viên sau khi loại chính image_id; ties được xử lý theo image_id. HF00209 thiếu B nên full fusion không khả dụng, không zero-fill hoặc chuyển trọng số sang ba bộ. Nguồn cài đặt: retrieval/fusion_four.py; retrieval/search_fusion.py; database/four_feature.py."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "4.4. Ví dụ tính toán trung gian — đáp ứng yêu cầu 4b"
+  },
+  {
+    "type": "p",
+    "text": "Ví dụ chọn query cfd_final_00001.png và ứng viên đứng đầu Fusion cfd_final_00038.png. Hình 4.3 là ảnh thật từ đường dẫn metadata SQLite, không phải ảnh minh họa sinh ra. Tất cả giá trị dưới đây được SELECT từ SQLite hoặc tính lại read-only từ BLOB; kết quả thô, normalized và D khớp chính xác hàng đã lưu."
+  },
+  {
+    "type": "figure",
+    "path": "reports/assets/query_candidate.png",
+    "caption": "Hình 4.3. Kết quả thực nghiệm: query CFD00001 và ứng viên CFD00038 đứng hạng 1 Fusion.",
+    "width_inches": 5.7
+  },
+  {
+    "type": "table",
+    "caption": "Bảng 4.3. Một số chiều của vector query cfd_final_00001 (chỉ số từ 0)",
+    "headers": [
+      "Bộ",
+      "Chỉ số chiều",
+      "Giá trị lưu trong SQLite"
+    ],
+    "rows": [
+      [
+        "A",
+        "0",
+        "0.8893459676"
+      ],
+      [
+        "A",
+        "1",
+        "-0.6165101081"
+      ],
+      [
+        "A",
+        "136",
+        "0.9819176685"
+      ],
+      [
+        "A",
+        "149",
+        "1.9288175901"
+      ],
+      [
+        "B",
+        "0",
+        "-0.5586845232"
+      ],
+      [
+        "B",
+        "48",
+        "1.1091280308"
+      ],
+      [
+        "B",
+        "60",
+        "0.2343340431"
+      ],
+      [
+        "B",
+        "72",
+        "1.5820391679"
+      ],
+      [
+        "C1",
+        "0",
+        "0.0980138169"
+      ],
+      [
+        "C1",
+        "58",
+        "0.2756908463"
+      ],
+      [
+        "C1",
+        "59",
+        "0.0979472141"
+      ],
+      [
+        "C1",
+        "118",
+        "0.1213009864"
+      ],
+      [
+        "C2",
+        "0",
+        "0.0676311991"
+      ],
+      [
+        "C2",
+        "35",
+        "0.0550061208"
+      ],
+      [
+        "C2",
+        "36",
+        "0.0437358966"
+      ],
+      [
+        "C2",
+        "323",
+        "0.0600186152"
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Bảng 4.3 chỉ chọn một số chiều để đọc. Toàn bộ vector truy xuất bằng PK(image_id,feature_version), giải mã vector_data với dtype <f8 và dimension đã lưu. Trong B144, vùng da chiếm [0,71], vùng tóc [72,143]; mỗi vùng gồm HSV [0,47], Lab [48,59], Hue vòng [60,71] tính theo offset vùng. Các giá trị trong bảng là đầu ra chuẩn hóa B v2, không được diễn giải như xác suất HSV thô."
+  },
+  {
+    "type": "p",
+    "text": "C1 gồm các đoạn [0,58], [59,117], [118,176], [177,235] theo thứ tự ROI đã khóa; tổng mỗi đoạn của query bằng 1,000000000000. C2 tổ chức chín block ×36 chiều, ví dụ block đầu [0,35] và block kế [36,71]; norm L2 toàn vector bằng 1.000000000000. Histogram/cell và vector trung gian thực tế được minh họa ở Phần 3; các giá trị ở đây lấy từ cùng image_id để nối mạch trích xuất–lưu trữ–truy vấn."
+  },
+  {
+    "type": "p",
+    "text": "Thay số ứng viên CFD00038 vào từng độ đo và chia cho median, thu được Bảng 4.4. Các phép tính nội bộ dùng float64 đầy đủ; bảng làm tròn 12 chữ số sau dấu thập phân."
+  },
+  {
+    "type": "table",
+    "caption": "Bảng 4.4. Khoảng cách CFD00001 → CFD00038 trước/sau median normalization",
+    "headers": [
+      "Bộ",
+      "dk thô",
+      "mk + 10⁻⁸",
+      "d̃k",
+      "0,25 × d̃k"
+    ],
+    "rows": [
+      [
+        "A",
+        "11.311268707635",
+        "16.441989850419",
+        "0.687950108870",
+        "0.171987527217"
+      ],
+      [
+        "B",
+        "6.985326867075",
+        "10.814300562265",
+        "0.645934226338",
+        "0.161483556585"
+      ],
+      [
+        "C1",
+        "0.073167494091",
+        "0.305205889134",
+        "0.239731593315",
+        "0.059932898329"
+      ],
+      [
+        "C2",
+        "0.126457115553",
+        "0.218191313817",
+        "0.579569889108",
+        "0.144892472277"
+      ]
+    ]
+  },
+  {
+    "type": "equation",
+    "text": "d̃A = 11.3112687076349 / (16.441989840419168 + 10⁻⁸) = 0.687950108870"
+  },
+  {
+    "type": "equation",
+    "text": "d̃B = 6.98532686707521 / (10.81430055226477 + 10⁻⁸) = 0.645934226338"
+  },
+  {
+    "type": "equation",
+    "text": "d̃C1 = 0.0731674940912349 / (0.30520587913351654 + 10⁻⁸) = 0.239731593315"
+  },
+  {
+    "type": "equation",
+    "text": "d̃C2 = 0.126457115553499 / (0.21819130381743668 + 10⁻⁸) = 0.579569889108"
+  },
+  {
+    "type": "equation",
+    "text": "D = 0,25 × (0.687950108870 + 0.645934226338 + 0.239731593315 + 0.579569889108)"
+  },
+  {
+    "type": "equation",
+    "text": "D = 0.171987527217 + 0.161483556585 + 0.059932898329 + 0.144892472277 = 0.538296454408"
+  },
+  {
+    "type": "p",
+    "text": "Sai khác ở chữ số cuối khi tự cộng các ô đã làm tròn là sai số trình bày; D trong SQLite và D tái tính từ bốn BLOB đầy đủ bằng nhau chính xác ở float64. Không thay đổi epsilon, median hoặc trọng số để khớp kết quả."
+  },
+  {
+    "type": "table",
+    "caption": "Bảng 4.5. Fusion Top-5 của cfd_final_00001 từ SQLite",
+    "headers": [
+      "Rank",
+      "Image ID",
+      "dA",
+      "dB",
+      "dC1",
+      "dC2",
+      "D"
+    ],
+    "rows": [
+      [
+        "1",
+        "cfd_final_00038",
+        "11.311268708",
+        "6.985326867",
+        "0.073167494",
+        "0.126457116",
+        "0.538296454"
+      ],
+      [
+        "2",
+        "cfd_final_00031",
+        "13.513428774",
+        "7.854466010",
+        "0.060254841",
+        "0.126752857",
+        "0.581634448"
+      ],
+      [
+        "3",
+        "cfd_final_00034",
+        "13.501476005",
+        "8.155747525",
+        "0.075597734",
+        "0.131376947",
+        "0.606283457"
+      ],
+      [
+        "4",
+        "cfd_final_00443",
+        "12.567793514",
+        "9.052218936",
+        "0.090935237",
+        "0.116819001",
+        "0.608694042"
+      ],
+      [
+        "5",
+        "cfd_final_00029",
+        "11.740416533",
+        "7.282024837",
+        "0.146027263",
+        "0.125811735",
+        "0.610621930"
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Top-5 trong Bảng 4.5 tăng dần theo D, loại query khỏi kết quả. Câu SQL dùng để lấy chính bảng này là:"
+  },
+  {
+    "type": "code",
+    "text": "SELECT x.rank,x.image_id,x.dA,x.dB,x.dC1,x.dC2,x.normalized_a,x.normalized_b,x.normalized_c1,x.normalized_c2,x.D\nFROM FourFeatureRuns r JOIN FourFeatureResults x USING(run_id)\nWHERE r.query_image_id='cfd_final_00001' AND x.mode='fusion'\nORDER BY x.rank;"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "4.5. Minh họa năm phương pháp truy vấn"
+  },
+  {
+    "type": "p",
+    "text": "Hình 4.4 sử dụng comparison.png có sẵn của dự án: năm hàng tương ứng A, B, C1, C2 và Fusion; mỗi hàng gồm query cùng năm ảnh trả về. Đây là output thực nghiệm đã được kiểm tra các tile ảnh/nhãn và đối chiếu với CSV/JSON, không dựng lại thứ hạng để tạo cảm giác tốt hơn."
+  },
+  {
+    "type": "figure",
+    "path": "outputs/retrieval/fusion_ab_c1_c2_v1/queries/cfd_final_00001/comparison.png",
+    "caption": "Hình 4.4. Kết quả thực nghiệm năm chế độ Top-5 của CFD00001; nguồn comparison.png đã nghiệm thu.",
+    "width_inches": 6.1
+  },
+  {
+    "type": "p",
+    "text": "Với cùng query, A xếp hf_merged_00136 đầu tiên theo hình học, B xếp cfd_final_00439 theo màu, C1 xếp cfd_final_00429 theo cấu trúc texture và C2 xếp cfd_final_00724 theo hướng biên. Fusion xếp CFD00038 vì ứng viên này cân bằng hơn trên tổng bốn khoảng cách đã chuẩn hóa, dù không đứng hạng 1 ở từng mode đơn. Do đó các ảnh đầu danh sách khác nhau phản ánh đặc trưng và thang đo khác nhau."
+  },
+  {
+    "type": "p",
+    "text": "Ở ví dụ này B Top-5 và Fusion Top-5 có hai image_id chung (CFD00038 và CFD00029); các mode A/C1/C2 không có image_id chung với Fusion Top-5. Đây là mô tả khác biệt tập kết quả, không phải phép đo chất lượng retrieval. Khi chưa có relevance labels, không thể suy ra Fusion chính xác hơn các mode đơn hoặc khẳng định các ảnh trả về cùng danh tính. Nguồn số liệu: database/four_feature_v1/queries/cfd_final_00001.json và SQLite; nguồn hình: outputs/retrieval/fusion_ab_c1_c2_v1/queries/cfd_final_00001/comparison.png."
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "sql": "SELECT v.image_id, f.feature_name, v.feature_version,\n       v.dimension, v.dtype, length(v.vector_data) AS bytes,\n       v.vector_sha256\nFROM FeatureVectors v\nJOIN FeatureVersions f USING (feature_version)\nWHERE v.image_id = 'cfd_final_00001'\nORDER BY f.feature_name;",
+  "rows": [
+    [
+      "cfd_final_00001",
+      "A",
+      "A150_report_v2.0.0",
+      150,
+      "<f8",
+      1200,
+      "25d04753c48cb2cd70dcc33c2830be0ad290209125255fa899c019cd4365d96f"
+    ],
+    [
+      "cfd_final_00001",
+      "B",
+      "B144_report_v2.0.0",
+      144,
+      "<f8",
+      1152,
+      "2a1bfda60d60e4b0bd6da10ba6844840f5306bf9c613b22d55cbb56dd342e94b"
+    ],
+    [
+      "cfd_final_00001",
+      "C1",
+      "C1_LBP236_FULL_ROI_V04_v1",
+      236,
+      "<f8",
+      1888,
+      "b37786494d4b829ed09f722548e3ca9a58d9473486e0f62939c55ae441c5899d"
+    ],
+    [
+      "cfd_final_00001",
+      "C2",
+      "C2_ROOT_HOG324_FULL_v1",
+      324,
+      "<f8",
+      2592,
+      "56151e41f578a4843bd0478841860c415405a2532b11dd2d5de9bb1ea12bba44"
+    ]
+  ]
+}

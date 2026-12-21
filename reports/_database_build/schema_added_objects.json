@@ -1,0 +1,80 @@
+[
+  {
+    "type": "index",
+    "name": "FourFeatureResults_image",
+    "tbl_name": "FourFeatureResults",
+    "sql": "CREATE INDEX FourFeatureResults_image ON FourFeatureResults(image_id,mode)"
+  },
+  {
+    "type": "index",
+    "name": "FourFeatureRuns_query",
+    "tbl_name": "FourFeatureRuns",
+    "sql": "CREATE INDEX FourFeatureRuns_query ON FourFeatureRuns(query_image_id,created_at)"
+  },
+  {
+    "type": "index",
+    "name": "FourFeatureVectors_lookup",
+    "tbl_name": "FeatureVectors",
+    "sql": "CREATE INDEX FourFeatureVectors_lookup ON FeatureVectors(feature_version,status,image_id)"
+  },
+  {
+    "type": "table",
+    "name": "FourFeatureArtifacts",
+    "tbl_name": "FourFeatureArtifacts",
+    "sql": "CREATE TABLE FourFeatureArtifacts (\n    feature_version TEXT NOT NULL REFERENCES FeatureVersions(feature_version),\n    artifact_name TEXT NOT NULL,\n    artifact_data BLOB NOT NULL,\n    artifact_sha256 TEXT NOT NULL CHECK(length(artifact_sha256)=64),\n    source_path TEXT NOT NULL,\n    PRIMARY KEY(feature_version,artifact_name)\n)"
+  },
+  {
+    "type": "table",
+    "name": "FourFeatureCalibrations",
+    "tbl_name": "FourFeatureCalibrations",
+    "sql": "CREATE TABLE FourFeatureCalibrations (\n    calibration_id TEXT NOT NULL PRIMARY KEY REFERENCES Calibrations(calibration_id),\n    policy_sha256 TEXT NOT NULL CHECK(length(policy_sha256)=64),\n    epsilon_c1 REAL NOT NULL CHECK(epsilon_c1>0 AND epsilon_c1<1),\n    params_sha256 TEXT NOT NULL CHECK(length(params_sha256)=64),\n    pairs_sha256 TEXT NOT NULL CHECK(length(pairs_sha256)=64),\n    feature_versions_json TEXT NOT NULL,\n    configuration TEXT NOT NULL\n)"
+  },
+  {
+    "type": "table",
+    "name": "FourFeatureMigrations",
+    "tbl_name": "FourFeatureMigrations",
+    "sql": "CREATE TABLE FourFeatureMigrations (\n    extension_version TEXT NOT NULL PRIMARY KEY,\n    migration_sha256 TEXT NOT NULL CHECK(length(migration_sha256)=64),\n    source_database_sha256 TEXT NOT NULL CHECK(length(source_database_sha256)=64),\n    authority_data BLOB NOT NULL,\n    authority_sha256 TEXT NOT NULL CHECK(length(authority_sha256)=64),\n    policy_data BLOB NOT NULL,\n    policy_sha256 TEXT NOT NULL CHECK(length(policy_sha256)=64),\n    created_at TEXT NOT NULL\n)"
+  },
+  {
+    "type": "table",
+    "name": "FourFeatureResults",
+    "tbl_name": "FourFeatureResults",
+    "sql": "CREATE TABLE FourFeatureResults (\n    run_id TEXT NOT NULL REFERENCES FourFeatureRuns(run_id),\n    mode TEXT NOT NULL CHECK(mode IN ('a','b','c1','c2','fusion')),\n    rank INTEGER NOT NULL CHECK(rank>0),\n    image_id TEXT NOT NULL REFERENCES Images(image_id),\n    dA REAL NOT NULL CHECK(dA>=0 AND dA<1e308),\n    dB REAL NOT NULL CHECK(dB>=0 AND dB<1e308),\n    dC1 REAL NOT NULL CHECK(dC1>=0 AND dC1<1e308),\n    dC2 REAL NOT NULL CHECK(dC2>=0 AND dC2<1e308),\n    normalized_a REAL NOT NULL CHECK(normalized_a>=0 AND normalized_a<1e308),\n    normalized_b REAL NOT NULL CHECK(normalized_b>=0 AND normalized_b<1e308),\n    normalized_c1 REAL NOT NULL CHECK(normalized_c1>=0 AND normalized_c1<1e308),\n    normalized_c2 REAL NOT NULL CHECK(normalized_c2>=0 AND normalized_c2<1e308),\n    D REAL NOT NULL CHECK(D>=0 AND D<1e308),\n    score REAL NOT NULL CHECK(score>=0 AND score<1e308),\n    PRIMARY KEY(run_id,mode,rank),\n    UNIQUE(run_id,mode,image_id)\n)"
+  },
+  {
+    "type": "table",
+    "name": "FourFeatureRunComponents",
+    "tbl_name": "FourFeatureRunComponents",
+    "sql": "CREATE TABLE FourFeatureRunComponents (\n    run_id TEXT NOT NULL,\n    calibration_id TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    feature_version TEXT NOT NULL,\n    weight REAL NOT NULL CHECK(weight>=0 AND weight<=1.000000000001),\n    median REAL NOT NULL CHECK(median>=0 AND median<1e308),\n    PRIMARY KEY(run_id,kind),\n    UNIQUE(run_id,feature_version),\n    FOREIGN KEY(run_id,calibration_id) REFERENCES FourFeatureRuns(run_id,calibration_id),\n    FOREIGN KEY(kind,feature_version) REFERENCES FourFeatureVersionLocks(kind,feature_version),\n    FOREIGN KEY(calibration_id,feature_version) REFERENCES CalibrationComponents(calibration_id,feature_version)\n)"
+  },
+  {
+    "type": "table",
+    "name": "FourFeatureRuns",
+    "tbl_name": "FourFeatureRuns",
+    "sql": "CREATE TABLE FourFeatureRuns (\n    run_id TEXT NOT NULL PRIMARY KEY,\n    created_at TEXT NOT NULL,\n    query_image_id TEXT NOT NULL REFERENCES Images(image_id),\n    query_path TEXT NOT NULL,\n    query_sha256 TEXT NOT NULL CHECK(length(query_sha256)=64),\n    calibration_id TEXT NOT NULL REFERENCES FourFeatureCalibrations(calibration_id),\n    weight_a REAL NOT NULL CHECK(weight_a>=0 AND weight_a<=1.000000000001),\n    weight_b REAL NOT NULL CHECK(weight_b>=0 AND weight_b<=1.000000000001),\n    weight_c1 REAL NOT NULL CHECK(weight_c1>=0 AND weight_c1<=1.000000000001),\n    weight_c2 REAL NOT NULL CHECK(weight_c2>=0 AND weight_c2<=1.000000000001),\n    top_k INTEGER NOT NULL CHECK(top_k>0),\n    status TEXT NOT NULL CHECK(status IN ('ok','fusion_unavailable')),\n    missing_reason TEXT,\n    gallery_intersection_count INTEGER NOT NULL CHECK(gallery_intersection_count=1437),\n    candidate_count INTEGER NOT NULL CHECK(candidate_count>=0),\n    self_exclusion_count INTEGER NOT NULL CHECK(self_exclusion_count IN (0,1)),\n    ranked_candidate_count INTEGER NOT NULL CHECK(ranked_candidate_count>=0),\n    provenance_json TEXT NOT NULL,\n    UNIQUE(run_id,calibration_id),\n    CHECK(abs(weight_a+weight_b+weight_c1+weight_c2-1)<=1e-12),\n    CHECK(candidate_count=gallery_intersection_count-self_exclusion_count),\n    CHECK((status='ok' AND missing_reason IS NULL AND ranked_candidate_count=candidate_count)\n       OR (status='fusion_unavailable' AND missing_reason IS NOT NULL AND ranked_candidate_count=0))\n)"
+  },
+  {
+    "type": "table",
+    "name": "FourFeatureVectorBindings",
+    "tbl_name": "FourFeatureVectorBindings",
+    "sql": "CREATE TABLE FourFeatureVectorBindings (\n    image_id TEXT NOT NULL,\n    feature_version TEXT NOT NULL,\n    source_row_index INTEGER NOT NULL CHECK(source_row_index>=0),\n    source_vector_sha256 TEXT NOT NULL CHECK(length(source_vector_sha256)=64),\n    source_image_sha256 TEXT NOT NULL CHECK(length(source_image_sha256)=64),\n    PRIMARY KEY(image_id,feature_version),\n    UNIQUE(feature_version,source_row_index),\n    FOREIGN KEY(image_id,feature_version) REFERENCES FeatureVectors(image_id,feature_version)\n)"
+  },
+  {
+    "type": "table",
+    "name": "FourFeatureVersionLocks",
+    "tbl_name": "FourFeatureVersionLocks",
+    "sql": "CREATE TABLE FourFeatureVersionLocks (\n    kind TEXT NOT NULL PRIMARY KEY CHECK(kind IN ('a','b','c1','c2')),\n    feature_version TEXT NOT NULL UNIQUE REFERENCES FeatureVersions(feature_version),\n    version_record_sha256 TEXT NOT NULL CHECK(length(version_record_sha256)=64),\n    vector_artifact_sha256 TEXT NOT NULL CHECK(length(vector_artifact_sha256)=64),\n    UNIQUE(kind,feature_version)\n)"
+  },
+  {
+    "type": "trigger",
+    "name": "FourFeatureResult_contract",
+    "tbl_name": "FourFeatureResults",
+    "sql": "CREATE TRIGGER FourFeatureResult_contract BEFORE INSERT ON FourFeatureResults BEGIN\n    SELECT CASE WHEN (SELECT status FROM FourFeatureRuns WHERE run_id=NEW.run_id)!='ok'\n        THEN RAISE(ABORT,'unavailable query cannot produce results') END;\n    SELECT CASE WHEN NEW.rank>(SELECT top_k FROM FourFeatureRuns WHERE run_id=NEW.run_id)\n        THEN RAISE(ABORT,'rank exceeds top_k') END;\n    SELECT CASE WHEN NEW.image_id=(SELECT query_image_id FROM FourFeatureRuns WHERE run_id=NEW.run_id)\n        THEN RAISE(ABORT,'self match is excluded') END;\n    SELECT CASE WHEN (SELECT count(*) FROM FourFeatureRunComponents WHERE run_id=NEW.run_id)!=4\n        THEN RAISE(ABORT,'four versioned components required') END;\n    SELECT CASE WHEN NOT EXISTS(SELECT 1 FROM FourFeatureRuns r JOIN CalibrationCandidates c\n        ON c.calibration_id=r.calibration_id WHERE r.run_id=NEW.run_id AND c.image_id=NEW.image_id)\n        THEN RAISE(ABORT,'candidate outside calibrated four-way pool') END;\nEND"
+  },
+  {
+    "type": "view",
+    "name": "FourFeatureCoverage",
+    "tbl_name": "FourFeatureCoverage",
+    "sql": "CREATE VIEW FourFeatureCoverage AS\nSELECT f.feature_name,v.feature_version,v.status,count(*) AS record_count\nFROM FeatureVectors v JOIN FeatureVersions f USING(feature_version)\nGROUP BY v.feature_version,v.status"
+  }
+]

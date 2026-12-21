@@ -1,0 +1,135 @@
+[
+  {
+    "table": "CalibrationCandidates",
+    "source_rows": 1437,
+    "current_rows": 2874,
+    "policy": "append_only",
+    "exact_preserved": true
+  },
+  {
+    "table": "CalibrationComponents",
+    "source_rows": 2,
+    "current_rows": 6,
+    "policy": "append_only",
+    "exact_preserved": true
+  },
+  {
+    "table": "CalibrationPairDistances",
+    "source_rows": 40000,
+    "current_rows": 120000,
+    "policy": "append_only",
+    "exact_preserved": true
+  },
+  {
+    "table": "CalibrationPairs",
+    "source_rows": 20000,
+    "current_rows": 40000,
+    "policy": "append_only",
+    "exact_preserved": true
+  },
+  {
+    "table": "Calibrations",
+    "source_rows": 1,
+    "current_rows": 2,
+    "policy": "append_only",
+    "exact_preserved": true
+  },
+  {
+    "table": "DatasetVersions",
+    "source_rows": 1,
+    "current_rows": 1,
+    "policy": "unchanged",
+    "exact_preserved": true
+  },
+  {
+    "table": "EyeCoordinateSources",
+    "source_rows": 1438,
+    "current_rows": 1438,
+    "policy": "unchanged",
+    "exact_preserved": true
+  },
+  {
+    "table": "EyeCoordinates",
+    "source_rows": 1441,
+    "current_rows": 1441,
+    "policy": "unchanged",
+    "exact_preserved": true
+  },
+  {
+    "table": "EyeMeasurementAttempts",
+    "source_rows": 1438,
+    "current_rows": 1438,
+    "policy": "unchanged",
+    "exact_preserved": true
+  },
+  {
+    "table": "EyeMeasurementBatches",
+    "source_rows": 1,
+    "current_rows": 1,
+    "policy": "unchanged",
+    "exact_preserved": true
+  },
+  {
+    "table": "FeatureVectors",
+    "source_rows": 2876,
+    "current_rows": 5752,
+    "policy": "append_only",
+    "exact_preserved": true
+  },
+  {
+    "table": "FeatureVersions",
+    "source_rows": 2,
+    "current_rows": 4,
+    "policy": "append_only",
+    "exact_preserved": true
+  },
+  {
+    "table": "Images",
+    "source_rows": 1438,
+    "current_rows": 1438,
+    "policy": "unchanged",
+    "exact_preserved": true
+  },
+  {
+    "table": "NormalizationStages",
+    "source_rows": 3,
+    "current_rows": 3,
+    "policy": "unchanged",
+    "exact_preserved": true
+  },
+  {
+    "table": "Persons",
+    "source_rows": 407,
+    "current_rows": 407,
+    "policy": "unchanged",
+    "exact_preserved": true
+  },
+  {
+    "table": "QueryVectors",
+    "source_rows": 36,
+    "current_rows": 36,
+    "policy": "unchanged",
+    "exact_preserved": true
+  },
+  {
+    "table": "RetrievalResults",
+    "source_rows": 80,
+    "current_rows": 80,
+    "policy": "unchanged",
+    "exact_preserved": true
+  },
+  {
+    "table": "RetrievalRuns",
+    "source_rows": 18,
+    "current_rows": 18,
+    "policy": "unchanged",
+    "exact_preserved": true
+  },
+  {
+    "table": "SchemaInfo",
+    "source_rows": 1,
+    "current_rows": 1,
+    "policy": "unchanged",
+    "exact_preserved": true
+  }
+]

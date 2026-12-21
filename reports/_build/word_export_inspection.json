@@ -1,0 +1,286 @@
+[
+  {
+    "path": "report\\Báo Cáo.docx",
+    "parts": 19,
+    "media": [
+      [
+        "word/media/image2.png",
+        249032
+      ],
+      [
+        "word/media/image3.png",
+        68550
+      ],
+      [
+        "word/media/image1.png",
+        102950
+      ],
+      [
+        "word/media/image5.png",
+        2569201
+      ],
+      [
+        "word/media/image4.png",
+        158917
+      ],
+      [
+        "word/media/image6.png",
+        2325586
+      ]
+    ],
+    "other_large": [
+      [
+        "word/document.xml",
+        483283
+      ],
+      [
+        "word/fonts/NotoSansSymbols-regular.ttf",
+        183620
+      ],
+      [
+        "word/fonts/NotoSansSymbols-bold.ttf",
+        183344
+      ]
+    ],
+    "external_relationships": [],
+    "fields": [],
+    "equations": 0,
+    "settings": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r<w:settings xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:wne=\"http://schemas.microsoft.com/office/word/2006/wordml\" xmlns:sl=\"http://schemas.openxmlformats.org/schemaLibrary/2006/main\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:pic=\"http://schemas.openxmlformats.org/drawingml/2006/picture\" xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:lc=\"http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas\" xmlns:dgm=\"http://schemas.openxmlformats.org/drawingml/2006/diagram\" xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\" xmlns:wpg=\"http://schemas.microsoft.com/office/word/2010/wordprocessingGroup\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns=\"http://schemas.microsoft.com/office/tasks/2019/documenttasks\" xmlns:cr=\"http://schemas.microsoft.com/office/comments/2020/reactions\"><w:embedTrueTypeFonts w:val=\"1\"/><w:defaultTabStop w:val=\"720\"/><w:compat><w:compatSetting w:val=\"15\" w:name=\"compatibilityMode\" w:uri=\"http://schemas.microsoft.com/office/word\"/></w:compat><w:clrSchemeMapping w:bg1=\"light1\" w:t1=\"dark1\" w:bg2=\"light2\" w:t2=\"dark2\" w:accent1=\"accent1\" w:accent2=\"accent2\" w:accent3=\"accent3\" w:accent4=\"accent4\" w:accent5=\"accent5\" w:accent6=\"accent6\" w:hyperlink=\"hyperlink\" w:followedHyperlink=\"followedHyperlink\"/></w:settings>",
+    "font_table": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r<w:fonts xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:wne=\"http://schemas.microsoft.com/office/word/2006/wordml\" xmlns:sl=\"http://schemas.openxmlformats.org/schemaLibrary/2006/main\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:pic=\"http://schemas.openxmlformats.org/drawingml/2006/picture\" xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:lc=\"http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas\" xmlns:dgm=\"http://schemas.openxmlformats.org/drawingml/2006/diagram\" xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\" xmlns:wpg=\"http://schemas.microsoft.com/office/word/2010/wordprocessingGroup\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns=\"http://schemas.microsoft.com/office/tasks/2019/documenttasks\" xmlns:cr=\"http://schemas.microsoft.com/office/comments/2020/reactions\"><w:font w:name=\"Cambria\"/><w:font w:name=\"Calibri\"/><w:font w:name=\"Times New Roman\"/><w:font w:name=\"Gungsuh\"/><w:font w:name=\"Noto Sans Symbols\"><w:embedRegular w:fontKey=\"{00000000-0000-0000-0000-000000000000}\" r:id=\"rId1\" w:subsetted=\"0\"/><w:embedBold w:fontKey=\"{00000000-0000-0000-0000-000000000000}\" r:id=\"rId2\" w:subsetted=\"0\"/></w:font></w:fonts>",
+    "sectPr": [
+      "<ns0:sectPr xmlns:ns0=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><ns0:pgSz ns0:h=\"16834\" ns0:w=\"11909\" ns0:orient=\"portrait\" /><ns0:pgMar ns0:bottom=\"1138\" ns0:top=\"1138\" ns0:left=\"1699\" ns0:right=\"1138\" ns0:header=\"720\" ns0:footer=\"720\" /><ns0:pgNumType ns0:start=\"1\" /></ns0:sectPr>"
+    ],
+    "fonts": {
+      "Times New Roman": 3404,
+      "Gungsuh": 56
+    },
+    "objects": []
+  },
+  {
+    "path": "reports\\BAO_CAO_BTL_HE_CSDL_DA_PHUONG_TIEN_FULL.docx",
+    "parts": 51,
+    "media": [
+      [
+        "word/media/image25.png",
+        629903
+      ],
+      [
+        "word/media/image23.png",
+        216484
+      ],
+      [
+        "word/media/image24.png",
+        209554
+      ],
+      [
+        "word/media/image21.png",
+        116211
+      ],
+      [
+        "word/media/image20.png",
+        3899305
+      ],
+      [
+        "word/media/image19.png",
+        1234505
+      ],
+      [
+        "word/media/image22.png",
+        457737
+      ],
+      [
+        "word/media/image18.png",
+        197424
+      ],
+      [
+        "word/media/image16.png",
+        230193
+      ],
+      [
+        "word/media/image6.png",
+        2569201
+      ],
+      [
+        "word/media/image5.png",
+        2325586
+      ],
+      [
+        "word/media/image4.png",
+        102950
+      ],
+      [
+        "word/media/image3.png",
+        158917
+      ],
+      [
+        "word/media/image2.png",
+        68550
+      ],
+      [
+        "word/media/image1.png",
+        249032
+      ],
+      [
+        "word/media/image7.png",
+        175535
+      ],
+      [
+        "word/media/image8.png",
+        1677973
+      ],
+      [
+        "word/media/image9.png",
+        770326
+      ],
+      [
+        "word/media/image15.png",
+        268220
+      ],
+      [
+        "word/media/image14.png",
+        229162
+      ],
+      [
+        "word/media/image13.png",
+        202496
+      ],
+      [
+        "word/media/image12.png",
+        727993
+      ],
+      [
+        "word/media/image11.png",
+        695327
+      ],
+      [
+        "word/media/image10.png",
+        1132572
+      ],
+      [
+        "word/media/image17.png",
+        167822
+      ]
+    ],
+    "other_large": [
+      [
+        "word/document.xml",
+        872764
+      ],
+      [
+        "word/fonts/font1.odttf",
+        183560
+      ],
+      [
+        "word/fonts/font7.odttf",
+        1163904
+      ],
+      [
+        "word/fonts/font6.odttf",
+        1202512
+      ],
+      [
+        "word/fonts/font5.odttf",
+        1615616
+      ],
+      [
+        "word/fonts/font4.odttf",
+        1650632
+      ],
+      [
+        "word/fonts/font3.odttf",
+        892620
+      ],
+      [
+        "word/fonts/font2.odttf",
+        1542676
+      ],
+      [
+        "word/fonts/font9.odttf",
+        453088
+      ],
+      [
+        "word/fonts/font8.odttf",
+        1574876
+      ]
+    ],
+    "external_relationships": [],
+    "fields": [
+      "TOC \\o \"1-3\" \\h \\z \\u",
+      " PAGEREF _Toc246534315 \\h ",
+      " PAGEREF _Toc246534316 \\h ",
+      " PAGEREF _Toc246534317 \\h ",
+      " PAGEREF _Toc246534318 \\h ",
+      " PAGEREF _Toc246534319 \\h ",
+      " PAGEREF _Toc246534320 \\h ",
+      " PAGEREF _Toc246534321 \\h ",
+      " PAGEREF _Toc246534322 \\h ",
+      " PAGEREF _Toc246534323 \\h ",
+      " PAGEREF _Toc246534324 \\h ",
+      " PAGEREF _Toc246534325 \\h ",
+      " PAGEREF _Toc246534326 \\h ",
+      " PAGEREF _Toc246534327 \\h ",
+      " PAGEREF _Toc246534328 \\h ",
+      " PAGEREF _Toc246534329 \\h ",
+      " PAGEREF _Toc246534330 \\h ",
+      " PAGEREF _Toc246534331 \\h ",
+      " PAGEREF _Toc246534332 \\h ",
+      " PAGEREF _Toc246534333 \\h ",
+      " PAGEREF _Toc246534334 \\h ",
+      " PAGEREF _Toc246534335 \\h ",
+      " PAGEREF _Toc246534336 \\h ",
+      " PAGEREF _Toc246534337 \\h ",
+      " PAGEREF _Toc246534338 \\h ",
+      " PAGEREF _Toc246534339 \\h ",
+      " PAGEREF _Toc246534340 \\h ",
+      " PAGEREF _Toc246534341 \\h ",
+      " PAGEREF _Toc246534342 \\h ",
+      " PAGEREF _Toc246534343 \\h ",
+      " PAGEREF _Toc246534344 \\h ",
+      " PAGEREF _Toc246534345 \\h ",
+      " PAGEREF _Toc246534346 \\h ",
+      " PAGEREF _Toc246534347 \\h ",
+      " PAGEREF _Toc246534348 \\h ",
+      " PAGEREF _Toc246534349 \\h ",
+      " PAGEREF _Toc246534350 \\h ",
+      " PAGEREF _Toc246534351 \\h ",
+      " PAGEREF _Toc246534352 \\h ",
+      " PAGEREF _Toc246534353 \\h ",
+      " PAGEREF _Toc246534354 \\h ",
+      " PAGEREF _Toc246534355 \\h ",
+      " PAGEREF _Toc246534356 \\h ",
+      " PAGEREF _Toc246534357 \\h ",
+      " PAGEREF _Toc246534358 \\h ",
+      " PAGEREF _Toc246534359 \\h ",
+      " PAGEREF _Toc246534360 \\h ",
+      " PAGEREF _Toc246534361 \\h ",
+      " PAGEREF _Toc246534362 \\h ",
+      " PAGEREF _Toc246534363 \\h ",
+      " PAGEREF _Toc246534364 \\h ",
+      " PAGEREF _Toc246534365 \\h ",
+      " PAGEREF _Toc246534366 \\h ",
+      " PAGEREF _Toc246534367 \\h ",
+      " PAGEREF _Toc246534368 \\h ",
+      " PAGEREF _Toc246534369 \\h ",
+      " PAGEREF _Toc246534370 \\h ",
+      " PAGEREF _Toc246534371 \\h ",
+      " PAGEREF _Toc246534372 \\h ",
+      " PAGEREF _Toc246534373 \\h "
+    ],
+    "equations": 17,
+    "settings": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:settings xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" xmlns:sl=\"http://schemas.openxmlformats.org/schemaLibrary/2006/main\" mc:Ignorable=\"w14 w15 w16se\"><w:zoom w:percent=\"100\"/><w:embedTrueTypeFonts/><w:defaultTabStop w:val=\"720\"/><w:characterSpacingControl w:val=\"doNotCompress\"/><w:footnotePr><w:footnote w:id=\"-1\"/><w:footnote w:id=\"0\"/></w:footnotePr><w:endnotePr><w:endnote w:id=\"-1\"/><w:endnote w:id=\"0\"/></w:endnotePr><w:compat><w:compatSetting w:name=\"compatibilityMode\" w:uri=\"http://schemas.microsoft.com/office/word\" w:val=\"15\"/><w:compatSetting w:name=\"overrideTableStyleFontSizeAndJustification\" w:uri=\"http://schemas.microsoft.com/office/word\" w:val=\"1\"/><w:compatSetting w:name=\"enableOpenTypeFeatures\" w:uri=\"http://schemas.microsoft.com/office/word\" w:val=\"1\"/><w:compatSetting w:name=\"doNotFlipMirrorIndents\" w:uri=\"http://schemas.microsoft.com/office/word\" w:val=\"1\"/><w:compatSetting w:name=\"differentiateMultirowTableHeaders\" w:uri=\"http://schemas.microsoft.com/office/word\" w:val=\"1\"/></w:compat><w:rsids><w:rsidRoot w:val=\"002E2560\"/><w:rsid w:val=\"000719A1\"/><w:rsid w:val=\"002E2560\"/></w:rsids><m:mathPr><m:mathFont m:val=\"Cambria Math\"/><m:brkBin m:val=\"before\"/><m:brkBinSub m:val=\"--\"/><m:smallFrac m:val=\"0\"/><m:dispDef/><m:lMargin m:val=\"0\"/><m:rMargin m:val=\"0\"/><m:defJc m:val=\"centerGroup\"/><m:wrapIndent m:val=\"1440\"/><m:intLim m:val=\"subSup\"/><m:naryLim m:val=\"undOvr\"/></m:mathPr><w:themeFontLang w:val=\"en-US\"/><w:clrSchemeMapping w:bg1=\"light1\" w:t1=\"dark1\" w:bg2=\"light2\" w:t2=\"dark2\" w:accent1=\"accent1\" w:accent2=\"accent2\" w:accent3=\"accent3\" w:accent4=\"accent4\" w:accent5=\"accent5\" w:accent6=\"accent6\" w:hyperlink=\"hyperlink\" w:followedHyperlink=\"followedHyperlink\"/><w:doNotIncludeSubdocsInStats/><w:doNotAutoCompressPictures/><w:shapeDefaults><o:shapedefaults v:ext=\"edit\" spidmax=\"1026\"/><o:shapelayout v:ext=\"edit\"><o:idmap v:ext=\"edit\" data=\"1\"/></o:shapelayout></w:shapeDefaults><w:decimalSymbol w:val=\",\"/><w:listSeparator w:val=\",\"/><w15:docId w15:val=\"{E5369B37-4545-4E82-A037-7BCD85996638}\"/></w:settings>",
+    "font_table": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:fonts xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" mc:Ignorable=\"w14 w15 w16se\"><w:font w:name=\"Noto Sans Symbols\"><w:charset w:val=\"00\"/><w:family w:val=\"auto\"/><w:pitch w:val=\"default\"/><w:embedRegular r:id=\"rId1\" w:fontKey=\"{8968E8D4-22D0-4B63-B276-7EEFA0D7BF76}\"/></w:font><w:font w:name=\"Times New Roman\"><w:panose1 w:val=\"02020603050405020304\"/><w:charset w:val=\"00\"/><w:family w:val=\"roman\"/><w:pitch w:val=\"variable\"/><w:sig w:usb0=\"E0002EFF\" w:usb1=\"C000785B\" w:usb2=\"00000009\" w:usb3=\"00000000\" w:csb0=\"000001FF\" w:csb1=\"00000000\"/></w:font><w:font w:name=\"Cambria\"><w:panose1 w:val=\"02040503050406030204\"/><w:charset w:val=\"00\"/><w:family w:val=\"roman\"/><w:pitch w:val=\"variable\"/><w:sig w:usb0=\"E00006FF\" w:usb1=\"420024FF\" w:usb2=\"02000000\" w:usb3=\"00000000\" w:csb0=\"0000019F\" w:csb1=\"00000000\"/><w:embedRegular r:id=\"rId2\" w:fontKey=\"{79F2AB97-3968-4335-9C51-6BF794F1F9EC}\"/><w:embedItalic r:id=\"rId3\" w:fontKey=\"{4FBB41BF-3981-43F9-843B-37AEF2A2F26F}\"/></w:font><w:font w:name=\"Calibri\"><w:panose1 w:val=\"020F0502020204030204\"/><w:charset w:val=\"00\"/><w:family w:val=\"swiss\"/><w:pitch w:val=\"variable\"/><w:sig w:usb0=\"E4002EFF\" w:usb1=\"C200247B\" w:usb2=\"00000009\" w:usb3=\"00000000\" w:csb0=\"000001FF\" w:csb1=\"00000000\"/><w:embedRegular r:id=\"rId4\" w:fontKey=\"{64F2620A-A08E-4F17-A66C-44C49AD3F222}\"/><w:embedBold r:id=\"rId5\" w:fontKey=\"{AC817373-8607-40DD-9231-A5A42F4FCF67}\"/><w:embedItalic r:id=\"rId6\" w:fontKey=\"{87B1123D-315E-4F2F-B509-CC14D34A8BF9}\"/><w:embedBoldItalic r:id=\"rId7\" w:fontKey=\"{AC866198-F779-45C6-A862-D8AEAD4E44D5}\"/></w:font><w:font w:name=\"Gungsuh\"><w:altName w:val=\"Times New Roman\"/><w:charset w:val=\"00\"/><w:family w:val=\"auto\"/><w:pitch w:val=\"default\"/></w:font><w:font w:name=\"Cambria Math\"><w:panose1 w:val=\"02040503050406030204\"/><w:charset w:val=\"00\"/><w:family w:val=\"roman\"/><w:pitch w:val=\"variable\"/><w:sig w:usb0=\"E00006FF\" w:usb1=\"420024FF\" w:usb2=\"02000000\" w:usb3=\"00000000\" w:csb0=\"0000019F\" w:csb1=\"00000000\"/><w:embedItalic r:id=\"rId8\" w:fontKey=\"{30FEC8B5-E6B3-421A-AEF5-CB282DA1AF7A}\"/></w:font><w:font w:name=\"Consolas\"><w:panose1 w:val=\"020B0609020204030204\"/><w:charset w:val=\"00\"/><w:family w:val=\"modern\"/><w:pitch w:val=\"fixed\"/><w:sig w:usb0=\"E00006FF\" w:usb1=\"0000FCFF\" w:usb2=\"00000001\" w:usb3=\"00000000\" w:csb0=\"0000019F\" w:csb1=\"00000000\"/><w:embedRegular r:id=\"rId9\" w:fontKey=\"{1851A684-1F49-462F-8731-B6B8B62CF149}\"/></w:font></w:fonts>",
+    "sectPr": [
+      "<ns0:sectPr xmlns:ns0=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:ns1=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" ns0:rsidR=\"002E2560\"><ns0:footerReference ns0:type=\"default\" ns1:id=\"rId32\" /><ns0:pgSz ns0:w=\"11909\" ns0:h=\"16834\" /><ns0:pgMar ns0:top=\"1138\" ns0:right=\"1138\" ns0:bottom=\"1138\" ns0:left=\"1699\" ns0:header=\"720\" ns0:footer=\"720\" ns0:gutter=\"0\" /><ns0:pgNumType ns0:start=\"1\" /><ns0:cols ns0:space=\"720\" /><ns0:titlePg /></ns0:sectPr>"
+    ],
+    "fonts": {
+      "Times New Roman": 6916,
+      "minorHAnsi": 118,
+      "minorEastAsia": 59,
+      "minorBidi": 59,
+      "Gungsuh": 56,
+      "Cambria Math": 510,
+      "Consolas": 60
+    },
+    "objects": []
+  }
+]

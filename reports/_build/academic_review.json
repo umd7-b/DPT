@@ -1,0 +1,469 @@
+{
+  "status": "CONTENT_REVIEW_PASS_WITH_INTEGRATION_FINDINGS",
+  "date_local": "2026-11-25",
+  "timezone": "Asia/Saigon",
+  "reviewed_files": [
+    "features_blocks.json",
+    "database_blocks.json",
+    "web_intro_blocks.json",
+    "fusion_blocks.json",
+    "web_evaluation_blocks.json"
+  ],
+  "drafts_sha256": {
+    "features_blocks.json": "38e2bb405809b2ff1ec76e8db71bfbaedc4ff57041bb5d3a73e94e9d648c8883",
+    "database_blocks.json": "ea279f8244cd66a88bde16ad2222020cc807b0ad824ebc19116f43d8f68e6f11",
+    "web_intro_blocks.json": "ca5fed3840da88a39ee84fb762ba0d9a94169ab1f237197d7156439278d433b6",
+    "fusion_blocks.json": "e78aad68c285f419e0a6bf7a61a36dedebf373a36f6f1379b8b1fe19183fc871",
+    "web_evaluation_blocks.json": "18a697b6832a53f96b6bb951e3a7958866bfa83798402b020c7f841184b6b19f"
+  },
+  "references_file": "reports/_build/references_blocks.json",
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "required_presentation_fix",
+      "location": "reports/assets/erd_3_7b.png; erd_3_7c.png",
+      "finding": "Một số tên bảng/PK/FK tràn khỏi hộp; nhãn cardinality bị đường/hộp che. Ảnh đã xem trực quan.",
+      "action": "Wrap tiêu đề và khóa ghép, tăng chiều rộng ô hoặc chia lược đồ; render lại ở kích thước 6.1 inch trước nghiệm thu.",
+      "resolution_status": "RESOLVED_IN_CURRENT_DRAFT",
+      "resolution": "DB agent regenerated ERD assets; reviewer reopened3.7b/c and confirmed wrapped keys/headings fit boxes."
+    },
+    {
+      "id": "R2",
+      "severity": "required_integration_update",
+      "location": "web_evaluation_blocks.json §4.8.4; database_fusion_evidence.json benchmark",
+      "finding": "Bảng4.9 ghi SQL/query chưa đo, nhưng evidence mới có benchmark read-only.",
+      "action": "Bổ sung load median0.6243063 s và warm query median0.01589325 s theo đúng protocol; giữ A/B/C1/C2/import chưa đo riêng; không diễn giải suite timing thành latency.",
+      "resolution_status": "PENDING_ROOT_INTEGRATION_OR_RENDER"
+    },
+    {
+      "id": "R3",
+      "severity": "presentation_fix",
+      "location": "fusion_blocks.json Hình4.4/4.3; database_blocks.json Bảng3.8/3.9",
+      "finding": "Thứ tự hình 4.4 xuất hiện trước4.3; thiếu số bảng3.7.",
+      "action": "Đổi query/candidate thành Hình4.3 và comparison thành Hình4.4; đổi Bảng3.8→3.7 và3.9→3.8, cập nhật tham chiếu.",
+      "resolution_status": "PENDING_ROOT_INTEGRATION_OR_RENDER"
+    },
+    {
+      "id": "R4",
+      "severity": "source_path_fix",
+      "location": "features_blocks.json Bảng3.1 http.server module",
+      "finding": "Đường dẫn app/app.js không tồn tại; tệp thật là app/static/app.js.",
+      "action": "Chỉnh đúng đường dẫn trong bảng khi tích hợp.",
+      "resolution_status": "RESOLVED_IN_CURRENT_DRAFT",
+      "resolution": "Changed own technology table to app/static/app.js."
+    },
+    {
+      "id": "R5",
+      "severity": "recommended_academic_clarification",
+      "location": "original_docx_text.txt paragraph0157; new §3.2/§3.8",
+      "finding": "Bản gốc nói bốn vector nhưng lưu ba cột. Bản mới mô tả đúng3 nhóm/4 vector nhưng chưa nêu trực tiếp rằng ba cột là cách diễn đạt khái niệm cũ.",
+      "action": "Giữ nguyên câu Phần2; thêm câu lưu ý ở3.2 hoặc3.8: schema thật dùng FeatureVectors theo image_id/version, không triển khai ba cột vật lý.",
+      "resolution_status": "RESOLVED_IN_CURRENT_DRAFT",
+      "resolution": "Section3.2 explicitly distinguishes preserved legacy three-column wording from current FeatureVectors rows/version."
+    },
+    {
+      "id": "R6",
+      "severity": "recommended_academic_clarification",
+      "location": "original §1.1–1.3; new §4.8.5",
+      "finding": "Giới hạn1135/407 đã có. Các số legacy IPD29.45%,18–60 tuổi,yaw/pitch<5°,PNG chất lượng95 và alignment gốc vẫn cần note chưa xác minh; audit IPD centroid median30.66187965%, iris30.74760477%.",
+      "action": "Thêm đoạn ngắn nêu chênh lệch phép đo proxy và định nghĩa tâm mắt; không sửa dữ liệu/công thức/số legacy để ép khớp; không coi proxy là ground truth.",
+      "resolution_status": "RESOLVED_IN_CURRENT_DRAFT",
+      "resolution": "Added concise provenance-limit paragraph to3.7 with both IPD definitions, source audit, PNG95/age/pose/alignment limits."
+    },
+    {
+      "id": "R7",
+      "severity": "integration_gate",
+      "location": "final DOCX/PDF",
+      "finding": "Review này kiểm nội dung JSON/source, chưa thay thế kiểm toàn bộ trang Word/PDF.",
+      "action": "Bảo toàn Phần1/2, bìa/thành viên; cập nhật scope+TOC, thêm yêu cầu3/4, render mọi trang và kiểm heading/table/figure/equation/page numbers.",
+      "resolution_status": "PENDING_ROOT_INTEGRATION_OR_RENDER"
+    }
+  ],
+  "requirements": [
+    {
+      "section": "3.1",
+      "requirement": "Môi trường và version",
+      "evidence": "features_blocks.json",
+      "status": "PASS, chỉ cần sửa path R4"
+    },
+    {
+      "section": "3.2",
+      "requirement": "Kiến trúc trích xuất/module",
+      "evidence": "features_blocks.json + sơ đồ Hình3.1 từ root",
+      "status": "PASS nội dung; kiểm hình khi tích hợp"
+    },
+    {
+      "section": "3.3–3.6",
+      "requirement": "A/B/C1/C2 thực tế, hình và số",
+      "evidence": "features_blocks.json + features_evidence.json",
+      "status": "PASS"
+    },
+    {
+      "section": "3.7",
+      "requirement": "5751 vector/5752 trạng thái/missing_B",
+      "evidence": "features_blocks.json + SELECT SQLite",
+      "status": "PASS"
+    },
+    {
+      "section": "3.8",
+      "requirement": "Schema/ERD thật",
+      "evidence": "database_blocks.json + SQLite PRAGMA",
+      "status": "PASS nội dung; hình cần R1"
+    },
+    {
+      "section": "3.9–3.10",
+      "requirement": "SQL, byte round-trip, parity, backup",
+      "evidence": "database_blocks.json + database_fusion_evidence.json",
+      "status": "PASS"
+    },
+    {
+      "section": "4a",
+      "requirement": "Hai sơ đồ tìm kiếm và bảng input/output",
+      "evidence": "web_intro_blocks.json + sơ đồ từ root",
+      "status": "PASS nội dung; render diagram gate"
+    },
+    {
+      "section": "4b",
+      "requirement": "Vector thật, khoảng cách, median vàD",
+      "evidence": "fusion_blocks.json + SELECT read-only",
+      "status": "PASS"
+    },
+    {
+      "section": "4.5",
+      "requirement": "Top5 năm mode từ comparison thật",
+      "evidence": "fusion_blocks.json + comparison.png",
+      "status": "PASS"
+    },
+    {
+      "section": "4.6",
+      "requirement": "Import/crop/preview/extract/result screenshot",
+      "evidence": "web_evaluation_blocks.json + real captures",
+      "status": "PASS; scope fixture phân biệt rõ"
+    },
+    {
+      "section": "4.7",
+      "requirement": "Tests có nguồn và tách overlap",
+      "evidence": "web_evaluation_blocks.json + logs",
+      "status": "PASS; 260 distinct Python tests hợp nhất đúng2 venv"
+    },
+    {
+      "section": "4c",
+      "requirement": "Đánh giá đúng đắn, coverage,retrieval,hiệu năng,hạn chế",
+      "evidence": "web_evaluation_blocks.json",
+      "status": "PASS nội dung; cập nhật benchmark R2 và note R6"
+    }
+  ],
+  "independent_numeric_check": {
+    "query": "cfd_final_00001",
+    "candidate": "cfd_final_00038",
+    "medians": {
+      "A": 16.44198984041917,
+      "B": 10.81430055226477,
+      "C1": 0.30520587913351654,
+      "C2": 0.21819130381743668
+    },
+    "raw_distances": {
+      "A": 11.311268707634891,
+      "B": 6.985326867075205,
+      "C1": 0.07316749409123485,
+      "C2": 0.1264571155534992
+    },
+    "normalized_recomputed": {
+      "A": 0.687950108869975,
+      "B": 0.6459342263381953,
+      "C1": 0.23973159331544458,
+      "C2": 0.5795698891079936
+    },
+    "normalized_SQL": {
+      "A": 0.687950108869975,
+      "B": 0.6459342263381953,
+      "C1": 0.23973159331544458,
+      "C2": 0.5795698891079936
+    },
+    "normalized_exact": true,
+    "D_recomputed": 0.5382964544079022,
+    "D_SQL": 0.5382964544079022,
+    "D_exact": true
+  },
+  "confirmed_test_counts": {
+    "tests_suite": 196,
+    "pass_in_venv311": 194,
+    "skip_in_venv311": 2,
+    "database": 36,
+    "app_final": 28,
+    "uniface": 8,
+    "uniface_repeated": 6,
+    "uniface_covers_skips": 2,
+    "distinct_passed_union": 260,
+    "sources": [
+      "app/evidence/external_v1/regression_tests.json",
+      "app/evidence/external_v1/app_final_tests.json",
+      "app/evidence/external_v1/uniface_tests.log"
+    ]
+  },
+  "original_inconsistencies": [
+    {
+      "paragraph": 157,
+      "text": "bốn vector ứng với ba bộ thuộc tính, lưu thành ba cột riêng",
+      "preserve": true
+    },
+    {
+      "paragraph": 30,
+      "text": "1135 người phân biệt;303 ảnh cảm xúc",
+      "status": "UNVERIFIED toàn kho;407 source-scoped CFD person IDs,728 HF unknown"
+    },
+    {
+      "paragraph": 42,
+      "text": "IPD median29.45%,min27.23%,max32.61%,eye y40%",
+      "status": "Nguồn audit đo centroid/iris khác; không sửalegacy, cần ghi giới hạn"
+    },
+    {
+      "paragraph": 30,
+      "text": "PNG(chất lượng95)",
+      "status": "Thiếu provenance encoder; không suy nénPNG từquality95"
+    }
+  ],
+  "table_source_review": [
+    {
+      "file": "features_blocks.json",
+      "index": 2,
+      "caption": "Bảng 3.1. Công nghệ và phiên bản được xác minh",
+      "adjacent_source_or_explanation": "Hệ thống được triển khai bằng Python theo các mô-đun trích xuất, truy hồi và quản trị dữ liệu. Đầu vào của kho là ảnh chân dung 256×256 pixel; OpenCV đọc ảnh ở thứ tự kênh BGR uint8, còn giao diện và mô hình nhận RGB khi cần. Các vector dùng trong truy hồi hiện hành được lưu dưới dạng float64. Phiên bản trong Bảng 3.1 được đọc trực tiếp từ metadata các môi trường và đối chiếu với feature_schema.json; không suy ra từ tên thư mục. Hai môi trường .venv311 và .venv-uniface đều dùng Python 3.11.9 nhưng tách các phụ thuộc suy luận: A/MediaPipe chạy ở môi trường thứ nhất; B/UniFace và ONNX Runtime chạy ở môi trường thứ hai. Worker giao tiếp bằng artifact và JSON để tránh trộn site-packages. C1 và C2 xử lý NumPy/OpenCV, không yêu cầu chạy lại hai mô hình trên toàn kho. Các môi trường .venv/.venv-1 dùng Python 3.15 không phải căn cứ để gán phiên bản cho các lượt trích xuất đã được kiểm chứng. Kiến trúc Web và thông tin môi trường chạy ứng dụng được trình bày ở Phần 4."
+    },
+    {
+      "file": "features_blocks.json",
+      "index": 13,
+      "caption": "Bảng 3.2. Một số giá trị A thực tế của cfd_final_00001.png",
+      "adjacent_source_or_explanation": "Hình 3.2 cho thấy dữ liệu trung gian của cùng một ảnh; Bảng 3.2 chọn các chiều tọa độ và hình học để minh họa. Mọi chỉ số chiều trong Phần 3 dùng quy ước 0-based; ảnh 68 mốc giữ nguyên nhãn hiển thị 1…68 của output gốc. Các chiều 0…135 là tọa độ xen kẽ x,y; 136…149 theo thứ tự FEATURE_NAMES trong geometry_features.py. Toàn bộ giá trị còn lại được xác định bằng image_id, a_row_index trong metadata.csv và ma trận features_A_normalized.npy. UniFace BiSeNet RESNET18 phân loại pixel; mask da là class 1 và mask tóc là class 17. Luồng B hiện hành dùng raw masks, không erosion, không gộp class mũi và không lọc saturation để thay dữ liệu. Mỗi vùng phải có ít nhất 100 pixel. Chỉ pixel gốc được mask chọn mới tham gia thống kê, tránh đưa nền đen của ảnh hiển thị vào histogram. Hình 3.3 là mask dự đoán thật; mask hợp lệ về định dạng/hash không đồng nghĩa đã đạt kiểm định ngữ nghĩa bằng nhãn người gán."
+    },
+    {
+      "file": "features_blocks.json",
+      "index": 19,
+      "caption": "Bảng 3.3. Mẫu B144 của cfd_final_00001.png qua hai giai đoạn",
+      "adjacent_source_or_explanation": "B v2 thực hiện hai giai đoạn riêng: fit mean/sigma trên 24 Lab moments, chuẩn hóa 12 moments khi mỗi vùng vẫn tách riêng; sau đó ghép skin72+hair72, fit bộ thống kê final144 trên dữ liệu sau bước moments và chuẩn hóa cả 144 chiều. Cả hai giai đoạn dùng population std (ddof=0), divisor=1 nếu sigma<10⁻⁸, ngược lại divisor=sigma. Đây là quy ước của B đã khóa, không thay bằng sigma+epsilon của A. Các HS/Hue giữ nguyên ở bước Lab, nhưng vẫn được chuẩn hóa tại bước final144. Query áp dụng đúng hai bộ thống kê đóng băng theo cùng thứ tự. Nguồn Bảng 3.3 là features_B_raw.npy, features_B_after_moments.npy và features_B_normalized.npy trong color_features_report_v2, liên kết bằng feature_rows.csv. Với hf_merged_00209.png, vùng tóc không đáp ứng điều kiện tối thiểu nên trạng thái là missing_B; không tạo vector giả bằng zero-fill. Bảng manifest giữ đủ 1438 ảnh để phân biệt thiếu vector với ảnh bị loại khỏi catalog. 1437 ảnh còn lại cung cấp vector B hợp lệ."
+    },
+    {
+      "file": "features_blocks.json",
+      "index": 27,
+      "caption": "Bảng 3.4. Histogram C1 thực tế của cfd_final_00001.png",
+      "adjacent_source_or_explanation": "Không áp global L1, L2 hoặc Z-score cho C1: tổng mỗi vùng bằng 1 và tổng cả vector xấp xỉ 4. Khoảng cách sử dụng Chi-square với hệ số 0.5, trình bày tại mục 4.3. Lớp V04Context trong full_v04.py ràng buộc ROI mới với kernel lbp236.py giữ nguyên; dependency ROI v0.2 của spec ban đầu được lưu như lịch sử, không âm thầm sửa thành v0.4. Mỗi hàng vector gắn feature version C1_LBP236_FULL_ROI_V04_v1 và hash ROI/spec. Kiểm tra trực tiếp counts.npy, eligible_centres.npy và features_C1.npy xác nhận counts.sum=N và từng histogram bằng count/N trên toàn bộ 5752 vùng của 1438 ảnh. Bảng 3.4 và Hình 3.4 cùng lấy một hàng đã xác minh bằng image_id. Hiện có 1438 vector float64(236), không missing_C1; kết quả này chỉ xác nhận các điều kiện hình học/hỗ trợ/số học đã định nghĩa, không xóa các giới hạn của ROI."
+    },
+    {
+      "file": "features_blocks.json",
+      "index": 36,
+      "caption": "Bảng 3.5. Trung gian Root-HOG trên cfd_final_00001.png",
+      "adjacent_source_or_explanation": "Hình 3.6 bổ sung hướng gradient, histogram một cell/block và vector cuối, được vẽ trực tiếp từ raw_cells.npy, raw_blocks.npy và features_C2.npy. Ví dụ tại ROI(x=80,y=96), tương ứng pixel nguồn (128,128), cường độ trái/phải/trên/dưới là 201/205/199/201. Do đó Gx=4, Gy=2, magnitude=√20=4.472135955 và hướng 26.565051177° vào bin1. Tổng histogram của cell(2,2),bin1 là tổng nhiều pixel, không chỉ vote của pixel minh họa. Nguồn Bảng 3.5 là hand_calculation.json và các mảng full_v1. Tất cả 1438 vector C2 hữu hạn, không âm và L2 nằm trong [0.9999999999999998; 1.0000000000000002]. Phiên bản là C2_ROOT_HOG324_FULL_v1; crop, grayscale, border skip, hard bins, layout và epsilon là các chi tiết triển khai được công khai. C2 đo cấu trúc hướng biên trong crop, không cung cấp chứng nhận cùng danh tính."
+    },
+    {
+      "file": "features_blocks.json",
+      "index": 39,
+      "caption": "Bảng 3.6. Kết quả trích xuất được đối chiếu trực tiếp với artifact",
+      "adjacent_source_or_explanation": "Nguồn Bảng 3.5 là hand_calculation.json và các mảng full_v1. Tất cả 1438 vector C2 hữu hạn, không âm và L2 nằm trong [0.9999999999999998; 1.0000000000000002]. Phiên bản là C2_ROOT_HOG324_FULL_v1; crop, grayscale, border skip, hard bins, layout và epsilon là các chi tiết triển khai được công khai. C2 đo cấu trúc hướng biên trong crop, không cung cấp chứng nhận cùng danh tính. Nguồn Bảng 3.6 gồm metadata/feature_rows/extraction_status và các ma trận A/B v2, C1 full_v04, C2 full_v1; đã kiểm tra shape, dtype và tính hữu hạn. Kho gồm 710 ảnh CFD và 728 ảnh HF, tổng 1438 ảnh. 1437 ảnh có đủ bốn vector, tương ứng 99,930459%; ảnh duy nhất thiếu B là hf_merged_00209.png. Với 1438×4=5752 trạng thái theo ảnh/bộ, số vector thực có là 5751. Một bộ thiếu không làm xóa các vector hợp lệ khác, và hệ thống không zero-fill. Tổng 854 là 150+144+236+324 chiều của bốn biểu diễn, không phải mô tả một vector ghép được đo Euclid trực tiếp. Các độ đo khác nhau, đặc biệt Chi-square cho C1, được giữ riêng và chỉ tổng hợp sau hiệu chuẩn median ở Phần 4. Các số liệu phủ dữ liệu đo khả năng tạo vector theo điều kiện triển khai; chúng không phải Precision@5, Recall@5 hoặc độ chính xác nhận diện."
+    },
+    {
+      "file": "database_blocks.json",
+      "index": 3,
+      "caption": "Bảng 3.7. Các nhóm bảng và số bản ghi kiểm trực tiếp từ SQLite",
+      "adjacent_source_or_explanation": "Hệ thống dùng SQLite để quản trị metadata ảnh, phiên bản đặc trưng, vector, tham số chuẩn hóa, hiệu chuẩn khoảng cách và lịch sử tìm kiếm. Ảnh được tham chiếu bằng đường dẫn và SHA-256; các vector được lưu trực tiếp dưới dạng BLOB có khai báo kiểu dữ liệu. Lựa chọn SQLite, tên bảng/cột và cơ chế migration là quy ước triển khai của nhóm; tài liệu nền tảng không bắt buộc một DBMS hoặc một thiết kế SQL cụ thể. CSDL hiện hành là database/four_feature_v1/data/portrait_four_features_v1.sqlite3. Lược đồ được kiểm tra trực tiếp bằng sqlite_master, PRAGMA table_info và PRAGMA foreign_key_list. CSDL có 27 bảng: 19 bảng kế thừa và 8 bảng mở rộng bốn bộ. Migration bổ sung không ALTER cột cũ, giữ PRAGMA user_version=1 để tương thích luồng A/B; phiên bản mở rộng FOUR_FEATURE_SQLITE_v1 được quản lý riêng trong FourFeatureMigrations. Bảng 3.7 mô tả snapshot được kiểm tra khi biên soạn, không phải số truy vấn tối đa của phần mềm. Ba nhóm thuộc tính A/B/C được ánh xạ thành bốn feature_name A/B/C1/C2; C1 và C2 cùng logical_group=C nhưng có dimension, schema và normalization riêng. Tổng 854 chiều chỉ là tổng kích thước bốn vector, không được ghép lại để tính một khoảng cách Euclid chung. Hình 3.7a–d là bốn lược đồ con trích từ schema SQLite thật. PK và FK ghép được giữ nguyên, mũi tên nối bảng cha tới bảng con. Một số bảng neo xuất hiện lại để đọc quan hệ xuyên nhóm; đây là cùng một bảng vật lý. Những cột dữ liệu phụ được lược bớt trong hình để giữ khả năng đọc, không bổ sung bảng giả."
+    },
+    {
+      "file": "database_blocks.json",
+      "index": 30,
+      "caption": "Bảng 3.8. Bằng chứng kiểm chứng cơ sở dữ liệu",
+      "adjacent_source_or_explanation": "Sao lưu sử dụng SQLite backup API vào một tệp đích mới, sau đó mở read-only để kiểm integrity_check, foreign_key_check, số dòng và toàn bộ kết quả truy vấn. Khôi phục không chỉ cần tệp mở được: phải bảo toàn payload, calibration và full ranking. Bản backup và restored nghiệm thu có cùng SHA-256 0d40f0fc248813e52590620d52bfe0a68efe8df5a2088c12714f38dae8050949. Bảng 3.8 kết hợp bằng chứng nghiệm thu với kiểm tra trực tiếp trong lần biên soạn: 5751 payload được so lại bytes với từng hàng NPY nguồn, integrity_check trả ok, foreign_key_check không có vi phạm và các số dòng khớp. Ngoài kiểm tra tệp full_ranking_comparison.csv đủ 35900 dòng all_fields_exact=True, lần biên soạn đã tái chạy read-only năm query ở cả năm mode với top_k=1436: toàn bộ 35900 image_id, score, bốn khoảng cách thô/normalized và D khớp chính xác artifact nghiệm thu; 80000 khoảng cách calibration cũng khớp từng scalar đã lưu. Không phát sinh lịch sử mới và SHA-256 CSDL trước/sau không đổi. Kiểm chứng thứ hạng này so adapter SQLite với luồng file trên cùng hàm số học; tính đúng số học độc lập được kiểm riêng bằng oracle scalar math.fsum của Fusion, tránh coi hai đường đọc dùng chung công thức là hai oracle độc lập. Bộ nghiệm thu SQLite đã chạy 176 test PASS, gồm 140 regression A/B/C1/C2/Fusion, 19 test CSDL kế thừa và 17 test SQLite bốn bộ. Đây là một lần chạy gồm các nhóm có giao với báo cáo trước; không cộng 176 với 140 để quảng cáo số test độc lập. Các test hỏng payload/FK/UNIQUE và backup dùng bản sao RAM/tệp tạm, không sửa artifact đã nghiệm thu. Nguồn: database/four_feature_v1/evidence/tests.log; vector_roundtrip.csv; full_ranking_comparison.csv; verification.json; docs/audits/FOUR_FEATURE_DATABASE_VERIFICATION.md."
+    },
+    {
+      "file": "web_intro_blocks.json",
+      "index": 10,
+      "caption": "Bảng 4.1. Hợp đồng dữ liệu và chức năng từng module của luồng tìm kiếm.",
+      "adjacent_source_or_explanation": "Hình 4.2 mô tả trình tự xử lý ảnh mới. Preview là PNG 256×256 do backend tạo và cũng là tệp các worker đọc. Confirm Crop chỉ chấp nhận revision hiện tại, tránh trích xuất trên crop cũ. Worker A/C1/C2 chạy trong .venv311, worker B v2 chạy trong .venv-uniface; tham số chuẩn hóa được đóng băng từ kho, không fit lại theo ảnh truy vấn. Tất cả vector phải đúng kích thước, float64 hữu hạn và đúng phiên bản trước khi tính khoảng cách. Các nhánh lỗi dừng và xóa kết quả cũ; thiếu một bộ không chuyển sang Fusion ba bộ. Bảng 4.1 làm rõ sự khác biệt giữa ảnh RGB được trao đổi qua PNG và ảnh BGR mà OpenCV đọc trong worker. Lần kiểm số mặt dùng num_faces=5; lần lấy descriptor vẫn dùng num_faces=1 để giữ hành vi của bộ A đã khóa. Hai lần dùng cùng model MediaPipe, không coi việc detector trả một mặt là chứng nhận ảnh đáp ứng mọi điều kiện dataset. Crop thủ công và bicubic là luồng tiền xử lý hiện có; hệ thống ghi alignment_applied=False cho query import, chưa tái hiện hoặc chứng nhận alignment hai mắt của dữ liệu lịch sử."
+    },
+    {
+      "file": "fusion_blocks.json",
+      "index": 6,
+      "caption": "Bảng 4.2. Median hiệu chuẩn bốn độ đo",
+      "adjacent_source_or_explanation": "Để đưa các khoảng cách về thang so sánh, nhóm giữ nguyên 20000 cặp đại diện đã đóng băng từ gallery giao 1437 ảnh. Mỗi median mk được tính trên các khoảng cách của đúng bộ k, không dùng khoảng cách của query để fit lại. Hai median A/B kế thừa AB v2; median C1/C2 tính trên đúng các cặp đó. Bảng 4.2 ghi các giá trị đang lưu trong SQLite và artifact hiệu chuẩn."
+    },
+    {
+      "file": "fusion_blocks.json",
+      "index": 14,
+      "caption": "Bảng 4.3. Một số chiều của vector query cfd_final_00001 (chỉ số từ 0)",
+      "adjacent_source_or_explanation": "Ví dụ chọn query cfd_final_00001.png và ứng viên đứng đầu Fusion cfd_final_00038.png. Hình 4.3 là ảnh thật từ đường dẫn metadata SQLite, không phải ảnh minh họa sinh ra. Tất cả giá trị dưới đây được SELECT từ SQLite hoặc tính lại read-only từ BLOB; kết quả thô, normalized và D khớp chính xác hàng đã lưu. Bảng 4.3 chỉ chọn một số chiều để đọc. Toàn bộ vector truy xuất bằng PK(image_id,feature_version), giải mã vector_data với dtype <f8 và dimension đã lưu. Trong B144, vùng da chiếm [0,71], vùng tóc [72,143]; mỗi vùng gồm HSV [0,47], Lab [48,59], Hue vòng [60,71] tính theo offset vùng. Các giá trị trong bảng là đầu ra chuẩn hóa B v2, không được diễn giải như xác suất HSV thô. C1 gồm các đoạn [0,58], [59,117], [118,176], [177,235] theo thứ tự ROI đã khóa; tổng mỗi đoạn của query bằng 1,000000000000. C2 tổ chức chín block ×36 chiều, ví dụ block đầu [0,35] và block kế [36,71]; norm L2 toàn vector bằng 1.000000000000. Histogram/cell và vector trung gian thực tế được minh họa ở Phần 3; các giá trị ở đây lấy từ cùng image_id để nối mạch trích xuất–lưu trữ–truy vấn."
+    },
+    {
+      "file": "fusion_blocks.json",
+      "index": 18,
+      "caption": "Bảng 4.4. Khoảng cách CFD00001 → CFD00038 trước/sau median normalization",
+      "adjacent_source_or_explanation": "C1 gồm các đoạn [0,58], [59,117], [118,176], [177,235] theo thứ tự ROI đã khóa; tổng mỗi đoạn của query bằng 1,000000000000. C2 tổ chức chín block ×36 chiều, ví dụ block đầu [0,35] và block kế [36,71]; norm L2 toàn vector bằng 1.000000000000. Histogram/cell và vector trung gian thực tế được minh họa ở Phần 3; các giá trị ở đây lấy từ cùng image_id để nối mạch trích xuất–lưu trữ–truy vấn. Thay số ứng viên CFD00038 vào từng độ đo và chia cho median, thu được Bảng 4.4. Các phép tính nội bộ dùng float64 đầy đủ; bảng làm tròn 12 chữ số sau dấu thập phân."
+    },
+    {
+      "file": "fusion_blocks.json",
+      "index": 26,
+      "caption": "Bảng 4.5. Fusion Top-5 của cfd_final_00001 từ SQLite",
+      "adjacent_source_or_explanation": "Sai khác ở chữ số cuối khi tự cộng các ô đã làm tròn là sai số trình bày; D trong SQLite và D tái tính từ bốn BLOB đầy đủ bằng nhau chính xác ở float64. Không thay đổi epsilon, median hoặc trọng số để khớp kết quả. Top-5 trong Bảng 4.5 tăng dần theo D, loại query khỏi kết quả. Câu SQL dùng để lấy chính bảng này là:"
+    },
+    {
+      "file": "web_evaluation_blocks.json",
+      "index": 11,
+      "caption": "Bảng 4.6. Top-5 Fusion của query crop lại từ CFD00001; wA=wB=wC1=wC2=0,25.",
+      "adjacent_source_or_explanation": "Bằng chứng external query hiện có gồm hai loại fixture có truy vết từ cfd_final_00001.png. Mẫu thứ nhất chỉ mã hóa lại PNG với metadata/tên tệp khác; bytes khác catalog nhưng pixel giữ nguyên. Bốn vector trích lại đều có max absolute difference bằng 0 so với vector gallery trong đúng model/runtime của lần kiểm; 1437 ứng viên và năm Top-5 khớp oracle scalar. Đây là kiểm tra parity của pipeline, không đo khả năng khái quát với người mới. Mẫu thứ hai được crop bằng chuột thật trên Chrome tại x=13, y=6, size=221 rồi resize về 256×256. Bốn vector được trích từ pixel mới; SHA-256 của pixel BGR trình duyệt đọc lại khớp worker: 9c893e0745cfb4492a787059f26d70e7ba66ca390142e2af65acca46709eedf2. Top-1 là ảnh gốc cfd_final_00001.png vì PNG cuối không trùng bytes gallery; hành vi này phù hợp quy tắc loại self theo hash. Bảng 4.6 ghi lại Top-5 từ browser_query_result.json, không phải số liệu giả lập. Cả hai mẫu đều dẫn xuất từ ảnh đã thuộc dataset. Hồ sơ hiện chưa cung cấp thử nghiệm có nhãn relevance với ảnh chân dung hoàn toàn mới, chưa xuất hiện trong dataset. Vì vậy, kết quả trên chỉ chứng minh đường import → crop → trích xuất thật → tìm kiếm đã hoạt động và nhất quán số học, chưa chứng minh độ chính xác truy hồi trên ảnh ngoài tự nhiên hoặc nhận diện người mới. Ảnh minh họa lấy từ chính bộ dữ liệu và evidence sẵn có; không bổ sung ảnh người từ nguồn ngoài không rõ quyền sử dụng."
+    },
+    {
+      "file": "web_evaluation_blocks.json",
+      "index": 15,
+      "caption": "Bảng 4.7. Phạm vi và kết quả kiểm thử có bằng chứng.",
+      "adjacent_source_or_explanation": "Việc kiểm thử được chia thành kiểm tra số học đặc trưng/Fusion, tính toàn vẹn lưu trữ, API và thao tác trình duyệt. Bảng 4.7 tổng hợp các lần kiểm đã có log/artifact. Số vector, số cặp hiệu chuẩn và số dòng thứ hạng là lượng dữ liệu đối chiếu, không phải số test độc lập. Lần nghiệm thu gallery trước đây có 190 test và 12 kiểm tra browser; đây là mốc lịch sử được giữ nguyên, không cộng với lần hồi quy mở rộng để tăng tổng. Các đường dẫn external_v1 trong Bảng 4.7 có gốc app/evidence/. Số test Python phân biệt đã PASS khi hợp nhất đúng hai môi trường là 260 = 196 + 36 + 28: hai test bị skip ở .venv311 được chạy thành công trong .venv-uniface; sáu test UniFace còn lại là lần chạy lặp nên không cộng thêm. app_final_tests.json xác nhận 28 test ở lần cuối, trong khi regression_tests.json ghi 27 ở lần trước khi bổ sung kiểm alpha/metadata. Hai mốc này phản ánh diễn tiến kiểm thử, không phải số liệu mâu thuẫn bị tự sửa. Oracle external đối chiếu cả cấu trúc và giá trị: bốn vector float64 có kích thước 150/144/236/324; A/B/C1 sai số tối đa 0 và C2 sai số 1,388×10⁻¹⁷ so với phép tính độc lập. Bốn histogram C1 có tổng L1 bằng 1 trong sai số làm tròn. Kiểm browser dùng Chrome 158.0.8127.38, desktop 1600×1100 và mobile 390×844; tám nhóm external và tám nhóm crop được ghi riêng, không đổi tên thành số test Python. Lần gallery cũ dùng Chromium/Brave 158.0.8127.42. Kết luận pixel parity dùng lần Chrome đã đạt đối chiếu chính xác; không lấy lần thử browser có sai lệch canvas làm bằng chứng tương đương pixel."
+    },
+    {
+      "file": "web_evaluation_blocks.json",
+      "index": 27,
+      "caption": "Bảng 4.8. Ưu điểm và giới hạn khi diễn giải năm phương pháp truy hồi.",
+      "adjacent_source_or_explanation": "So sánh các dãy Top-5 ở mục 4.5 cho thấy thứ hạng thay đổi khi dùng các loại thông tin khác nhau. Bộ A ưu tiên cấu trúc tọa độ và tỷ lệ khuôn mặt; B ưu tiên phân bố màu da/tóc; C1 phản ánh mẫu kết cấu trong bốn ROI; C2 phản ánh phân bố hướng biên của crop cố định. Fusion kết hợp khoảng cách đã đưa về thang median, nên một ảnh có thể được tăng hạng khi tương đối gần ở nhiều thành phần. Nhận xét này giải thích cơ chế từ chính số liệu thành phần, không khẳng định Fusion luôn cho ảnh cùng người hoặc chất lượng cao hơn. Hiện chưa có bộ nhãn relevance hoặc person identity đầy đủ, đáng tin cậy cho toàn bộ gallery và các ảnh query độc lập. Vì vậy không tính Precision@5, Recall@5, mAP hay Hit@5, không dùng điểm Fusion làm xác suất nhận diện và không suy từ việc ảnh dẫn xuất truy hồi được ảnh gốc thành độ chính xác định danh. Đánh giá chất lượng truy hồi cần giao thức và ground truth bổ sung; các kiểm hiện tại tập trung vào tính đúng đắn kỹ thuật."
+    },
+    {
+      "file": "web_evaluation_blocks.json",
+      "index": 31,
+      "caption": "Bảng 4.9. Trạng thái phép đo hiệu năng có thể kết luận từ evidence hiện có.",
+      "adjacent_source_or_explanation": "Log regression_tests.json ghi thời gian 12,453 s cho suite tests, 27,063 s cho database/tests và 18,375 s cho app/tests ở mốc 27 test. Đây là thời gian chạy suite, có cả setup, fault injection và nhiều truy vấn; không được chia trung bình rồi gọi là độ trễ một truy vấn. Evidence hiện không ghi timer riêng cho trích A/B/C1/C2 hoặc tổng thời gian một ảnh import theo cùng giao thức benchmark. Phép đo bổ sung trong Bảng 4.9 dùng time.perf_counter, kết nối SQLite chỉ đọc và snapshot giữ nguyên hash. Load gồm giải mã 5751 vector và xác minh 80000 khoảng cách calibration; query dùng SqlFourGallery đã cache, một query cfd_final_00001 trả cả năm mode × Top-5 với persist=False. Năm lần load sau một warm-up có median 624,306 ms; mười lần query sau hai warm-up có median 15,893 ms. Các dãy thời gian thô và phương pháp nằm trong reports/_build/database_fusion_evidence.json, trường benchmark. Đây là phép đo cục bộ khi có công việc khác chạy đồng thời, chưa phải benchmark trên máy dành riêng; không suy ra độ trễ HTTP, browser hoặc toàn bộ ảnh import từ số đo này. Môi trường phép đo là Windows NT 10.0.26200, Python 3.11.9, NumPy 2.4.6, SQLite 3.45.1; CPU AMD Ryzen 7 7840H with Radeon 780M Graphics, 16 logical CPU. Registry báo Identifier AMD64 Family 25 Model 116 Stepping 1, trùng thông tin processor trong artifact benchmark; WinAPI báo tổng RAM vật lý 16312553472 byte, xấp xỉ 15,19 GiB. Thông tin phần cứng đọc bổ sung được lưu tại reports/_build/benchmark_environment.json. Thời gian riêng A/B/C1/C2 và ảnh import đầu-cuối chưa có giao thức đo lặp, nên vẫn ghi chưa đo. Khi đánh giá hiệu năng tiếp, cần tách khởi tạo model và tải gallery khỏi xử lý ổn định, ghi tải hệ thống cùng median và khoảng biến thiên."
+    }
+  ],
+  "figures": [
+    {
+      "file": "features_blocks.json",
+      "index": 11,
+      "path": "reports/assets/feature_A_actual.png",
+      "exists": true,
+      "caption": "Hình 3.2. Kết quả thực nghiệm A trên cfd_final_00001.png: ảnh gốc, 478 điểm, 68 điểm được chọn và vector A150 v2. Nguồn: outputs/A_geometry/landmarks_478, landmarks_68 và features_report_v2; đồ thị vẽ trực tiếp từ vector đã lưu."
+    },
+    {
+      "file": "features_blocks.json",
+      "index": 17,
+      "path": "reports/assets/feature_B_masks_actual.png",
+      "exists": true,
+      "caption": "Hình 3.3. Kết quả thực nghiệm face parsing của cfd_final_00001.png; mask da thô có 24441 pixel, mask tóc thô có 16852 pixel. Nguồn: outputs/B_color/uniface_full/masks và receipt của ảnh; không dùng các mask clean để tính B v2."
+    },
+    {
+      "file": "features_blocks.json",
+      "index": 26,
+      "path": "reports/assets/feature_C1_v04_actual.png",
+      "exists": true,
+      "caption": "Hình 3.4. Kết quả thực nghiệm C1 trên cfd_final_00001.png: polygon theo contract v0.4 và histogram trán/lông mày từ features_C1.npy. Ô bố cục 4×59 là sơ đồ nguyên lý biểu diễn thứ tự vector; không thay thế kiểm định giải phẫu ROI."
+    },
+    {
+      "file": "features_blocks.json",
+      "index": 33,
+      "path": "outputs/C2_hog/evidence/cfd_final_00001_pipeline.png",
+      "exists": true,
+      "caption": "Hình 3.5. Kết quả thực nghiệm C2 có sẵn: ảnh nguồn và crop khóa, lưới 4×4, ảnh xám, magnitude và Gx/Gy. Nguồn: outputs/C2_hog/evidence/cfd_final_00001_pipeline.png. Magnitude/Gx/Gy được scale riêng để hiển thị, không đưa ảnh display vào extractor."
+    },
+    {
+      "file": "features_blocks.json",
+      "index": 35,
+      "path": "reports/assets/feature_C2_hist_actual.png",
+      "exists": true,
+      "caption": "Hình 3.6. Kết quả thực nghiệm C2 của cfd_final_00001.png: hướng unsigned, histogram cell(2,2), block4 và vector324. Tái tạo từ ảnh nguồn bằng extractor hiện hành khớp bitwise vector đã lưu; không thay crop/thông số."
+    },
+    {
+      "file": "database_blocks.json",
+      "index": 6,
+      "path": "reports/assets/erd_3_7a.png",
+      "exists": true,
+      "caption": "Hình 3.7a. ERD thực tế: ảnh, người, phiên bản dataset và phép đo mắt; dựng từ PRAGMA SQLite."
+    },
+    {
+      "file": "database_blocks.json",
+      "index": 7,
+      "path": "reports/assets/erd_3_7b.png",
+      "exists": true,
+      "caption": "Hình 3.7b. ERD thực tế: vector độc lập, phiên bản, chuẩn hóa và liên kết provenance."
+    },
+    {
+      "file": "database_blocks.json",
+      "index": 8,
+      "path": "reports/assets/erd_3_7c.png",
+      "exists": true,
+      "caption": "Hình 3.7c. ERD thực tế: hiệu chuẩn và lịch sử truy vấn bốn bộ; FK tới Images/VersionLocks được thể hiện ở lược đồ liên quan."
+    },
+    {
+      "file": "database_blocks.json",
+      "index": 9,
+      "path": "reports/assets/erd_3_7d.png",
+      "exists": true,
+      "caption": "Hình 3.7d. ERD thực tế: ứng viên hiệu chuẩn và lịch sử A/B kế thừa."
+    },
+    {
+      "file": "web_intro_blocks.json",
+      "index": 7,
+      "path": "reports/assets/search_architecture.png",
+      "exists": true,
+      "caption": "Hình 4.1. Sơ đồ nguyên lý kiến trúc tìm kiếm từ source Web App, SQL API và Fusion hiện có."
+    },
+    {
+      "file": "web_intro_blocks.json",
+      "index": 9,
+      "path": "reports/assets/external_query_flow.png",
+      "exists": true,
+      "caption": "Hình 4.2. Sơ đồ nguyên lý xử lý query import, gồm các nhánh crop lỗi, không mặt/nhiều mặt và thiếu đặc trưng."
+    },
+    {
+      "file": "fusion_blocks.json",
+      "index": 13,
+      "path": "reports/assets/query_candidate.png",
+      "exists": true,
+      "caption": "Hình 4.3. Kết quả thực nghiệm: query CFD00001 và ứng viên CFD00038 đứng hạng 1 Fusion."
+    },
+    {
+      "file": "fusion_blocks.json",
+      "index": 31,
+      "path": "outputs/retrieval/fusion_ab_c1_c2_v1/queries/cfd_final_00001/comparison.png",
+      "exists": true,
+      "caption": "Hình 4.4. Kết quả thực nghiệm năm chế độ Top-5 của CFD00001; nguồn comparison.png đã nghiệm thu."
+    },
+    {
+      "file": "web_evaluation_blocks.json",
+      "index": 4,
+      "path": "reports/assets/web_import_ready.png",
+      "exists": true,
+      "caption": "Hình 4.5. Kết quả thực nghiệm: trang Web App và chức năng chọn/kéo thả ảnh import. Ảnh chụp trực tiếp khi lập báo cáo; source app/static/."
+    },
+    {
+      "file": "web_evaluation_blocks.json",
+      "index": 5,
+      "path": "app/evidence/external_v1/screenshots/crop_zoom_pan.png",
+      "exists": true,
+      "caption": "Hình 4.6. Kết quả thực nghiệm: crop vuông bằng chuột, zoom/pan và preview 256×256 do backend tạo. Nguồn: app/evidence/external_v1/screenshots/crop_zoom_pan.png."
+    },
+    {
+      "file": "web_evaluation_blocks.json",
+      "index": 6,
+      "path": "app/evidence/external_v1/screenshots/confirmed_256.png",
+      "exists": true,
+      "caption": "Hình 4.7. Kết quả thực nghiệm: query 256×256 sau Confirm Crop, sẵn sàng trích xuất. Nguồn: app/evidence/external_v1/screenshots/confirmed_256.png."
+    },
+    {
+      "file": "web_evaluation_blocks.json",
+      "index": 7,
+      "path": "reports/assets/web_extracting_real.png",
+      "exists": true,
+      "caption": "Hình 4.8. Kết quả thực nghiệm: trạng thái Extracting features của worker thật; chưa hiển thị Top-5 cho query mới. Receipt: reports/_build/captured_external_state.json."
+    },
+    {
+      "file": "web_evaluation_blocks.json",
+      "index": 8,
+      "path": "app/evidence/external_v1/screenshots/external_fusion.png",
+      "exists": true,
+      "caption": "Hình 4.9. Kết quả thực nghiệm: Top-5 Fusion sau crop x=13, y=6, size=221 từ ảnh CFD00001. Nguồn: app/evidence/external_v1/screenshots/external_fusion.png."
+    }
+  ],
+  "all_figure_files_exist": true,
+  "scientific_claim_review": {
+    "no_fabricated_accuracy": true,
+    "relevance_metrics_not_claimed": true,
+    "ROI_anatomy_provisional_explicit": true,
+    "manual_crop_not_historical_alignment": true,
+    "equal_weights_experimental_explicit": true,
+    "missing_no_zero_fill_explicit": true,
+    "full_ranking_vs_saved125_distinguished": true,
+    "original_formula_unchanged_in_drafts": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source_docx_sha256": "a7d6229607169e294a26d09233660056b1fa0379871cf6ac807d7fef03fa1dce",
+  "baseline_pdf_sha256": "8d390cbdbf888e0e51870eb2708531598cfdab852a85e87ecdb7a9e8f1d70c80",
+  "technical_nonempty_blocks_original": 116,
+  "technical_nonempty_blocks_final": 116,
+  "technical_text_table_sequence_equal": true,
+  "technical_sequence_differences": [],
+  "original_images": {
+    "word/media/image2.png": "13f9a611a9540c891b58088859532a68a0f6b1dcfce633cb8b5c2567986ac1cf",
+    "word/media/image3.png": "f634b1fc680dc302ffca29de76d62284776786fa39a3790db8d1e68e9170ed14",
+    "word/media/image1.png": "2800076fe191039e23aa1deaae7a06997d452e11d8919f1483cc0ceeae4467d7",
+    "word/media/image5.png": "cfd4f384cc4a1d539cd61ffce83fb66667ec0db03583e7362bb166bc4c9ecabb",
+    "word/media/image4.png": "e0e429394788ab09d266dd25d5cfaa02cfaa7f2c14f1d248b0914d39e44ee62f",
+    "word/media/image6.png": "5f630e90b749e111ad9bf57d158f154d122ed3ecf8befca15865990f1a66ab18"
+  },
+  "all_original_image_hashes_present": true,
+  "missing_cover_identity_strings": [],
+  "final_docx": "reports\\BAO_CAO_BTL_HE_CSDL_DA_PHUONG_TIEN_FULL.docx",
+  "new_native_math_count": 22,
+  "missing_required_headings": [],
+  "heading_count": 59
+}

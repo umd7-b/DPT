@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="446.4pt" height="540pt" viewBox="0 0 446.4 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-26T16:09:05.693783</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 446.4 540 
+L 446.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 110.0592 104.278011 
+Q 110.0592 133.517546 110.0592 161.583146 
+" clip-path="url(#pc585967423)" style="fill: none; stroke: #536574; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 112.0592 157.583146 
+L 110.0592 161.583146 
+L 108.0592 157.583146 
+z
+" clip-path="url(#pc585967423)" style="fill: #536574; stroke: #536574; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 334.944 104.278011 
+Q 334.944 133.517546 334.944 161.583146 
+" clip-path="url(#pc585967423)" style="fill: none; stroke: #536574; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 336.944 157.583146 
+L 334.944 161.583146 
+L 332.944 157.583146 
+z
+" clip-path="url(#pc585967423)" style="fill: #536574; stroke: #536574; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 110.0592 298.031168 
+Q 110.0592 329.725834 110.0592 360.246565 
+" clip-path="url(#pc585967423)" style="fill: none; stroke: #536574; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 112.0592 356.246565 
+L 110.0592 360.246565 
+L 108.0592 356.246565 
+z
+" clip-path="url(#pc585967423)" style="fill: #536574; stroke: #536574; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 432.72 68.58 
+L 438.3072 68.58 
+" clip-path="url(#pc585967423)" style="fill: none; stroke: #536574; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 438.3072 68.58 
+L 438.3072 412.56 
+" clip-path="url(#pc585967423)" style="fill: none; stroke: #536574; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 436.307484 412.56 
+Q 435.513964 412.56 435.894379 412.56 
+" clip-path="url(#pc585967423)" style="fill: none; stroke: #536574; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 439.894379 414.56 
+L 435.894379 412.56 
+L 439.894379 410.56 
+z
+" clip-path="url(#pc585967423)" style="fill: #536574; stroke: #536574; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 15.426 104.031 
+L 206.0892 104.031 
+Q 209.5812 104.031 209.5812 100.521 
+L 209.5812 29.619 
+Q 209.5812 26.109 206.0892 26.109 
+L 15.426 26.109 
+Q 11.934 26.109 11.934 29.619 
+L 11.934 100.521 
+Q 11.934 104.031 15.426 104.031 
+z
+" clip-path="url(#pc585967423)" style="fill: #ffffff; stroke: #163a53; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 240.3108 104.031 
+L 430.974 104.031 
+Q 434.466 104.031 434.466 100.521 
+L 434.466 29.619 
+Q 434.466 26.109 430.974 26.109 
+L 240.3108 26.109 
+Q 236.8188 26.109 236.8188 29.619 
+L 236.8188 100.521 
+Q 236.8188 104.031 240.3108 104.031 
+z
+" clip-path="url(#pc585967423)" style="fill: #ffffff; stroke: #163a53; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 15.426 297.783 
+L 430.974 297.783 
+Q 434.466 297.783 434.466 294.273 
+L 434.466 166.509 
+Q 434.466 162.999 430.974 162.999 
+L 15.426 162.999 
+Q 11.934 162.999 11.934 166.509 
+L 11.934 294.273 
+Q 11.934 297.783 15.426 297.783 
+z
+" clip-path="url(#pc585967423)" style="fill: #ffffff; stroke: #163a53; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 15.426 459.945 
+L 206.0892 459.945 
+Q 209.5812 459.945 209.5812 456.435 
+L 209.5812 365.175 
+Q 209.5812 361.665 206.0892 361.665 
+L 15.426 361.665 
+Q 11.934 361.665 11.934 365.175 
+L 11.934 456.435 
+Q 11.934 459.945 15.426 459.945 
+z
+" clip-path="url(#pc585967423)" style="fill: #ffffff; stroke: #163a53; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 240.3108 459.945 
+L 430.974 459.945 
+Q 434.466 459.945 434.466 456.435 
+L 434.466 365.175 
+Q 434.466 361.665 430.974 361.665 
+L 240.3108 361.665 
+Q 236.8188 361.665 236.8188 365.175 
+L 236.8188 456.435 
+Q 236.8188 459.945 240.3108 459.945 
+z
+" clip-path="url(#pc585967423)" style="fill: #ffffff; stroke: #163a53; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9.2px; font-family: 'Times New Roman'; fill: #536574" transform="translate(101.959094 477.184578)">UQ: UNIQUE. Mỗi vector thuộc đúng một ảnh và một phiên bản.</text>
+    <text style="font-size: 9.2px; font-family: 'Times New Roman'; fill: #536574" transform="translate(89.256625 488.747289)">FeatureVersions còn liên kết 1–0..1 với VersionLocks, 1–N với Artifacts.</text>
+    <text style="font-size: 9.2px; font-family: 'Times New Roman'; fill: #536574" transform="translate(110.144219 500.31)">Tên đầy đủ: FourFeatureVersionLocks; FourFeatureArtifacts.</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 15.0768 55.593 
+L 206.4384 55.593 
+Q 208.8828 55.593 208.8828 53.136 
+L 208.8828 29.268 
+Q 208.8828 26.811 206.4384 26.811 
+L 15.0768 26.811 
+Q 12.6324 26.811 12.6324 29.268 
+L 12.6324 53.136 
+Q 12.6324 55.593 15.0768 55.593 
+z
+" clip-path="url(#pc585967423)" style="fill: #eaf2f7"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 239.9616 55.593 
+L 431.3232 55.593 
+Q 433.7676 55.593 433.7676 53.136 
+L 433.7676 29.268 
+Q 433.7676 26.811 431.3232 26.811 
+L 239.9616 26.811 
+Q 237.5172 26.811 237.5172 29.268 
+L 237.5172 53.136 
+Q 237.5172 55.593 239.9616 55.593 
+z
+" clip-path="url(#pc585967423)" style="fill: #eaf2f7"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 15.0768 192.483 
+L 431.3232 192.483 
+Q 433.7676 192.483 433.7676 190.026 
+L 433.7676 166.158 
+Q 433.7676 163.701 431.3232 163.701 
+L 15.0768 163.701 
+Q 12.6324 163.701 12.6324 166.158 
+L 12.6324 190.026 
+Q 12.6324 192.483 15.0768 192.483 
+z
+" clip-path="url(#pc585967423)" style="fill: #eaf2f7"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 15.0768 391.149 
+L 206.4384 391.149 
+Q 208.8828 391.149 208.8828 388.692 
+L 208.8828 364.824 
+Q 208.8828 362.367 206.4384 362.367 
+L 15.0768 362.367 
+Q 12.6324 362.367 12.6324 364.824 
+L 12.6324 388.692 
+Q 12.6324 391.149 15.0768 391.149 
+z
+" clip-path="url(#pc585967423)" style="fill: #eaf2f7"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 239.9616 391.149 
+L 431.3232 391.149 
+Q 433.7676 391.149 433.7676 388.692 
+L 433.7676 364.824 
+Q 433.7676 362.367 431.3232 362.367 
+L 239.9616 362.367 
+Q 237.5172 362.367 237.5172 364.824 
+L 237.5172 388.692 
+Q 237.5172 391.149 239.9616 391.149 
+z
+" clip-path="url(#pc585967423)" style="fill: #eaf2f7"/>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Times New Roman'; text-anchor: middle; fill: #163a53" x="110.7576" y="43.393772" transform="rotate(-0 110.7576 43.393772)">Images</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'Times New Roman'" transform="translate(20.664 68.827808)">PK image_id</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman'" transform="translate(20.664 79.056079)">UQ (image_id, a_row_index)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Times New Roman'; text-anchor: middle; fill: #163a53" x="335.6424" y="43.396463" transform="rotate(-0 335.6424 43.396463)">FeatureVersions</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'Times New Roman'" transform="translate(245.5488 68.827808)">PK feature_version</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman'" transform="translate(245.5488 79.056079)">UQ (feature_version,</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman'" transform="translate(245.5488 89.284351)">      dtype, dimension)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Times New Roman'; text-anchor: middle; fill: #163a53" x="223.2" y="180.445271" transform="rotate(-0 223.2 180.445271)">FeatureVectors</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.7px; font-family: 'Times New Roman'" transform="translate(20.664 206.283082)">PK (image_id, feature_version)</text>
+    <text style="font-size: 9.7px; font-family: 'Times New Roman'" transform="translate(20.664 217.306885)">FK (image_id, a_row_index) → Images</text>
+    <text style="font-size: 9.7px; font-family: 'Times New Roman'" transform="translate(20.664 228.330689)">FK (feature_version, dtype, dimension) → FeatureVersions</text>
+    <text style="font-size: 9.7px; font-family: 'Times New Roman'" transform="translate(20.664 239.354493)">vector_data BLOB; status; missing_reason; vector_sha256</text>
+    <text style="font-size: 9.7px; font-family: 'Times New Roman'" transform="translate(20.664 250.378296)">UQ (feature_version, feature_row_index)</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Times New Roman'; text-anchor: middle; fill: #163a53" x="110.7576" y="378.952463" transform="rotate(-0 110.7576 378.952463)">FourFeatureVectorBindings</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9px; font-family: 'Times New Roman'" transform="translate(20.664 404.383808)">PK/FK (image_id,</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman'" transform="translate(20.664 414.612079)">             feature_version)</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman'" transform="translate(20.664 424.840351)">source_row_index</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman'" transform="translate(20.664 435.068622)">source_vector_sha256</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Times New Roman'; text-anchor: middle; fill: #163a53" x="335.6424" y="378.952463" transform="rotate(-0 335.6424 378.952463)">NormalizationStages</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9px; font-family: 'Times New Roman'" transform="translate(245.5488 404.383808)">PK (feature_version,</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman'" transform="translate(245.5488 414.612079)">      stage_index)</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman'" transform="translate(245.5488 424.840351)">FK feature_version</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman'" transform="translate(245.5488 435.068622)">stats_data BLOB</text>
+   </g>
+   <g id="text_12">
+    <g id="patch_16">
+     <path d="M 92.709903 138.909014 
+L 127.408497 138.909014 
+L 127.408497 128.120986 
+L 92.709903 128.120986 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: middle; fill: #536574" x="110.0592" y="135.544541" transform="rotate(-0 110.0592 135.544541)">1 → 0..N</text>
+   </g>
+   <g id="text_13">
+    <g id="patch_17">
+     <path d="M 317.594703 138.909014 
+L 352.293297 138.909014 
+L 352.293297 128.120986 
+L 317.594703 128.120986 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: middle; fill: #536574" x="334.944" y="135.544541" transform="rotate(-0 334.944 135.544541)">1 → 0..N</text>
+   </g>
+   <g id="text_14">
+    <g id="patch_18">
+     <path d="M 93.6542 335.118014 
+L 126.4642 335.118014 
+L 126.4642 324.329986 
+L 93.6542 324.329986 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: middle; fill: #536574" x="110.0592" y="331.753541" transform="rotate(-0 110.0592 331.753541)">1 → 0..1</text>
+   </g>
+   <g id="text_15">
+    <g id="patch_19">
+     <path d="M 366.482703 338.628014 
+L 401.181297 338.628014 
+L 401.181297 327.839986 
+L 366.482703 327.839986 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: middle; fill: #536574" x="383.832" y="335.263541" transform="rotate(-0 383.832 335.263541)">1 → 0..N</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc585967423">
+   <rect x="6.696" y="5.4" width="433.008" height="526.5"/>
+  </clipPath>
+ </defs>
+</svg>

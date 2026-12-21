@@ -1,0 +1,83 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "TÀI LIỆU THAM KHẢO"
+  },
+  {
+    "type": "p",
+    "text": "Các nguồn dưới đây là tài liệu nền tảng và hồ sơ kỹ thuật nội bộ của dự án, được đối chiếu ngày 25/11/2026. Đường dẫn tương đối dùng để định vị trong bộ source bàn giao, không phải liên kết công khai. Tên các báo cáo audit phản ánh giai đoạn kiểm tra; kết luận hiện hành được xác định bằng version, artifact và verification tương ứng, không chỉ bằng tiêu đề tài liệu."
+  },
+  {
+    "type": "p",
+    "text": "[1] Hồ sơ dự án (2026). Báo cáo nền tảng: Xây dựng hệ cơ sở dữ liệu lưu trữ và tìm kiếm ảnh chân dung phụ nữ. Tệp: csdldpt.pdf. 18 trang; nguồn chuẩn của Phần 1–2 và công thức A/B/C1/C2; SHA-256 8d390cbdbf888e0e51870eb2708531598cfdab852a85e87ecdb7a9e8f1d70c80."
+  },
+  {
+    "type": "p",
+    "text": "[2] Hồ sơ dự án (2026). Nghiệm thu A150/B144 report v2. Tệp: docs/audits/AB_V2_IMPLEMENTATION_REPORT.md. Chuẩn hóa A v2 và B hai giai đoạn, query parity và artifact."
+  },
+  {
+    "type": "p",
+    "text": "[3] Hồ sơ dự án (2026). A150 — kiểm chứng công thức và artifact. Tệp: docs/audits/A150_FORMULA_VERIFICATION.md. Audit công thức bản trước; đọc cùng nguồn v2 để phân biệt sửa đổi đã nghiệm thu."
+  },
+  {
+    "type": "p",
+    "text": "[4] Hồ sơ dự án (2026). B144 — kiểm chứng công thức, mask và artifact. Tệp: docs/audits/B144_FORMULA_VERIFICATION.md. Định nghĩa descriptor và giới hạn mask; đọc cùng nguồn v2."
+  },
+  {
+    "type": "p",
+    "text": "[5] Hồ sơ dự án (2026). C1 LBP236 — triển khai toàn bộ dataset với ROI v0.4. Tệp: docs/C1_FULL_IMPLEMENTATION_REPORT.md. C1 full_v04, ràng buộc spec/ROI và giới hạn giải phẫu."
+  },
+  {
+    "type": "p",
+    "text": "[6] Hồ sơ dự án (2026). C1 toàn kho v0.4 — kiểm chứng số học. Tệp: docs/audits/C1_FULL_NUMERICAL_VERIFICATION.md. Oracle histogram, khoảng cách và hồi quy C1."
+  },
+  {
+    "type": "p",
+    "text": "[7] Hồ sơ dự án (2026). C1_ROI_ANATOMICAL_CANDIDATE_v0.4.0. Tệp: outputs/C1_lbp/roi_remediation_v0_4/candidate_contract_v0_4.json. Contract ROI triển khai; content SHA-256 c6d839d420e03555a5e34a5ae9c5b02a3a5e6a6e8e456310576c11215031bb39."
+  },
+  {
+    "type": "p",
+    "text": "[8] Hồ sơ dự án (2026). C2 Root-HOG324 — triển khai và truy vấn toàn kho. Tệp: docs/C2_FULL_IMPLEMENTATION_REPORT.md. Bộ Root-HOG324, crop khóa và ví dụ số học."
+  },
+  {
+    "type": "p",
+    "text": "[9] Hồ sơ dự án (2026). C2 Root-HOG324 — đặc tả triển khai v1. Tệp: docs/C2_ROOT_HOG_324_SPEC.md. Phân biệt công thức PDF và convention triển khai."
+  },
+  {
+    "type": "p",
+    "text": "[10] Hồ sơ dự án (2026). C2 Root-HOG324 — kiểm chứng số học độc lập. Tệp: docs/audits/C2_NUMERICAL_VERIFICATION.md. Gradient/cell/block/Root/L2 và scalar oracle."
+  },
+  {
+    "type": "p",
+    "text": "[11] Hồ sơ dự án (2026). Fusion A150 + B144 + C1_236 + C2_324 — triển khai. Tệp: docs/FUSION_AB_C1_C2_IMPLEMENTATION_REPORT.md. Median normalization, trọng số và năm chế độ Top-5."
+  },
+  {
+    "type": "p",
+    "text": "[12] Hồ sơ dự án (2026). Fusion bốn vector — kiểm chứng số học độc lập. Tệp: docs/audits/FUSION_AB_C1_C2_NUMERICAL_VERIFICATION.md. Hiệu chuẩn 20000 cặp, khoảng cách và full ranking."
+  },
+  {
+    "type": "p",
+    "text": "[13] Hồ sơ dự án (2026). SQLite — tích hợp fusion A150/B144/C1_236/C2_324. Tệp: database/FOUR_FEATURE_INTEGRATION_REPORT.md. Lược đồ thực tế, migration, BLOB, lịch sử và backup."
+  },
+  {
+    "type": "p",
+    "text": "[14] Hồ sơ dự án (2026). SQLite bốn bộ — kiểm chứng tích hợp. Tệp: docs/audits/FOUR_FEATURE_DATABASE_VERIFICATION.md. 5751 vector round-trip, 35900 dòng parity và ràng buộc SQL."
+  },
+  {
+    "type": "p",
+    "text": "[15] Hồ sơ dự án (2026). Import ảnh ngoài → crop 256×256 → truy vấn bốn bộ. Tệp: docs/EXTERNAL_IMAGE_SEARCH_IMPLEMENTATION_REPORT.md. Web App, worker thật, preview, oracle và kiểm browser."
+  },
+  {
+    "type": "p",
+    "text": "[16] Hồ sơ dự án (2026). Kiểm tra dataset cuối trước Bộ C. Tệp: docs/audits/DATASET_FINAL_REVIEW.md. Metadata nguồn, 407 Persons/728 HF, vi phạm và số liệu chưa đủ bằng chứng."
+  },
+  {
+    "type": "p",
+    "text": "[17] Hồ sơ dự án (2026). Dataset — đối chiếu §1.1–1.3. Tệp: docs/audits/DATASET_REPORT_COMPLIANCE.md. Số đo toàn kho; IPD centroid/iris, pose và giới hạn tiền xử lý."
+  },
+  {
+    "type": "p",
+    "text": "[18] Hồ sơ dự án (2026). Kiểm tra cuối mapping và A2 của Bộ A. Tệp: docs/audits/A_MAPPING_FINAL_REVIEW.md. Mapping 478→68, topology và endpoint còn UNVERIFIED."
+  }
+]

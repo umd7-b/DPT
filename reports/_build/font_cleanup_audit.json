@@ -1,0 +1,17 @@
+{
+  "source": "D:\\TuNam4\\portrait-retrieval\\reports\\BAO_CAO_BTL_HE_CSDL_DA_PHUONG_TIEN_FULL.docx",
+  "output": "D:\\TuNam4\\portrait-retrieval\\reports\\_build\\font_clean_test.docx",
+  "removed_font_parts": [
+    "word/fonts/font1.odttf",
+    "word/fonts/font7.odttf",
+    "word/fonts/font6.odttf",
+    "word/fonts/font5.odttf",
+    "word/fonts/font4.odttf",
+    "word/fonts/font3.odttf",
+    "word/fonts/font2.odttf",
+    "word/fonts/font9.odttf",
+    "word/fonts/font8.odttf",
+    "word/_rels/fontTable.xml.rels"
+  ],
+  "document_styles_media_byte_identical": true
+}

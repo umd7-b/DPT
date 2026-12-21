@@ -1,0 +1,159 @@
+{
+  "integrity": [
+    "ok"
+  ],
+  "foreign_keys": [],
+  "source_integrity": [
+    "ok"
+  ],
+  "source_foreign_keys": [],
+  "vector_roundtrips": 5751,
+  "ranking_rows": 35900,
+  "ranking_max_error": 0,
+  "backups": [
+    {
+      "path": "database\\four_feature_v1\\backups\\portrait_four_features_v1.backup.sqlite3",
+      "sha256": "0d40f0fc248813e52590620d52bfe0a68efe8df5a2088c12714f38dae8050949",
+      "logical_sha256": "91a1d3b23116345551843257ce03f9b368c0edee45813406e6ca4f679dae0f1b",
+      "all_counts_equal": true,
+      "full_rankings_equal": true,
+      "integrity": "ok",
+      "foreign_keys": []
+    },
+    {
+      "path": "database\\four_feature_v1\\restored\\portrait_four_features_v1.sqlite3",
+      "sha256": "0d40f0fc248813e52590620d52bfe0a68efe8df5a2088c12714f38dae8050949",
+      "logical_sha256": "91a1d3b23116345551843257ce03f9b368c0edee45813406e6ca4f679dae0f1b",
+      "all_counts_equal": true,
+      "full_rankings_equal": true,
+      "integrity": "ok",
+      "foreign_keys": []
+    }
+  ],
+  "logical_sha256": "91a1d3b23116345551843257ce03f9b368c0edee45813406e6ca4f679dae0f1b",
+  "added_objects": {
+    "index": 3,
+    "table": 8,
+    "trigger": 1,
+    "view": 1
+  },
+  "original_tables_preserved": 19,
+  "historical_tests": {
+    "date": "2026-11-24",
+    "total": 176,
+    "groups": {
+      "regression": 140,
+      "database_ab": 19,
+      "four_feature": 17
+    },
+    "all_ok": true,
+    "tail": "hema_and_artifact_hash (test_four_feature.FourFeatureDatabaseTests.test_wrong_feature_schema_and_artifact_hash) ... ok\n\n----------------------------------------------------------------------\nRan 176 tests in 32.877s\n\nOK\n"
+  },
+  "protected_changed": [],
+  "date": "2026-11-26",
+  "timezone": "Asia/Saigon",
+  "source_reads": {
+    "database\\schema.sql": {
+      "bytes": 10288,
+      "sha256": "2c48434fdd24e7e4f7c280d2738d5c7364c86eeb07674796f5aabc89f326c98c"
+    },
+    "database\\migrations\\001_four_features_v1.sql": {
+      "bytes": 6811,
+      "sha256": "f48ee1916f66aebc7f91b8d3ce4a479d2d08091173f0306bcf6fa62eeff3fba2"
+    },
+    "database\\store.py": {
+      "bytes": 28601,
+      "sha256": "ddb2792ab8c69193b5665bd66686cb5b83d6411ab44c15ac61a201e3eec80f96"
+    },
+    "database\\four_feature.py": {
+      "bytes": 25122,
+      "sha256": "8a88de840ef8dd7206d4d29cd3c1aa112c50bc134e92f124553cf43d383f9463"
+    },
+    "database\\verify_four_feature.py": {
+      "bytes": 11185,
+      "sha256": "c40b3c3ff7c085a37c987161ab1afb097eab22733cd98c85c3ec3856e4a23fa1"
+    },
+    "retrieval\\fusion_four.py": {
+      "bytes": 12449,
+      "sha256": "24c7250c44a89ad117277e793f501b8886eb27400a7dc2c0d89471d6f623cd2b"
+    },
+    "retrieval\\search_fusion.py": {
+      "bytes": 6592,
+      "sha256": "fea09c9bd6d28215df18a9e0457746e5f75fece3554db7b1c3a0a6a7b5bcc880"
+    },
+    "app\\server.py": {
+      "bytes": 16917,
+      "sha256": "6095e4b1c01ee10505c5bba5ffdd791005059dd76e81300ae4476cebeb959c15"
+    },
+    "app\\external.py": {
+      "bytes": 16699,
+      "sha256": "691551d8fb9f010c326d33a7f1ca3d368cdc695186eeadc00dcc7655d9f063ba"
+    },
+    "app\\external_worker.py": {
+      "bytes": 4199,
+      "sha256": "322ab3a99c40db647cdccbf9fcdc0d4ac25708db0038f3ffaddb2192498811e4"
+    },
+    "database\\FOUR_FEATURE_INTEGRATION_REPORT.md": {
+      "bytes": 22527,
+      "sha256": "cfd98d29194aad3dac0a098e28b9daad3fc9e307fd1e00f53a45f735bd115f9c"
+    },
+    "docs\\audits\\FOUR_FEATURE_DATABASE_VERIFICATION.md": {
+      "bytes": 6395,
+      "sha256": "45927314b28b636a8e7e37853841ac0fd57edc744911c75d47ff6a3fe42a371f"
+    },
+    "docs\\FUSION_AB_C1_C2_IMPLEMENTATION_REPORT.md": {
+      "bytes": 20579,
+      "sha256": "a61ca47e01d7d26ad996ee1357e9b74fadcbf2cf5c1a757fc0269482dd144863"
+    },
+    "docs\\audits\\FUSION_AB_C1_C2_NUMERICAL_VERIFICATION.md": {
+      "bytes": 7294,
+      "sha256": "6fb7ec79812e7f1970171aaca253b00732e9f7b39f5b43cf8f4e502a496d047f"
+    },
+    "database\\four_feature_v1\\evidence\\verification.json": {
+      "bytes": 5479,
+      "sha256": "73bbf9542aa4198f6480eb33f14ae95c7ebcbeb38c8f841c15659da55a776684"
+    },
+    "database\\four_feature_v1\\evidence\\schema_inventory.json": {
+      "bytes": 20129,
+      "sha256": "09109666dfd8e7a632b21312c03d75be15643ba8f7fbf6b2619b553030276a3c"
+    },
+    "database\\four_feature_v1\\evidence\\sql_examples_results.json": {
+      "bytes": 11459,
+      "sha256": "dae8105c18dea224d28d25787bc9efa75b56b9d8dd3a67c0f07d098e31a7c852"
+    },
+    "database\\four_feature_v1\\evidence\\vector_roundtrip.csv": {
+      "bytes": 710218,
+      "sha256": "ea0184dc8c39428a75946bf75c521c14a83c5d7af6afc5d553b3835fe5549fe8"
+    },
+    "database\\four_feature_v1\\evidence\\full_ranking_comparison.csv": {
+      "bytes": 9781032,
+      "sha256": "160e58b371f5f55f7f2e38a420c20107a59b48a66d20cd47d15fdf850488b9b0"
+    },
+    "database\\four_feature_v1\\evidence\\original_table_preservation.json": {
+      "bytes": 2943,
+      "sha256": "fb7e36522ce6a4288b0e22b485b9182b0804e31cfd94d59c75f8fb58019bb8f9"
+    },
+    "database\\four_feature_v1\\evidence\\tests.log": {
+      "bytes": 24704,
+      "sha256": "2b9d2d5b7a87b422d9f1ef82aa9884b0980012d055e9aea9fb13d04cca3673dd"
+    }
+  },
+  "word_source": {
+    "path": "D:\\TuNam4\\portrait-retrieval\\report\\Báo Cáo.docx",
+    "sha256": "a7d6229607169e294a26d09233660056b1fa0379871cf6ac807d7fef03fa1dce",
+    "sections": [
+      {
+        "width_cm": 21.00615277777778,
+        "height_cm": 29.693305555555554,
+        "left_cm": 2.996847222222222,
+        "right_cm": 2.0073055555555555,
+        "top_cm": 2.0073055555555555,
+        "bottom_cm": 2.0073055555555555
+      }
+    ]
+  },
+  "database_sha256": "4d9b5436ac40209fe24b23c46657d00b3befafdbf2e40e37e4ce4f755ce9e2c7",
+  "source_database_sha256": "6fc6213286c715edf997ed9484ca1da8da0d07dff59e2c486375fd53e34f4396",
+  "pdf_sha256": "8d390cbdbf888e0e51870eb2708531598cfdab852a85e87ecdb7a9e8f1d70c80",
+  "protected_files": 194
+}

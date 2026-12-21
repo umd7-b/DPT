@@ -1,0 +1,494 @@
+[
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.1. Môi trường và công nghệ triển khai"
+  },
+  {
+    "type": "p",
+    "text": "Hệ thống được triển khai bằng Python theo các mô-đun trích xuất, truy hồi và quản trị dữ liệu. Đầu vào của kho là ảnh chân dung 256×256 pixel; OpenCV đọc ảnh ở thứ tự kênh BGR uint8, còn giao diện và mô hình nhận RGB khi cần. Các vector dùng trong truy hồi hiện hành được lưu dưới dạng float64. Phiên bản trong Bảng 3.1 được đọc trực tiếp từ metadata các môi trường và đối chiếu với feature_schema.json; không suy ra từ tên thư mục."
+  },
+  {
+    "type": "table",
+    "caption": "Bảng 3.1. Công nghệ và phiên bản được xác minh",
+    "headers": [
+      "Công nghệ",
+      "Phiên bản thực tế",
+      "Vai trò",
+      "Mô-đun"
+    ],
+    "rows": [
+      [
+        "CPython",
+        "3.11.9, cả hai venv",
+        "Thực thi pipeline",
+        "A/B/C1/C2; workers"
+      ],
+      [
+        "NumPy",
+        "2.4.6",
+        "Mảng số, chuẩn hóa, khoảng cách",
+        "features/; retrieval/"
+      ],
+      [
+        "OpenCV",
+        "5.1.0; package 5.1.0.95",
+        "Đọc ảnh, đổi màu, ROI/mask",
+        "A_geometry; B_color; C1; C2"
+      ],
+      [
+        "MediaPipe",
+        "1.2.3, .venv311",
+        "Face Landmarker 478 điểm",
+        "geometry_features.py"
+      ],
+      [
+        "UniFace",
+        "4.3.0, .venv-uniface",
+        "BiSeNet RESNET18 face parsing",
+        "batch_uniface.py"
+      ],
+      [
+        "ONNX Runtime",
+        "1.32.0, .venv-uniface",
+        "Thực thi mô hình parsing",
+        "UniFace BiSeNet"
+      ],
+      [
+        "Pillow",
+        "13.0.0",
+        "Giải mã ảnh, EXIF, crop/resize",
+        "app/external.py"
+      ],
+      [
+        "SQLite",
+        "3.45.1, sqlite3 của Python 3.11.9",
+        "CSDL nhúng, BLOB và lịch sử",
+        "database/; app/"
+      ],
+      [
+        "http.server",
+        "Thư viện chuẩn Python 3.11.9",
+        "HTTP/API đa luồng; Web HTML/CSS/JS",
+        "app/server.py; app/static/app.js"
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Hai môi trường .venv311 và .venv-uniface đều dùng Python 3.11.9 nhưng tách các phụ thuộc suy luận: A/MediaPipe chạy ở môi trường thứ nhất; B/UniFace và ONNX Runtime chạy ở môi trường thứ hai. Worker giao tiếp bằng artifact và JSON để tránh trộn site-packages. C1 và C2 xử lý NumPy/OpenCV, không yêu cầu chạy lại hai mô hình trên toàn kho. Các môi trường .venv/.venv-1 dùng Python 3.15 không phải căn cứ để gán phiên bản cho các lượt trích xuất đã được kiểm chứng. Kiến trúc Web và thông tin môi trường chạy ứng dụng được trình bày ở Phần 4."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.2. Kiến trúc tổng thể hệ thống trích xuất"
+  },
+  {
+    "type": "p",
+    "text": "Hình 3.1 mô tả luồng xử lý từ kho ảnh đến dữ liệu sẵn sàng truy vấn. Bộ đọc ảnh liên kết ảnh, metadata và hàng vector bằng image_id; không giả định thứ tự của catalog, mảng landmarks và ma trận đặc trưng trùng nhau. Nhánh A dùng các điểm mốc; nhánh B dùng mask phân vùng; C1 dùng bốn polygon ROI; C2 dùng crop đã khóa. Mỗi nhánh tạo vector và trạng thái hợp lệ/thiếu riêng. Ba nhóm thuộc tính trong thiết kế là A (hình học), B (màu) và C (kết cấu); nhóm C có hai cách biểu diễn độc lập C1 và C2. Vì vậy cài đặt quản trị bốn vector A/B/C1/C2. Cụm “lưu thành ba cột riêng” ở mục 2.5.1 được giữ nguyên như cách diễn đạt khái niệm của tài liệu gốc; schema SQLite thực tế dùng các hàng FeatureVectors khóa theo image_id và feature_version, không triển khai ba cột vật lý để chứa bốn vector. Mục 3.8 trình bày cấu trúc này mà không sửa định nghĩa hoặc công thức Phần 2."
+  },
+  {
+    "type": "p",
+    "text": "Mô-đun A_geometry nhận ảnh và tạo A150 thô, sau đó report_v2.transform áp dụng tham số Z-score đã fit trên kho. B_color nhận ảnh cùng raw masks da/tóc, tạo hai vùng 72 chiều, chuẩn hóa Lab24 trước khi ghép và chuẩn hóa final144. C1_lbp nhận ảnh cùng landmarks 478 điểm đã lưu, ràng buộc ROI v0.4 để tạo 4×59 histogram L1. C2_hog nhận ảnh và cắt vùng 160×192, tạo 324 thành phần Root-HOG rồi L2 toàn vector. SQLite lưu phiên bản, trạng thái, vector và tham số; hiệu chuẩn median dùng các cặp ID đại diện cố định. Trong cài đặt hiện tại calibration được tính từ artifact trước rồi nhập SQLite cùng các vector; sơ đồ thể hiện quan hệ dữ liệu, không khẳng định thứ tự giao dịch ngược với mã nguồn."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.3. Triển khai Bộ A — 150 chiều"
+  },
+  {
+    "type": "p",
+    "text": "MediaPipe Face Landmarker trả 478 tọa độ (x,y) theo pixel. Danh sách INDICES trong geometry_features.py chọn 68 điểm gồm hàm 17, hai lông mày 5+5, mũi 9, hai mắt 6+6 và môi 20. Cài đặt lấy trung bình sáu điểm mí cho mỗi tâm mắt L và R; tâm chung E=(L+R)/2 và d=‖L−R‖₂. Mỗi điểm được biến đổi p′=(p−E)/d, rồi tuần tự hóa x0,y0,…,x67,y67 thành 136 giá trị. Mười bốn tỉ lệ/góc hình học được tính từ các mốc ban đầu và ghép phía sau để thành A150. Tâm hai mắt của ảnh cfd_final_00001.png cách nhau 80.790840 pixel theo metadata của extractor."
+  },
+  {
+    "type": "equation",
+    "text": "Araw = [x′0, y′0, …, x′67, y′67, r0, …, r13] ∈ R¹⁵⁰;   zAj = (Araw,j − μAj)/(σAj + 10⁻⁸), ddof = 0."
+  },
+  {
+    "type": "p",
+    "text": "A thô được giữ float32 ở artifact lịch sử; chuẩn hóa v2 thực hiện phép tính float64 và lưu mean, raw_sigma, epsilon, effective_divisor, fit_count=1438 cùng hash nguồn. Query sử dụng lại đúng thống kê này, không fit lại. Công thức v2 đã khắc phục quy tắc std_safe của bản cũ; báo cáo A150_FORMULA_VERIFICATION mô tả hiện trạng cũ nên phải đọc cùng AB_V2_IMPLEMENTATION_REPORT và verification_summary.json. Kết luận số học không thay thế xác minh giải phẫu: ánh xạ 478→68, định nghĩa tâm mắt và một số endpoint của 14 thành phần còn giới hạn đã ghi trong audit A."
+  },
+  {
+    "type": "figure",
+    "path": "reports/assets/feature_A_actual.png",
+    "caption": "Hình 3.2. Kết quả thực nghiệm A trên cfd_final_00001.png: ảnh gốc, 478 điểm, 68 điểm được chọn và vector A150 v2. Nguồn: outputs/A_geometry/landmarks_478, landmarks_68 và features_report_v2; đồ thị vẽ trực tiếp từ vector đã lưu.",
+    "width_inches": 6.1
+  },
+  {
+    "type": "p",
+    "text": "Hình 3.2 cho thấy dữ liệu trung gian của cùng một ảnh; Bảng 3.2 chọn các chiều tọa độ và hình học để minh họa. Mọi chỉ số chiều trong Phần 3 dùng quy ước 0-based; ảnh 68 mốc giữ nguyên nhãn hiển thị 1…68 của output gốc. Các chiều 0…135 là tọa độ xen kẽ x,y; 136…149 theo thứ tự FEATURE_NAMES trong geometry_features.py. Toàn bộ giá trị còn lại được xác định bằng image_id, a_row_index trong metadata.csv và ma trận features_A_normalized.npy."
+  },
+  {
+    "type": "table",
+    "caption": "Bảng 3.2. Một số giá trị A thực tế của cfd_final_00001.png",
+    "headers": [
+      "Chiều",
+      "Ý nghĩa",
+      "A thô",
+      "A chuẩn hóa v2"
+    ],
+    "rows": [
+      [
+        "0",
+        "x′ điểm 0",
+        "-1.017523766",
+        "0.889345968"
+      ],
+      [
+        "1",
+        "y′ điểm 0",
+        "0.232247353",
+        "-0.616510108"
+      ],
+      [
+        "2",
+        "x′ điểm 1",
+        "-0.997477174",
+        "0.882063367"
+      ],
+      [
+        "136",
+        "Rộng mặt / cao mặt",
+        "1.046288610",
+        "0.981917669"
+      ],
+      [
+        "137",
+        "Khoảng cách mắt / cao mặt",
+        "0.537848175",
+        "2.469906902"
+      ],
+      [
+        "142",
+        "Rộng mũi / khoảng cách mắt",
+        "0.579081059",
+        "-1.952270494"
+      ],
+      [
+        "149",
+        "Góc cằm (độ)",
+        "128.195068359",
+        "1.928817590"
+      ]
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.4. Triển khai Bộ B — 144 chiều"
+  },
+  {
+    "type": "p",
+    "text": "UniFace BiSeNet RESNET18 phân loại pixel; mask da là class 1 và mask tóc là class 17. Luồng B hiện hành dùng raw masks, không erosion, không gộp class mũi và không lọc saturation để thay dữ liệu. Mỗi vùng phải có ít nhất 100 pixel. Chỉ pixel gốc được mask chọn mới tham gia thống kê, tránh đưa nền đen của ảnh hiển thị vào histogram. Hình 3.3 là mask dự đoán thật; mask hợp lệ về định dạng/hash không đồng nghĩa đã đạt kiểm định ngữ nghĩa bằng nhãn người gán."
+  },
+  {
+    "type": "p",
+    "text": "Mỗi vùng tạo 72 chiều: histogram HSV H–S 12×4=48 bins chuẩn hóa L1; ba kênh Lab, mỗi kênh mean, population std, skewness và Pearson kurtosis tạo 12 moments; phần Hue gồm histogram 10 bins chuẩn hóa L1, circular mean và circular std tạo 12 chiều. Thứ tự vùng là skin72 rồi hair72. Hai histogram dùng dữ liệu HSV OpenCV H∈[0,180), S∈[0,256); Lab được đổi từ ảnh BGR float32/255 sang CIE Lab, không dùng Lab uint8 làm cùng đại lượng."
+  },
+  {
+    "type": "figure",
+    "path": "reports/assets/feature_B_masks_actual.png",
+    "caption": "Hình 3.3. Kết quả thực nghiệm face parsing của cfd_final_00001.png; mask da thô có 24441 pixel, mask tóc thô có 16852 pixel. Nguồn: outputs/B_color/uniface_full/masks và receipt của ảnh; không dùng các mask clean để tính B v2.",
+    "width_inches": 6.1
+  },
+  {
+    "type": "p",
+    "text": "B v2 thực hiện hai giai đoạn riêng: fit mean/sigma trên 24 Lab moments, chuẩn hóa 12 moments khi mỗi vùng vẫn tách riêng; sau đó ghép skin72+hair72, fit bộ thống kê final144 trên dữ liệu sau bước moments và chuẩn hóa cả 144 chiều. Cả hai giai đoạn dùng population std (ddof=0), divisor=1 nếu sigma<10⁻⁸, ngược lại divisor=sigma. Đây là quy ước của B đã khóa, không thay bằng sigma+epsilon của A. Các HS/Hue giữ nguyên ở bước Lab, nhưng vẫn được chuẩn hóa tại bước final144. Query áp dụng đúng hai bộ thống kê đóng băng theo cùng thứ tự."
+  },
+  {
+    "type": "table",
+    "caption": "Bảng 3.3. Mẫu B144 của cfd_final_00001.png qua hai giai đoạn",
+    "headers": [
+      "Chiều / nhóm",
+      "Raw",
+      "Sau Lab24",
+      "Final144"
+    ],
+    "rows": [
+      [
+        "0 / da HS bin0",
+        "0.004991612",
+        "0.004991612",
+        "-0.558684523"
+      ],
+      [
+        "48 / da Lab L mean",
+        "70.317847849",
+        "1.109128031",
+        "1.109128031"
+      ],
+      [
+        "49 / da Lab L std",
+        "8.985158709",
+        "-0.939442051",
+        "-0.939442051"
+      ],
+      [
+        "60 / da Hue bin0",
+        "0.999427192",
+        "0.999427192",
+        "0.234334043"
+      ],
+      [
+        "70 / da Hue mean vòng",
+        "0.079855820",
+        "0.079855820",
+        "0.273680723"
+      ],
+      [
+        "71 / da Hue std vòng",
+        "0.007078070",
+        "0.007078070",
+        "-0.696751871"
+      ],
+      [
+        "72 / tóc HS bin0",
+        "0.250415381",
+        "0.250415381",
+        "1.582039168"
+      ],
+      [
+        "120 / tóc Lab L mean",
+        "21.947225539",
+        "-0.081893938",
+        "-0.081893938"
+      ],
+      [
+        "132 / tóc Hue bin0",
+        "0.669238073",
+        "0.669238073",
+        "-0.337273873"
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Nguồn Bảng 3.3 là features_B_raw.npy, features_B_after_moments.npy và features_B_normalized.npy trong color_features_report_v2, liên kết bằng feature_rows.csv. Với hf_merged_00209.png, vùng tóc không đáp ứng điều kiện tối thiểu nên trạng thái là missing_B; không tạo vector giả bằng zero-fill. Bảng manifest giữ đủ 1438 ảnh để phân biệt thiếu vector với ảnh bị loại khỏi catalog. 1437 ảnh còn lại cung cấp vector B hợp lệ."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.5. Triển khai Bộ C1 — LBP 236 chiều"
+  },
+  {
+    "type": "p",
+    "text": "Bộ C1 dùng ROI v0.4 gồm trán/lông mày, má trái và má phải theo người xem, mũi/miệng. Polygon được tính từ landmarks 478 điểm trong hệ tọa độ mắt, với endpoint và offset đã khóa trong candidate_contract_v0_4.json. ROI v0.4 là lựa chọn triển khai của nhóm, trạng thái giải phẫu vẫn PROVISIONAL. Biên FACE_OVAL phía trên không phải annotation chân tóc; mốc lông mày chỉ là proxy, và che khuất/tóc/kính vẫn có thể xuất hiện trong ROI. Việc đủ tâm hợp lệ không chứng nhận mọi vùng đúng giải phẫu tuyệt đối."
+  },
+  {
+    "type": "p",
+    "text": "Ảnh xám dùng quy ước số nguyên đã khóa: gray=(1868B+9617G+4899R+8192)//16384. LBP lấy P=8 lân cận, bán kính R=2; nội suy song tuyến tính float64 và so sánh neighbor≥center. Codebook giữ riêng 58 mẫu uniform và gộp 198 mẫu nonuniform vào bin58, tạo 59 bins. Mỗi tâm phải có toàn bộ footprint hỗ trợ 21 vị trí trong cùng raw ROI và ảnh; nếu vùng có dưới 64 tâm hợp lệ thì trả missing_C1. Các vùng chồng nhau vẫn pooling độc lập."
+  },
+  {
+    "type": "equation",
+    "text": "hr,b = count(r,b)/Nr, b=0…58;  Σb hr,b = 1;   C1 = [h0,h1,h2,h3] ∈ R²³⁶."
+  },
+  {
+    "type": "p",
+    "text": "Không áp global L1, L2 hoặc Z-score cho C1: tổng mỗi vùng bằng 1 và tổng cả vector xấp xỉ 4. Khoảng cách sử dụng Chi-square với hệ số 0.5, trình bày tại mục 4.3. Lớp V04Context trong full_v04.py ràng buộc ROI mới với kernel lbp236.py giữ nguyên; dependency ROI v0.2 của spec ban đầu được lưu như lịch sử, không âm thầm sửa thành v0.4. Mỗi hàng vector gắn feature version C1_LBP236_FULL_ROI_V04_v1 và hash ROI/spec."
+  },
+  {
+    "type": "figure",
+    "path": "reports/assets/feature_C1_v04_actual.png",
+    "caption": "Hình 3.4. Kết quả thực nghiệm C1 trên cfd_final_00001.png: polygon theo contract v0.4 và histogram trán/lông mày từ features_C1.npy. Ô bố cục 4×59 là sơ đồ nguyên lý biểu diễn thứ tự vector; không thay thế kiểm định giải phẫu ROI.",
+    "width_inches": 6.1
+  },
+  {
+    "type": "table",
+    "caption": "Bảng 3.4. Histogram C1 thực tế của cfd_final_00001.png",
+    "headers": [
+      "Vùng / chiều",
+      "Tâm Nr",
+      "Bin0",
+      "Bin1",
+      "Bin58",
+      "Tổng L1"
+    ],
+    "rows": [
+      [
+        "Trán / lông mày / 0…58",
+        "4632",
+        "0.098013817",
+        "0.023100173",
+        "0.275690846",
+        "1.000000000000000"
+      ],
+      [
+        "Má trái (theo ảnh) / 59…117",
+        "3410",
+        "0.097947214",
+        "0.027272727",
+        "0.286510264",
+        "1.000000000000000"
+      ],
+      [
+        "Má phải (theo ảnh) / 118…176",
+        "3751",
+        "0.121300986",
+        "0.018128499",
+        "0.304185551",
+        "1.000000000000000"
+      ],
+      [
+        "Mũi / miệng / 177…235",
+        "3952",
+        "0.071103239",
+        "0.014676113",
+        "0.214068826",
+        "1.000000000000000"
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Kiểm tra trực tiếp counts.npy, eligible_centres.npy và features_C1.npy xác nhận counts.sum=N và từng histogram bằng count/N trên toàn bộ 5752 vùng của 1438 ảnh. Bảng 3.4 và Hình 3.4 cùng lấy một hàng đã xác minh bằng image_id. Hiện có 1438 vector float64(236), không missing_C1; kết quả này chỉ xác nhận các điều kiện hình học/hỗ trợ/số học đã định nghĩa, không xóa các giới hạn của ROI."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.6. Triển khai Bộ C2 — Root-HOG 324 chiều"
+  },
+  {
+    "type": "p",
+    "text": "C2 nhận ảnh BGR uint8 256×256 và crop cố định bgr[32:224,48:208], tức ROI cao 192, rộng 160 pixel. Đây là quy ước triển khai đã khóa do thiếu provenance crop lịch sử; không gán tọa độ này thành yêu cầu nguyên văn của PDF hoặc chứng nhận giải phẫu. ROI chia 4×4 cells, mỗi cell rộng 40 và cao 48 pixel. Ảnh xám dùng cùng quy ước integer của C1; không thay gradient sai phân trung tâm bằng Sobel."
+  },
+  {
+    "type": "equation",
+    "text": "Gx(x,y)=I(x+1,y)−I(x−1,y); Gy(x,y)=I(x,y+1)−I(x,y−1); M=√(Gx²+Gy²); θ=atan2(Gy,Gx) mod 180°."
+  },
+  {
+    "type": "p",
+    "text": "Mỗi pixel bên trong ROI bỏ phiếu magnitude vào một trong 9 bins hướng [0°,20°),…,[160°,180°) của đúng cell chứa pixel; không nội suy hướng/không gian. Perimeter 1 pixel không góp vote, còn 30020 tâm gradient mỗi ảnh. Block 2×2 cells trượt một cell tạo 3×3=9 blocks; mỗi block ghép 4×9=36 giá trị theo row-major. Root normalization thực hiện sqrt(h/(sum_block+10⁻⁸)) trên từng block. Chín block ghép 324 chiều rồi chia L2 toàn vector, không cộng epsilon ở bước L2 cuối, không L2-Hys/clip hoặc L2 từng block. Final norm bằng 0 dẫn đến missing_C2 thay vì vector giả."
+  },
+  {
+    "type": "figure",
+    "path": "outputs/C2_hog/evidence/cfd_final_00001_pipeline.png",
+    "caption": "Hình 3.5. Kết quả thực nghiệm C2 có sẵn: ảnh nguồn và crop khóa, lưới 4×4, ảnh xám, magnitude và Gx/Gy. Nguồn: outputs/C2_hog/evidence/cfd_final_00001_pipeline.png. Magnitude/Gx/Gy được scale riêng để hiển thị, không đưa ảnh display vào extractor.",
+    "width_inches": 6.1
+  },
+  {
+    "type": "p",
+    "text": "Hình 3.6 bổ sung hướng gradient, histogram một cell/block và vector cuối, được vẽ trực tiếp từ raw_cells.npy, raw_blocks.npy và features_C2.npy. Ví dụ tại ROI(x=80,y=96), tương ứng pixel nguồn (128,128), cường độ trái/phải/trên/dưới là 201/205/199/201. Do đó Gx=4, Gy=2, magnitude=√20=4.472135955 và hướng 26.565051177° vào bin1. Tổng histogram của cell(2,2),bin1 là tổng nhiều pixel, không chỉ vote của pixel minh họa."
+  },
+  {
+    "type": "figure",
+    "path": "reports/assets/feature_C2_hist_actual.png",
+    "caption": "Hình 3.6. Kết quả thực nghiệm C2 của cfd_final_00001.png: hướng unsigned, histogram cell(2,2), block4 và vector324. Tái tạo từ ảnh nguồn bằng extractor hiện hành khớp bitwise vector đã lưu; không thay crop/thông số.",
+    "width_inches": 6.1
+  },
+  {
+    "type": "table",
+    "caption": "Bảng 3.5. Trung gian Root-HOG trên cfd_final_00001.png",
+    "headers": [
+      "Đại lượng",
+      "Giá trị thực tế",
+      "Vị trí / diễn giải"
+    ],
+    "rows": [
+      [
+        "Histogram h",
+        "2161.574536126979",
+        "cell(2,2), bin1"
+      ],
+      [
+        "Tổng block S",
+        "119310.09760327979",
+        "block4, origin cell(1,1)"
+      ],
+      [
+        "Root component",
+        "0.134600448598410",
+        "sqrt(h/(S+10⁻⁸)); component28 của block4"
+      ],
+      [
+        "Final component",
+        "0.044866816199472",
+        "chiều 4×36+28=172 sau L2 toàn vector"
+      ],
+      [
+        "L2 final",
+        "1.000000000000000",
+        "324 chiều, float64"
+      ],
+      [
+        "C2[0…3]",
+        "0.067631199, 0.083565261, 0.069460228, 0.054366084",
+        "Bốn chiều đầu của vector cuối"
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Nguồn Bảng 3.5 là hand_calculation.json và các mảng full_v1. Tất cả 1438 vector C2 hữu hạn, không âm và L2 nằm trong [0.9999999999999998; 1.0000000000000002]. Phiên bản là C2_ROOT_HOG324_FULL_v1; crop, grayscale, border skip, hard bins, layout và epsilon là các chi tiết triển khai được công khai. C2 đo cấu trúc hướng biên trong crop, không cung cấp chứng nhận cùng danh tính."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3.7. Kết quả trích xuất đặc trưng toàn kho"
+  },
+  {
+    "type": "table",
+    "caption": "Bảng 3.6. Kết quả trích xuất được đối chiếu trực tiếp với artifact",
+    "headers": [
+      "Bộ",
+      "Chiều",
+      "Hợp lệ",
+      "Thiếu",
+      "Dtype lưu",
+      "Phương pháp"
+    ],
+    "rows": [
+      [
+        "A",
+        "150",
+        "1438",
+        "0",
+        "float64",
+        "Geometry + Z-score v2"
+      ],
+      [
+        "B",
+        "144",
+        "1437",
+        "1",
+        "float64",
+        "Da/tóc + hai bước Z-score"
+      ],
+      [
+        "C1",
+        "236",
+        "1438",
+        "0",
+        "float64",
+        "LBP59 × 4, L1 mỗi vùng"
+      ],
+      [
+        "C2",
+        "324",
+        "1438",
+        "0",
+        "float64",
+        "Root-HOG, L2 toàn vector"
+      ],
+      [
+        "Tổng",
+        "854",
+        "5751",
+        "1",
+        "float64",
+        "Bốn vector riêng biệt"
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "Nguồn Bảng 3.6 gồm metadata/feature_rows/extraction_status và các ma trận A/B v2, C1 full_v04, C2 full_v1; đã kiểm tra shape, dtype và tính hữu hạn. Kho gồm 710 ảnh CFD và 728 ảnh HF, tổng 1438 ảnh. 1437 ảnh có đủ bốn vector, tương ứng 99,930459%; ảnh duy nhất thiếu B là hf_merged_00209.png. Với 1438×4=5752 trạng thái theo ảnh/bộ, số vector thực có là 5751. Một bộ thiếu không làm xóa các vector hợp lệ khác, và hệ thống không zero-fill."
+  },
+  {
+    "type": "p",
+    "text": "Tổng 854 là 150+144+236+324 chiều của bốn biểu diễn, không phải mô tả một vector ghép được đo Euclid trực tiếp. Các độ đo khác nhau, đặc biệt Chi-square cho C1, được giữ riêng và chỉ tổng hợp sau hiệu chuẩn median ở Phần 4. Các số liệu phủ dữ liệu đo khả năng tạo vector theo điều kiện triển khai; chúng không phải Precision@5, Recall@5 hoặc độ chính xác nhận diện."
+  },
+  {
+    "type": "p",
+    "text": "Các số liệu mô tả ban đầu ở Phần 1 được bảo toàn, đồng thời phân biệt với phép đo audit về sau. Tài liệu gốc nêu IPD trung vị 29,45% chiều rộng ảnh; audit DATASET_REPORT_COMPLIANCE đo trung vị 30,66187965% khi dùng tâm trung bình sáu điểm mí mỗi mắt, và 30,74760477% khi dùng mốc mống mắt MP468/473. Đây là phép đo bằng mô hình với định nghĩa tâm mắt khác nhau; thiếu định nghĩa/phép đo gốc nên chưa thể xem chênh lệch là sai số ground truth hoặc chỉnh scale ảnh để ép khớp. Các khẳng định “PNG chất lượng 95”, tuổi 18–60, yaw/pitch dưới 5° và lịch sử alignment/crop của kho vẫn thiếu provenance hoặc nhãn xác minh đầy đủ. Chúng không được tái chứng nhận chỉ từ 1438 ảnh giải mã được hoặc vector hợp lệ; các giới hạn dữ liệu tiếp tục được đánh giá ở mục 4.8.5."
+  }
+]

@@ -16,11 +16,11 @@ Không cần cài thêm dependency: dùng `.venv311` có NumPy/Pillow/OpenCV/Med
 
 ## Chức năng
 
-- Tổng quan 1.438 ảnh, 5.751 vector hợp lệ, 1 missing_B và pool so sánh 1.437 ảnh.
+- Giao diện tối giản: ảnh truy vấn bên trái, chế độ tìm kiếm bên phải, kết quả toàn chiều ngang phía dưới. Không sidebar, thống kê hoặc metadata phụ.
 - Nhập ID/tên file hoặc chọn từ gallery có phân trang và lọc CFD/HF.
 - A, B, C1, C2, Fusion và so sánh đồng thời năm chế độ; ảnh query, Top-5, rank, filename và score thực từ SQL.
-- Bảng khoảng cách gốc/chuẩn hóa, chi tiết metadata nguồn và tọa độ mắt có role thực trong SQLite.
-- Bốn trọng số Fusion mặc định 0,25; kiểm hữu hạn, không âm và tổng bằng 1 với atol `1e-12`. Không tự chia lại trọng số.
+- Distance hiển thị ngay dưới từng ảnh; chế độ So sánh chia thành năm hàng Top-5.
+- Bốn trọng số chỉ hiện ở tab Fusion, mặc định 0,25, có tổng và nút đặt lại; kiểm hữu hạn, không âm và tổng bằng 1 với atol `1e-12`. Không tự chia lại trọng số.
 - HF00209 trả `fusion_unavailable`, không tạo kết quả hoặc fusion ba bộ.
 - Giao diện desktop/mobile, dialog điều hướng bằng bàn phím, thông báo input/ảnh lỗi.
 - Import PNG/JPEG/WebP bằng file picker hoặc kéo thả; crop vuông, kéo góc/di chuyển, zoom/pan, reset và xác nhận preview PNG backend 256×256 trước khi tìm kiếm.
@@ -66,6 +66,16 @@ POST cần `Content-Type: application/json`, header `X-Application-Token` lấy 
 `mode`: `a`, `b`, `c1`, `c2`, `fusion`, `compare`. `top_k`: 1–20; UI dùng 5. Response giữ số float của backend, bổ sung `image_url` để trình bày. Không trả vector BLOB ra trình duyệt. Invalid input/weights trả 422, ảnh không biết/thiếu file trả 404, hash không khớp trả 409. Request sửa nguồn trả 405. HF00209 là response nghiệp vụ 200 với status unavailable và không có results.
 
 ## Kiểm thử
+
+QA cho giao diện tối giản: chạy server cổng 8765 và Chromium có remote debugging cổng 9224 bằng profile tạm riêng, rồi chạy:
+
+```powershell
+node app/tests/minimal_browser.mjs
+# Thêm kiểm tra trích xuất và tìm kiếm thật với ảnh import:
+node app/tests/minimal_browser.mjs --external-search
+```
+
+Script kiểm tra thứ hạng/distance với baseline, sáu tab, trọng số, gallery, upload/crop, bàn phím và viewport 390/768px. Ảnh chụp và kết quả được lưu riêng ở `app/evidence/minimal_v1/`, không ghi đè bằng chứng cũ. Trang mở với preview ảnh mặc định và “Chưa có kết quả”; nhấn **Tìm kiếm** để truy vấn. Các script/ảnh QA phía dưới ghi nhận giao diện dashboard trước khi refactor.
 
 ```powershell
 .\.venv311\Scripts\python.exe -X utf8 -B -m unittest discover -s app/tests -p test_web.py -v

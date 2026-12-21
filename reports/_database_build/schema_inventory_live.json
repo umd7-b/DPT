@@ -1,0 +1,3568 @@
+{
+  "objects": [
+    {
+      "type": "index",
+      "name": "FourFeatureResults_image",
+      "tbl_name": "FourFeatureResults",
+      "sql": "CREATE INDEX FourFeatureResults_image ON FourFeatureResults(image_id,mode)"
+    },
+    {
+      "type": "index",
+      "name": "FourFeatureRuns_query",
+      "tbl_name": "FourFeatureRuns",
+      "sql": "CREATE INDEX FourFeatureRuns_query ON FourFeatureRuns(query_image_id,created_at)"
+    },
+    {
+      "type": "index",
+      "name": "FourFeatureVectors_lookup",
+      "tbl_name": "FeatureVectors",
+      "sql": "CREATE INDEX FourFeatureVectors_lookup ON FeatureVectors(feature_version,status,image_id)"
+    },
+    {
+      "type": "index",
+      "name": "Images_hash",
+      "tbl_name": "Images",
+      "sql": "CREATE INDEX Images_hash ON Images(image_hash)"
+    },
+    {
+      "type": "table",
+      "name": "CalibrationCandidates",
+      "tbl_name": "CalibrationCandidates",
+      "sql": "CREATE TABLE CalibrationCandidates (\n    calibration_id TEXT NOT NULL REFERENCES Calibrations(calibration_id),\n    candidate_index INTEGER NOT NULL CHECK (candidate_index >= 0),\n    image_id TEXT NOT NULL REFERENCES Images(image_id),\n    PRIMARY KEY (calibration_id, candidate_index),\n    UNIQUE (calibration_id, image_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "CalibrationComponents",
+      "tbl_name": "CalibrationComponents",
+      "sql": "CREATE TABLE CalibrationComponents (\n    calibration_id TEXT NOT NULL REFERENCES Calibrations(calibration_id),\n    feature_version TEXT NOT NULL REFERENCES FeatureVersions(feature_version),\n    median REAL NOT NULL CHECK (median >= 0),\n    PRIMARY KEY (calibration_id, feature_version)\n)"
+    },
+    {
+      "type": "table",
+      "name": "CalibrationPairDistances",
+      "tbl_name": "CalibrationPairDistances",
+      "sql": "CREATE TABLE CalibrationPairDistances (\n    calibration_id TEXT NOT NULL,\n    pair_index INTEGER NOT NULL,\n    feature_version TEXT NOT NULL,\n    distance REAL NOT NULL CHECK (distance >= 0),\n    PRIMARY KEY (calibration_id, pair_index, feature_version),\n    FOREIGN KEY (calibration_id, pair_index) REFERENCES CalibrationPairs(calibration_id, pair_index),\n    FOREIGN KEY (calibration_id, feature_version) REFERENCES CalibrationComponents(calibration_id, feature_version)\n)"
+    },
+    {
+      "type": "table",
+      "name": "CalibrationPairs",
+      "tbl_name": "CalibrationPairs",
+      "sql": "CREATE TABLE CalibrationPairs (\n    calibration_id TEXT NOT NULL REFERENCES Calibrations(calibration_id),\n    pair_index INTEGER NOT NULL CHECK (pair_index >= 0),\n    image_id_1 TEXT NOT NULL REFERENCES Images(image_id),\n    image_id_2 TEXT NOT NULL REFERENCES Images(image_id),\n    PRIMARY KEY (calibration_id, pair_index),\n    UNIQUE (calibration_id, image_id_1, image_id_2),\n    CHECK (image_id_1 < image_id_2)\n)"
+    },
+    {
+      "type": "table",
+      "name": "Calibrations",
+      "tbl_name": "Calibrations",
+      "sql": "CREATE TABLE Calibrations (\n    calibration_id TEXT NOT NULL PRIMARY KEY,\n    schema_version TEXT NOT NULL,\n    epsilon REAL NOT NULL CHECK (epsilon > 0),\n    pair_count INTEGER NOT NULL CHECK (pair_count > 0),\n    pair_ids_sha256 TEXT NOT NULL CHECK (length(pair_ids_sha256) = 64),\n    params_data BLOB NOT NULL,\n    params_sha256 TEXT NOT NULL CHECK (length(params_sha256) = 64),\n    pairs_csv_data BLOB NOT NULL,\n    pairs_csv_sha256 TEXT NOT NULL CHECK (length(pairs_csv_sha256) = 64),\n    fingerprint_json TEXT NOT NULL,\n    experiment TEXT NOT NULL\n)"
+    },
+    {
+      "type": "table",
+      "name": "DatasetVersions",
+      "tbl_name": "DatasetVersions",
+      "sql": "CREATE TABLE DatasetVersions (\n    dataset_version TEXT NOT NULL PRIMARY KEY,\n    metadata_sha256 TEXT NOT NULL CHECK (length(metadata_sha256) = 64),\n    provenance_json TEXT NOT NULL\n)"
+    },
+    {
+      "type": "table",
+      "name": "EyeCoordinateSources",
+      "tbl_name": "EyeCoordinateSources",
+      "sql": "CREATE TABLE EyeCoordinateSources (\n    image_id TEXT NOT NULL,\n    batch_id TEXT NOT NULL REFERENCES EyeMeasurementBatches(batch_id),\n    eye_center_method TEXT NOT NULL,\n    model_version TEXT NOT NULL,\n    measurement_role TEXT NOT NULL CHECK(measurement_role='audit_remeasurement'),\n    coordinate_system TEXT NOT NULL,\n    source_landmark_hash TEXT NOT NULL CHECK(length(source_landmark_hash)=64),\n    archive_row_index INTEGER NOT NULL CHECK(archive_row_index>=0),\n    provenance TEXT NOT NULL,\n    PRIMARY KEY(image_id,batch_id),\n    UNIQUE(batch_id,archive_row_index),\n    FOREIGN KEY(image_id,eye_center_method,model_version,measurement_role)\n        REFERENCES EyeCoordinates(image_id,method,model_version,coordinate_role)\n)"
+    },
+    {
+      "type": "table",
+      "name": "EyeCoordinates",
+      "tbl_name": "EyeCoordinates",
+      "sql": "CREATE TABLE EyeCoordinates (\n    image_id TEXT NOT NULL REFERENCES Images(image_id),\n    method TEXT NOT NULL,\n    model_version TEXT NOT NULL,\n    coordinate_role TEXT NOT NULL CHECK (coordinate_role IN ('audit_remeasurement', 'original_preprocessing')),\n    left_x REAL NOT NULL, left_y REAL NOT NULL,\n    right_x REAL NOT NULL, right_y REAL NOT NULL,\n    coordinate_frame TEXT NOT NULL,\n    provenance_json TEXT NOT NULL,\n    PRIMARY KEY (image_id, method, model_version, coordinate_role)\n)"
+    },
+    {
+      "type": "table",
+      "name": "EyeMeasurementAttempts",
+      "tbl_name": "EyeMeasurementAttempts",
+      "sql": "CREATE TABLE EyeMeasurementAttempts (\n    batch_id TEXT NOT NULL REFERENCES EyeMeasurementBatches(batch_id),\n    image_id TEXT NOT NULL REFERENCES Images(image_id),\n    status TEXT NOT NULL CHECK(status IN ('measured','unmeasurable')),\n    reason TEXT,\n    PRIMARY KEY(batch_id,image_id),\n    CHECK((status='measured' AND reason IS NULL) OR (status='unmeasurable' AND reason IS NOT NULL))\n)"
+    },
+    {
+      "type": "table",
+      "name": "EyeMeasurementBatches",
+      "tbl_name": "EyeMeasurementBatches",
+      "sql": "CREATE TABLE EyeMeasurementBatches (\n    batch_id TEXT NOT NULL PRIMARY KEY,\n    created_at TEXT NOT NULL,\n    source_database_sha256 TEXT NOT NULL CHECK(length(source_database_sha256)=64),\n    source_archive_sha256 TEXT NOT NULL CHECK(length(source_archive_sha256)=64),\n    eye_center_method TEXT NOT NULL,\n    model_version TEXT NOT NULL,\n    coordinate_system TEXT NOT NULL,\n    provenance TEXT NOT NULL\n)"
+    },
+    {
+      "type": "table",
+      "name": "FeatureVectors",
+      "tbl_name": "FeatureVectors",
+      "sql": "CREATE TABLE FeatureVectors (\n    image_id TEXT NOT NULL,\n    feature_version TEXT NOT NULL,\n    vector_data BLOB,\n    dtype TEXT NOT NULL,\n    dimension INTEGER NOT NULL,\n    status TEXT NOT NULL CHECK (status IN ('valid', 'missing')),\n    missing_reason TEXT,\n    vector_sha256 TEXT,\n    a_row_index INTEGER NOT NULL,\n    feature_row_index INTEGER CHECK (feature_row_index >= 0),\n    provenance_json TEXT NOT NULL,\n    PRIMARY KEY (image_id, feature_version),\n    FOREIGN KEY (image_id, a_row_index) REFERENCES Images(image_id, a_row_index),\n    FOREIGN KEY (feature_version, dtype, dimension) REFERENCES FeatureVersions(feature_version, dtype, dimension),\n    UNIQUE (feature_version, feature_row_index),\n    CHECK ((status = 'valid' AND vector_data IS NOT NULL AND feature_row_index IS NOT NULL\n            AND missing_reason IS NULL AND vector_sha256 IS NOT NULL AND length(vector_sha256) = 64\n            AND length(vector_data) = dimension * CASE WHEN dtype IN ('<f4', '>f4') THEN 4 ELSE 8 END)\n        OR (status = 'missing' AND vector_data IS NULL AND vector_sha256 IS NULL\n            AND feature_row_index IS NULL AND missing_reason IS NOT NULL AND length(missing_reason) > 0))\n)"
+    },
+    {
+      "type": "table",
+      "name": "FeatureVersions",
+      "tbl_name": "FeatureVersions",
+      "sql": "CREATE TABLE FeatureVersions (\n    feature_version TEXT NOT NULL PRIMARY KEY,\n    logical_group TEXT NOT NULL CHECK (logical_group IN ('A', 'B', 'C')),\n    feature_name TEXT NOT NULL CHECK (feature_name IN ('A', 'B', 'C1', 'C2')),\n    schema_json TEXT NOT NULL,\n    schema_hash TEXT NOT NULL CHECK (length(schema_hash) = 64),\n    dimension INTEGER NOT NULL CHECK (dimension > 0),\n    dtype TEXT NOT NULL CHECK (dtype IN ('<f4', '<f8', '>f4', '>f8')),\n    normalization_version TEXT NOT NULL,\n    stats_hash TEXT NOT NULL CHECK (length(stats_hash) = 64),\n    status TEXT NOT NULL,\n    provenance_json TEXT NOT NULL,\n    CHECK ((logical_group IN ('A', 'B') AND feature_name = logical_group)\n        OR (logical_group = 'C' AND feature_name IN ('C1', 'C2'))),\n    UNIQUE (feature_version, dtype, dimension)\n)"
+    },
+    {
+      "type": "table",
+      "name": "FourFeatureArtifacts",
+      "tbl_name": "FourFeatureArtifacts",
+      "sql": "CREATE TABLE FourFeatureArtifacts (\n    feature_version TEXT NOT NULL REFERENCES FeatureVersions(feature_version),\n    artifact_name TEXT NOT NULL,\n    artifact_data BLOB NOT NULL,\n    artifact_sha256 TEXT NOT NULL CHECK(length(artifact_sha256)=64),\n    source_path TEXT NOT NULL,\n    PRIMARY KEY(feature_version,artifact_name)\n)"
+    },
+    {
+      "type": "table",
+      "name": "FourFeatureCalibrations",
+      "tbl_name": "FourFeatureCalibrations",
+      "sql": "CREATE TABLE FourFeatureCalibrations (\n    calibration_id TEXT NOT NULL PRIMARY KEY REFERENCES Calibrations(calibration_id),\n    policy_sha256 TEXT NOT NULL CHECK(length(policy_sha256)=64),\n    epsilon_c1 REAL NOT NULL CHECK(epsilon_c1>0 AND epsilon_c1<1),\n    params_sha256 TEXT NOT NULL CHECK(length(params_sha256)=64),\n    pairs_sha256 TEXT NOT NULL CHECK(length(pairs_sha256)=64),\n    feature_versions_json TEXT NOT NULL,\n    configuration TEXT NOT NULL\n)"
+    },
+    {
+      "type": "table",
+      "name": "FourFeatureMigrations",
+      "tbl_name": "FourFeatureMigrations",
+      "sql": "CREATE TABLE FourFeatureMigrations (\n    extension_version TEXT NOT NULL PRIMARY KEY,\n    migration_sha256 TEXT NOT NULL CHECK(length(migration_sha256)=64),\n    source_database_sha256 TEXT NOT NULL CHECK(length(source_database_sha256)=64),\n    authority_data BLOB NOT NULL,\n    authority_sha256 TEXT NOT NULL CHECK(length(authority_sha256)=64),\n    policy_data BLOB NOT NULL,\n    policy_sha256 TEXT NOT NULL CHECK(length(policy_sha256)=64),\n    created_at TEXT NOT NULL\n)"
+    },
+    {
+      "type": "table",
+      "name": "FourFeatureResults",
+      "tbl_name": "FourFeatureResults",
+      "sql": "CREATE TABLE FourFeatureResults (\n    run_id TEXT NOT NULL REFERENCES FourFeatureRuns(run_id),\n    mode TEXT NOT NULL CHECK(mode IN ('a','b','c1','c2','fusion')),\n    rank INTEGER NOT NULL CHECK(rank>0),\n    image_id TEXT NOT NULL REFERENCES Images(image_id),\n    dA REAL NOT NULL CHECK(dA>=0 AND dA<1e308),\n    dB REAL NOT NULL CHECK(dB>=0 AND dB<1e308),\n    dC1 REAL NOT NULL CHECK(dC1>=0 AND dC1<1e308),\n    dC2 REAL NOT NULL CHECK(dC2>=0 AND dC2<1e308),\n    normalized_a REAL NOT NULL CHECK(normalized_a>=0 AND normalized_a<1e308),\n    normalized_b REAL NOT NULL CHECK(normalized_b>=0 AND normalized_b<1e308),\n    normalized_c1 REAL NOT NULL CHECK(normalized_c1>=0 AND normalized_c1<1e308),\n    normalized_c2 REAL NOT NULL CHECK(normalized_c2>=0 AND normalized_c2<1e308),\n    D REAL NOT NULL CHECK(D>=0 AND D<1e308),\n    score REAL NOT NULL CHECK(score>=0 AND score<1e308),\n    PRIMARY KEY(run_id,mode,rank),\n    UNIQUE(run_id,mode,image_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "FourFeatureRunComponents",
+      "tbl_name": "FourFeatureRunComponents",
+      "sql": "CREATE TABLE FourFeatureRunComponents (\n    run_id TEXT NOT NULL,\n    calibration_id TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    feature_version TEXT NOT NULL,\n    weight REAL NOT NULL CHECK(weight>=0 AND weight<=1.000000000001),\n    median REAL NOT NULL CHECK(median>=0 AND median<1e308),\n    PRIMARY KEY(run_id,kind),\n    UNIQUE(run_id,feature_version),\n    FOREIGN KEY(run_id,calibration_id) REFERENCES FourFeatureRuns(run_id,calibration_id),\n    FOREIGN KEY(kind,feature_version) REFERENCES FourFeatureVersionLocks(kind,feature_version),\n    FOREIGN KEY(calibration_id,feature_version) REFERENCES CalibrationComponents(calibration_id,feature_version)\n)"
+    },
+    {
+      "type": "table",
+      "name": "FourFeatureRuns",
+      "tbl_name": "FourFeatureRuns",
+      "sql": "CREATE TABLE FourFeatureRuns (\n    run_id TEXT NOT NULL PRIMARY KEY,\n    created_at TEXT NOT NULL,\n    query_image_id TEXT NOT NULL REFERENCES Images(image_id),\n    query_path TEXT NOT NULL,\n    query_sha256 TEXT NOT NULL CHECK(length(query_sha256)=64),\n    calibration_id TEXT NOT NULL REFERENCES FourFeatureCalibrations(calibration_id),\n    weight_a REAL NOT NULL CHECK(weight_a>=0 AND weight_a<=1.000000000001),\n    weight_b REAL NOT NULL CHECK(weight_b>=0 AND weight_b<=1.000000000001),\n    weight_c1 REAL NOT NULL CHECK(weight_c1>=0 AND weight_c1<=1.000000000001),\n    weight_c2 REAL NOT NULL CHECK(weight_c2>=0 AND weight_c2<=1.000000000001),\n    top_k INTEGER NOT NULL CHECK(top_k>0),\n    status TEXT NOT NULL CHECK(status IN ('ok','fusion_unavailable')),\n    missing_reason TEXT,\n    gallery_intersection_count INTEGER NOT NULL CHECK(gallery_intersection_count=1437),\n    candidate_count INTEGER NOT NULL CHECK(candidate_count>=0),\n    self_exclusion_count INTEGER NOT NULL CHECK(self_exclusion_count IN (0,1)),\n    ranked_candidate_count INTEGER NOT NULL CHECK(ranked_candidate_count>=0),\n    provenance_json TEXT NOT NULL,\n    UNIQUE(run_id,calibration_id),\n    CHECK(abs(weight_a+weight_b+weight_c1+weight_c2-1)<=1e-12),\n    CHECK(candidate_count=gallery_intersection_count-self_exclusion_count),\n    CHECK((status='ok' AND missing_reason IS NULL AND ranked_candidate_count=candidate_count)\n       OR (status='fusion_unavailable' AND missing_reason IS NOT NULL AND ranked_candidate_count=0))\n)"
+    },
+    {
+      "type": "table",
+      "name": "FourFeatureVectorBindings",
+      "tbl_name": "FourFeatureVectorBindings",
+      "sql": "CREATE TABLE FourFeatureVectorBindings (\n    image_id TEXT NOT NULL,\n    feature_version TEXT NOT NULL,\n    source_row_index INTEGER NOT NULL CHECK(source_row_index>=0),\n    source_vector_sha256 TEXT NOT NULL CHECK(length(source_vector_sha256)=64),\n    source_image_sha256 TEXT NOT NULL CHECK(length(source_image_sha256)=64),\n    PRIMARY KEY(image_id,feature_version),\n    UNIQUE(feature_version,source_row_index),\n    FOREIGN KEY(image_id,feature_version) REFERENCES FeatureVectors(image_id,feature_version)\n)"
+    },
+    {
+      "type": "table",
+      "name": "FourFeatureVersionLocks",
+      "tbl_name": "FourFeatureVersionLocks",
+      "sql": "CREATE TABLE FourFeatureVersionLocks (\n    kind TEXT NOT NULL PRIMARY KEY CHECK(kind IN ('a','b','c1','c2')),\n    feature_version TEXT NOT NULL UNIQUE REFERENCES FeatureVersions(feature_version),\n    version_record_sha256 TEXT NOT NULL CHECK(length(version_record_sha256)=64),\n    vector_artifact_sha256 TEXT NOT NULL CHECK(length(vector_artifact_sha256)=64),\n    UNIQUE(kind,feature_version)\n)"
+    },
+    {
+      "type": "table",
+      "name": "Images",
+      "tbl_name": "Images",
+      "sql": "CREATE TABLE Images (\n    image_id TEXT NOT NULL PRIMARY KEY,\n    filename TEXT NOT NULL,\n    image_path TEXT NOT NULL,\n    source TEXT NOT NULL,\n    image_hash TEXT NOT NULL CHECK (length(image_hash) = 64),\n    width INTEGER NOT NULL CHECK (width > 0),\n    height INTEGER NOT NULL CHECK (height > 0),\n    dataset_version TEXT NOT NULL REFERENCES DatasetVersions(dataset_version),\n    person_id TEXT REFERENCES Persons(person_id),\n    catalog_row_index INTEGER NOT NULL CHECK (catalog_row_index >= 0),\n    a_row_index INTEGER NOT NULL CHECK (a_row_index >= 0),\n    metadata_json TEXT NOT NULL,\n    UNIQUE (dataset_version, filename),\n    UNIQUE (dataset_version, catalog_row_index),\n    UNIQUE (dataset_version, a_row_index),\n    UNIQUE (image_id, a_row_index)\n)"
+    },
+    {
+      "type": "table",
+      "name": "NormalizationStages",
+      "tbl_name": "NormalizationStages",
+      "sql": "CREATE TABLE NormalizationStages (\n    feature_version TEXT NOT NULL REFERENCES FeatureVersions(feature_version),\n    stage_index INTEGER NOT NULL CHECK (stage_index > 0),\n    stage_name TEXT NOT NULL,\n    stats_data BLOB NOT NULL,\n    stats_sha256 TEXT NOT NULL CHECK (length(stats_sha256) = 64),\n    source_path TEXT NOT NULL,\n    PRIMARY KEY (feature_version, stage_index),\n    UNIQUE (feature_version, stage_name)\n)"
+    },
+    {
+      "type": "table",
+      "name": "Persons",
+      "tbl_name": "Persons",
+      "sql": "CREATE TABLE Persons (\n    person_id TEXT NOT NULL PRIMARY KEY,\n    source_namespace TEXT NOT NULL,\n    source_person_id TEXT NOT NULL CHECK (length(source_person_id) > 0),\n    evidence_json TEXT NOT NULL,\n    UNIQUE (source_namespace, source_person_id)\n)"
+    },
+    {
+      "type": "table",
+      "name": "QueryVectors",
+      "tbl_name": "QueryVectors",
+      "sql": "CREATE TABLE QueryVectors (\n    run_id TEXT NOT NULL REFERENCES RetrievalRuns(run_id),\n    feature_version TEXT NOT NULL,\n    vector_data BLOB,\n    dtype TEXT NOT NULL,\n    dimension INTEGER NOT NULL,\n    vector_sha256 TEXT,\n    status TEXT NOT NULL CHECK (status IN ('valid', 'missing')),\n    missing_reason TEXT,\n    PRIMARY KEY (run_id, feature_version),\n    FOREIGN KEY (feature_version, dtype, dimension) REFERENCES FeatureVersions(feature_version, dtype, dimension),\n    CHECK ((status = 'valid' AND vector_data IS NOT NULL AND vector_sha256 IS NOT NULL\n            AND length(vector_sha256) = 64 AND missing_reason IS NULL\n            AND length(vector_data) = dimension * CASE WHEN dtype IN ('<f4', '>f4') THEN 4 ELSE 8 END)\n        OR (status = 'missing' AND vector_data IS NULL AND vector_sha256 IS NULL\n            AND missing_reason IS NOT NULL AND length(missing_reason) > 0))\n)"
+    },
+    {
+      "type": "table",
+      "name": "RetrievalResults",
+      "tbl_name": "RetrievalResults",
+      "sql": "CREATE TABLE RetrievalResults (\n    run_id TEXT NOT NULL REFERENCES RetrievalRuns(run_id),\n    rank INTEGER NOT NULL CHECK (rank > 0),\n    image_id TEXT NOT NULL REFERENCES Images(image_id),\n    dA REAL NOT NULL CHECK (dA >= 0),\n    dB REAL CHECK (dB >= 0),\n    normalized_a REAL NOT NULL CHECK (normalized_a >= 0),\n    normalized_b REAL CHECK (normalized_b >= 0),\n    D_AB REAL CHECK (D_AB >= 0),\n    score REAL NOT NULL CHECK (score >= 0),\n    PRIMARY KEY (run_id, rank),\n    UNIQUE (run_id, image_id),\n    CHECK ((dB IS NULL AND normalized_b IS NULL AND D_AB IS NULL)\n        OR (dB IS NOT NULL AND normalized_b IS NOT NULL AND D_AB IS NOT NULL))\n)"
+    },
+    {
+      "type": "table",
+      "name": "RetrievalRuns",
+      "tbl_name": "RetrievalRuns",
+      "sql": "CREATE TABLE RetrievalRuns (\n    run_id TEXT NOT NULL PRIMARY KEY,\n    created_at TEXT NOT NULL,\n    query_image_id TEXT REFERENCES Images(image_id),\n    query_path TEXT NOT NULL,\n    query_hash TEXT NOT NULL CHECK (length(query_hash) = 64),\n    mode TEXT NOT NULL CHECK (mode IN ('A', 'B', 'AB')),\n    weight_a REAL NOT NULL CHECK (weight_a >= 0),\n    weight_b REAL NOT NULL CHECK (weight_b >= 0),\n    calibration_id TEXT NOT NULL REFERENCES Calibrations(calibration_id),\n    feature_version_a TEXT NOT NULL,\n    feature_version_b TEXT NOT NULL,\n    top_k INTEGER NOT NULL CHECK (top_k > 0),\n    status TEXT NOT NULL CHECK (status IN ('valid', 'missing_B')),\n    missing_reason TEXT,\n    excluded_ids_json TEXT NOT NULL,\n    provenance_json TEXT NOT NULL,\n    CHECK (abs(weight_a + weight_b - 1.0) < 1e-12),\n    CHECK ((status = 'valid' AND missing_reason IS NULL) OR\n           (status = 'missing_B' AND missing_reason IS NOT NULL)),\n    FOREIGN KEY (calibration_id, feature_version_a) REFERENCES CalibrationComponents(calibration_id, feature_version),\n    FOREIGN KEY (calibration_id, feature_version_b) REFERENCES CalibrationComponents(calibration_id, feature_version)\n)"
+    },
+    {
+      "type": "table",
+      "name": "SchemaInfo",
+      "tbl_name": "SchemaInfo",
+      "sql": "CREATE TABLE SchemaInfo (\n    version INTEGER PRIMARY KEY CHECK (version = 1),\n    report_sha256 TEXT NOT NULL CHECK (length(report_sha256) = 64),\n    created_at TEXT NOT NULL,\n    implementation_decisions TEXT NOT NULL\n)"
+    },
+    {
+      "type": "trigger",
+      "name": "FourFeatureResult_contract",
+      "tbl_name": "FourFeatureResults",
+      "sql": "CREATE TRIGGER FourFeatureResult_contract BEFORE INSERT ON FourFeatureResults BEGIN\n    SELECT CASE WHEN (SELECT status FROM FourFeatureRuns WHERE run_id=NEW.run_id)!='ok'\n        THEN RAISE(ABORT,'unavailable query cannot produce results') END;\n    SELECT CASE WHEN NEW.rank>(SELECT top_k FROM FourFeatureRuns WHERE run_id=NEW.run_id)\n        THEN RAISE(ABORT,'rank exceeds top_k') END;\n    SELECT CASE WHEN NEW.image_id=(SELECT query_image_id FROM FourFeatureRuns WHERE run_id=NEW.run_id)\n        THEN RAISE(ABORT,'self match is excluded') END;\n    SELECT CASE WHEN (SELECT count(*) FROM FourFeatureRunComponents WHERE run_id=NEW.run_id)!=4\n        THEN RAISE(ABORT,'four versioned components required') END;\n    SELECT CASE WHEN NOT EXISTS(SELECT 1 FROM FourFeatureRuns r JOIN CalibrationCandidates c\n        ON c.calibration_id=r.calibration_id WHERE r.run_id=NEW.run_id AND c.image_id=NEW.image_id)\n        THEN RAISE(ABORT,'candidate outside calibrated four-way pool') END;\nEND"
+    },
+    {
+      "type": "trigger",
+      "name": "Result_contract",
+      "tbl_name": "RetrievalResults",
+      "sql": "CREATE TRIGGER Result_contract BEFORE INSERT ON RetrievalResults BEGIN\n    SELECT CASE WHEN NEW.rank > (SELECT top_k FROM RetrievalRuns WHERE run_id = NEW.run_id)\n        THEN RAISE(ABORT, 'rank exceeds top_k') END;\n    SELECT CASE WHEN (SELECT mode FROM RetrievalRuns WHERE run_id = NEW.run_id) IN ('B','AB')\n        AND (SELECT status FROM RetrievalRuns WHERE run_id = NEW.run_id) = 'missing_B'\n        THEN RAISE(ABORT, 'missing B cannot produce B/AB results') END;\n    SELECT CASE WHEN NOT EXISTS (\n        SELECT 1 FROM RetrievalRuns r JOIN CalibrationCandidates c ON c.calibration_id=r.calibration_id\n        WHERE r.run_id=NEW.run_id AND c.image_id=NEW.image_id)\n        THEN RAISE(ABORT, 'result outside calibrated candidate set') END;\nEND"
+    },
+    {
+      "type": "view",
+      "name": "EyeMetadataAuditV1",
+      "tbl_name": "EyeMetadataAuditV1",
+      "sql": "CREATE VIEW EyeMetadataAuditV1 AS\nSELECT e.image_id,e.left_x,e.left_y,e.right_x,e.right_y,\n       s.coordinate_system,s.eye_center_method,e.model_version,s.source_landmark_hash,\n       s.provenance,s.measurement_role,s.batch_id,s.archive_row_index\nFROM EyeCoordinateSources s JOIN EyeCoordinates e\n ON e.image_id=s.image_id AND e.method=s.eye_center_method\n AND e.model_version=s.model_version AND e.coordinate_role=s.measurement_role\nWHERE s.batch_id='eye_mean6_saved478_v1'"
+    },
+    {
+      "type": "view",
+      "name": "FourFeatureCoverage",
+      "tbl_name": "FourFeatureCoverage",
+      "sql": "CREATE VIEW FourFeatureCoverage AS\nSELECT f.feature_name,v.feature_version,v.status,count(*) AS record_count\nFROM FeatureVectors v JOIN FeatureVersions f USING(feature_version)\nGROUP BY v.feature_version,v.status"
+    },
+    {
+      "type": "view",
+      "name": "ImageFeatureStatus",
+      "tbl_name": "ImageFeatureStatus",
+      "sql": "CREATE VIEW ImageFeatureStatus AS\nSELECT i.image_id, i.filename, i.person_id, v.feature_version, f.feature_name,\n       v.status, v.missing_reason, v.a_row_index, v.feature_row_index, v.dtype, v.dimension\nFROM Images i JOIN FeatureVectors v USING(image_id)\nJOIN FeatureVersions f USING(feature_version)"
+    }
+  ],
+  "tables": {
+    "CalibrationCandidates": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "calibration_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "candidate_index",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "image_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Images",
+          "from": "image_id",
+          "to": "image_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "Calibrations",
+          "from": "calibration_id",
+          "to": "calibration_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_CalibrationCandidates_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "calibration_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 2,
+              "name": "image_id"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_CalibrationCandidates_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "calibration_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "candidate_index"
+            }
+          ]
+        }
+      ],
+      "count": 2874,
+      "ddl": "CREATE TABLE CalibrationCandidates (\n    calibration_id TEXT NOT NULL REFERENCES Calibrations(calibration_id),\n    candidate_index INTEGER NOT NULL CHECK (candidate_index >= 0),\n    image_id TEXT NOT NULL REFERENCES Images(image_id),\n    PRIMARY KEY (calibration_id, candidate_index),\n    UNIQUE (calibration_id, image_id)\n)"
+    },
+    "CalibrationComponents": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "calibration_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "feature_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "median",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "FeatureVersions",
+          "from": "feature_version",
+          "to": "feature_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "Calibrations",
+          "from": "calibration_id",
+          "to": "calibration_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_CalibrationComponents_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "calibration_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "feature_version"
+            }
+          ]
+        }
+      ],
+      "count": 6,
+      "ddl": "CREATE TABLE CalibrationComponents (\n    calibration_id TEXT NOT NULL REFERENCES Calibrations(calibration_id),\n    feature_version TEXT NOT NULL REFERENCES FeatureVersions(feature_version),\n    median REAL NOT NULL CHECK (median >= 0),\n    PRIMARY KEY (calibration_id, feature_version)\n)"
+    },
+    "CalibrationPairDistances": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "calibration_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "pair_index",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "feature_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 3
+        },
+        {
+          "cid": 3,
+          "name": "distance",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "CalibrationComponents",
+          "from": "calibration_id",
+          "to": "calibration_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 1,
+          "table": "CalibrationComponents",
+          "from": "feature_version",
+          "to": "feature_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "CalibrationPairs",
+          "from": "calibration_id",
+          "to": "calibration_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 1,
+          "table": "CalibrationPairs",
+          "from": "pair_index",
+          "to": "pair_index",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_CalibrationPairDistances_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "calibration_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "pair_index"
+            },
+            {
+              "seqno": 2,
+              "cid": 2,
+              "name": "feature_version"
+            }
+          ]
+        }
+      ],
+      "count": 120000,
+      "ddl": "CREATE TABLE CalibrationPairDistances (\n    calibration_id TEXT NOT NULL,\n    pair_index INTEGER NOT NULL,\n    feature_version TEXT NOT NULL,\n    distance REAL NOT NULL CHECK (distance >= 0),\n    PRIMARY KEY (calibration_id, pair_index, feature_version),\n    FOREIGN KEY (calibration_id, pair_index) REFERENCES CalibrationPairs(calibration_id, pair_index),\n    FOREIGN KEY (calibration_id, feature_version) REFERENCES CalibrationComponents(calibration_id, feature_version)\n)"
+    },
+    "CalibrationPairs": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "calibration_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "pair_index",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "image_id_1",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "image_id_2",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Images",
+          "from": "image_id_2",
+          "to": "image_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "Images",
+          "from": "image_id_1",
+          "to": "image_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "Calibrations",
+          "from": "calibration_id",
+          "to": "calibration_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_CalibrationPairs_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "calibration_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 2,
+              "name": "image_id_1"
+            },
+            {
+              "seqno": 2,
+              "cid": 3,
+              "name": "image_id_2"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_CalibrationPairs_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "calibration_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "pair_index"
+            }
+          ]
+        }
+      ],
+      "count": 40000,
+      "ddl": "CREATE TABLE CalibrationPairs (\n    calibration_id TEXT NOT NULL REFERENCES Calibrations(calibration_id),\n    pair_index INTEGER NOT NULL CHECK (pair_index >= 0),\n    image_id_1 TEXT NOT NULL REFERENCES Images(image_id),\n    image_id_2 TEXT NOT NULL REFERENCES Images(image_id),\n    PRIMARY KEY (calibration_id, pair_index),\n    UNIQUE (calibration_id, image_id_1, image_id_2),\n    CHECK (image_id_1 < image_id_2)\n)"
+    },
+    "Calibrations": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "calibration_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "schema_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "epsilon",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "pair_count",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "pair_ids_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "params_data",
+          "type": "BLOB",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "params_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "pairs_csv_data",
+          "type": "BLOB",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "pairs_csv_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "fingerprint_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "experiment",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_Calibrations_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "calibration_id"
+            }
+          ]
+        }
+      ],
+      "count": 2,
+      "ddl": "CREATE TABLE Calibrations (\n    calibration_id TEXT NOT NULL PRIMARY KEY,\n    schema_version TEXT NOT NULL,\n    epsilon REAL NOT NULL CHECK (epsilon > 0),\n    pair_count INTEGER NOT NULL CHECK (pair_count > 0),\n    pair_ids_sha256 TEXT NOT NULL CHECK (length(pair_ids_sha256) = 64),\n    params_data BLOB NOT NULL,\n    params_sha256 TEXT NOT NULL CHECK (length(params_sha256) = 64),\n    pairs_csv_data BLOB NOT NULL,\n    pairs_csv_sha256 TEXT NOT NULL CHECK (length(pairs_csv_sha256) = 64),\n    fingerprint_json TEXT NOT NULL,\n    experiment TEXT NOT NULL\n)"
+    },
+    "DatasetVersions": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "dataset_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "metadata_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "provenance_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_DatasetVersions_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "dataset_version"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "ddl": "CREATE TABLE DatasetVersions (\n    dataset_version TEXT NOT NULL PRIMARY KEY,\n    metadata_sha256 TEXT NOT NULL CHECK (length(metadata_sha256) = 64),\n    provenance_json TEXT NOT NULL\n)"
+    },
+    "EyeCoordinateSources": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "image_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "batch_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "eye_center_method",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "model_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "measurement_role",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "coordinate_system",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "source_landmark_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "archive_row_index",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "provenance",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "EyeCoordinates",
+          "from": "image_id",
+          "to": "image_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 1,
+          "table": "EyeCoordinates",
+          "from": "eye_center_method",
+          "to": "method",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 2,
+          "table": "EyeCoordinates",
+          "from": "model_version",
+          "to": "model_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 3,
+          "table": "EyeCoordinates",
+          "from": "measurement_role",
+          "to": "coordinate_role",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "EyeMeasurementBatches",
+          "from": "batch_id",
+          "to": "batch_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_EyeCoordinateSources_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 1,
+              "name": "batch_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 7,
+              "name": "archive_row_index"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_EyeCoordinateSources_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "image_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "batch_id"
+            }
+          ]
+        }
+      ],
+      "count": 1438,
+      "ddl": "CREATE TABLE EyeCoordinateSources (\n    image_id TEXT NOT NULL,\n    batch_id TEXT NOT NULL REFERENCES EyeMeasurementBatches(batch_id),\n    eye_center_method TEXT NOT NULL,\n    model_version TEXT NOT NULL,\n    measurement_role TEXT NOT NULL CHECK(measurement_role='audit_remeasurement'),\n    coordinate_system TEXT NOT NULL,\n    source_landmark_hash TEXT NOT NULL CHECK(length(source_landmark_hash)=64),\n    archive_row_index INTEGER NOT NULL CHECK(archive_row_index>=0),\n    provenance TEXT NOT NULL,\n    PRIMARY KEY(image_id,batch_id),\n    UNIQUE(batch_id,archive_row_index),\n    FOREIGN KEY(image_id,eye_center_method,model_version,measurement_role)\n        REFERENCES EyeCoordinates(image_id,method,model_version,coordinate_role)\n)"
+    },
+    "EyeCoordinates": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "image_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "method",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "model_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 3
+        },
+        {
+          "cid": 3,
+          "name": "coordinate_role",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 4
+        },
+        {
+          "cid": 4,
+          "name": "left_x",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "left_y",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "right_x",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "right_y",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "coordinate_frame",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "provenance_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Images",
+          "from": "image_id",
+          "to": "image_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_EyeCoordinates_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "image_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "method"
+            },
+            {
+              "seqno": 2,
+              "cid": 2,
+              "name": "model_version"
+            },
+            {
+              "seqno": 3,
+              "cid": 3,
+              "name": "coordinate_role"
+            }
+          ]
+        }
+      ],
+      "count": 1441,
+      "ddl": "CREATE TABLE EyeCoordinates (\n    image_id TEXT NOT NULL REFERENCES Images(image_id),\n    method TEXT NOT NULL,\n    model_version TEXT NOT NULL,\n    coordinate_role TEXT NOT NULL CHECK (coordinate_role IN ('audit_remeasurement', 'original_preprocessing')),\n    left_x REAL NOT NULL, left_y REAL NOT NULL,\n    right_x REAL NOT NULL, right_y REAL NOT NULL,\n    coordinate_frame TEXT NOT NULL,\n    provenance_json TEXT NOT NULL,\n    PRIMARY KEY (image_id, method, model_version, coordinate_role)\n)"
+    },
+    "EyeMeasurementAttempts": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "batch_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "image_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "reason",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Images",
+          "from": "image_id",
+          "to": "image_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "EyeMeasurementBatches",
+          "from": "batch_id",
+          "to": "batch_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_EyeMeasurementAttempts_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "batch_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "image_id"
+            }
+          ]
+        }
+      ],
+      "count": 1438,
+      "ddl": "CREATE TABLE EyeMeasurementAttempts (\n    batch_id TEXT NOT NULL REFERENCES EyeMeasurementBatches(batch_id),\n    image_id TEXT NOT NULL REFERENCES Images(image_id),\n    status TEXT NOT NULL CHECK(status IN ('measured','unmeasurable')),\n    reason TEXT,\n    PRIMARY KEY(batch_id,image_id),\n    CHECK((status='measured' AND reason IS NULL) OR (status='unmeasurable' AND reason IS NOT NULL))\n)"
+    },
+    "EyeMeasurementBatches": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "batch_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "source_database_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "source_archive_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "eye_center_method",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "model_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "coordinate_system",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "provenance",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_EyeMeasurementBatches_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "batch_id"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "ddl": "CREATE TABLE EyeMeasurementBatches (\n    batch_id TEXT NOT NULL PRIMARY KEY,\n    created_at TEXT NOT NULL,\n    source_database_sha256 TEXT NOT NULL CHECK(length(source_database_sha256)=64),\n    source_archive_sha256 TEXT NOT NULL CHECK(length(source_archive_sha256)=64),\n    eye_center_method TEXT NOT NULL,\n    model_version TEXT NOT NULL,\n    coordinate_system TEXT NOT NULL,\n    provenance TEXT NOT NULL\n)"
+    },
+    "FeatureVectors": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "image_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "feature_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "vector_data",
+          "type": "BLOB",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "dtype",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "dimension",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "missing_reason",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "vector_sha256",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "a_row_index",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "feature_row_index",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "provenance_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "FeatureVersions",
+          "from": "feature_version",
+          "to": "feature_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 1,
+          "table": "FeatureVersions",
+          "from": "dtype",
+          "to": "dtype",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 2,
+          "table": "FeatureVersions",
+          "from": "dimension",
+          "to": "dimension",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "Images",
+          "from": "image_id",
+          "to": "image_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 1,
+          "table": "Images",
+          "from": "a_row_index",
+          "to": "a_row_index",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "FourFeatureVectors_lookup",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 1,
+              "name": "feature_version"
+            },
+            {
+              "seqno": 1,
+              "cid": 5,
+              "name": "status"
+            },
+            {
+              "seqno": 2,
+              "cid": 0,
+              "name": "image_id"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_FeatureVectors_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 1,
+              "name": "feature_version"
+            },
+            {
+              "seqno": 1,
+              "cid": 9,
+              "name": "feature_row_index"
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "name": "sqlite_autoindex_FeatureVectors_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "image_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "feature_version"
+            }
+          ]
+        }
+      ],
+      "count": 5752,
+      "ddl": "CREATE TABLE FeatureVectors (\n    image_id TEXT NOT NULL,\n    feature_version TEXT NOT NULL,\n    vector_data BLOB,\n    dtype TEXT NOT NULL,\n    dimension INTEGER NOT NULL,\n    status TEXT NOT NULL CHECK (status IN ('valid', 'missing')),\n    missing_reason TEXT,\n    vector_sha256 TEXT,\n    a_row_index INTEGER NOT NULL,\n    feature_row_index INTEGER CHECK (feature_row_index >= 0),\n    provenance_json TEXT NOT NULL,\n    PRIMARY KEY (image_id, feature_version),\n    FOREIGN KEY (image_id, a_row_index) REFERENCES Images(image_id, a_row_index),\n    FOREIGN KEY (feature_version, dtype, dimension) REFERENCES FeatureVersions(feature_version, dtype, dimension),\n    UNIQUE (feature_version, feature_row_index),\n    CHECK ((status = 'valid' AND vector_data IS NOT NULL AND feature_row_index IS NOT NULL\n            AND missing_reason IS NULL AND vector_sha256 IS NOT NULL AND length(vector_sha256) = 64\n            AND length(vector_data) = dimension * CASE WHEN dtype IN ('<f4', '>f4') THEN 4 ELSE 8 END)\n        OR (status = 'missing' AND vector_data IS NULL AND vector_sha256 IS NULL\n            AND feature_row_index IS NULL AND missing_reason IS NOT NULL AND length(missing_reason) > 0))\n)"
+    },
+    "FeatureVersions": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "feature_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "logical_group",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "feature_name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "schema_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "schema_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "dimension",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "dtype",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "normalization_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "stats_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "provenance_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_FeatureVersions_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "feature_version"
+            },
+            {
+              "seqno": 1,
+              "cid": 6,
+              "name": "dtype"
+            },
+            {
+              "seqno": 2,
+              "cid": 5,
+              "name": "dimension"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_FeatureVersions_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "feature_version"
+            }
+          ]
+        }
+      ],
+      "count": 4,
+      "ddl": "CREATE TABLE FeatureVersions (\n    feature_version TEXT NOT NULL PRIMARY KEY,\n    logical_group TEXT NOT NULL CHECK (logical_group IN ('A', 'B', 'C')),\n    feature_name TEXT NOT NULL CHECK (feature_name IN ('A', 'B', 'C1', 'C2')),\n    schema_json TEXT NOT NULL,\n    schema_hash TEXT NOT NULL CHECK (length(schema_hash) = 64),\n    dimension INTEGER NOT NULL CHECK (dimension > 0),\n    dtype TEXT NOT NULL CHECK (dtype IN ('<f4', '<f8', '>f4', '>f8')),\n    normalization_version TEXT NOT NULL,\n    stats_hash TEXT NOT NULL CHECK (length(stats_hash) = 64),\n    status TEXT NOT NULL,\n    provenance_json TEXT NOT NULL,\n    CHECK ((logical_group IN ('A', 'B') AND feature_name = logical_group)\n        OR (logical_group = 'C' AND feature_name IN ('C1', 'C2'))),\n    UNIQUE (feature_version, dtype, dimension)\n)"
+    },
+    "FourFeatureArtifacts": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "feature_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "artifact_name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "artifact_data",
+          "type": "BLOB",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "artifact_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "source_path",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "FeatureVersions",
+          "from": "feature_version",
+          "to": "feature_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_FourFeatureArtifacts_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "feature_version"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "artifact_name"
+            }
+          ]
+        }
+      ],
+      "count": 8,
+      "ddl": "CREATE TABLE FourFeatureArtifacts (\n    feature_version TEXT NOT NULL REFERENCES FeatureVersions(feature_version),\n    artifact_name TEXT NOT NULL,\n    artifact_data BLOB NOT NULL,\n    artifact_sha256 TEXT NOT NULL CHECK(length(artifact_sha256)=64),\n    source_path TEXT NOT NULL,\n    PRIMARY KEY(feature_version,artifact_name)\n)"
+    },
+    "FourFeatureCalibrations": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "calibration_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "policy_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "epsilon_c1",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "params_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "pairs_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "feature_versions_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "configuration",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Calibrations",
+          "from": "calibration_id",
+          "to": "calibration_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_FourFeatureCalibrations_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "calibration_id"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "ddl": "CREATE TABLE FourFeatureCalibrations (\n    calibration_id TEXT NOT NULL PRIMARY KEY REFERENCES Calibrations(calibration_id),\n    policy_sha256 TEXT NOT NULL CHECK(length(policy_sha256)=64),\n    epsilon_c1 REAL NOT NULL CHECK(epsilon_c1>0 AND epsilon_c1<1),\n    params_sha256 TEXT NOT NULL CHECK(length(params_sha256)=64),\n    pairs_sha256 TEXT NOT NULL CHECK(length(pairs_sha256)=64),\n    feature_versions_json TEXT NOT NULL,\n    configuration TEXT NOT NULL\n)"
+    },
+    "FourFeatureMigrations": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "extension_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "migration_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "source_database_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "authority_data",
+          "type": "BLOB",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "authority_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "policy_data",
+          "type": "BLOB",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "policy_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_FourFeatureMigrations_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "extension_version"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "ddl": "CREATE TABLE FourFeatureMigrations (\n    extension_version TEXT NOT NULL PRIMARY KEY,\n    migration_sha256 TEXT NOT NULL CHECK(length(migration_sha256)=64),\n    source_database_sha256 TEXT NOT NULL CHECK(length(source_database_sha256)=64),\n    authority_data BLOB NOT NULL,\n    authority_sha256 TEXT NOT NULL CHECK(length(authority_sha256)=64),\n    policy_data BLOB NOT NULL,\n    policy_sha256 TEXT NOT NULL CHECK(length(policy_sha256)=64),\n    created_at TEXT NOT NULL\n)"
+    },
+    "FourFeatureResults": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "run_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "mode",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "rank",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 3
+        },
+        {
+          "cid": 3,
+          "name": "image_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "dA",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "dB",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "dC1",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "dC2",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "normalized_a",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "normalized_b",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "normalized_c1",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "normalized_c2",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "D",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "score",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Images",
+          "from": "image_id",
+          "to": "image_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "FourFeatureRuns",
+          "from": "run_id",
+          "to": "run_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "FourFeatureResults_image",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 3,
+              "name": "image_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "mode"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_FourFeatureResults_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "run_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "mode"
+            },
+            {
+              "seqno": 2,
+              "cid": 3,
+              "name": "image_id"
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "name": "sqlite_autoindex_FourFeatureResults_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "run_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "mode"
+            },
+            {
+              "seqno": 2,
+              "cid": 2,
+              "name": "rank"
+            }
+          ]
+        }
+      ],
+      "count": 125,
+      "ddl": "CREATE TABLE FourFeatureResults (\n    run_id TEXT NOT NULL REFERENCES FourFeatureRuns(run_id),\n    mode TEXT NOT NULL CHECK(mode IN ('a','b','c1','c2','fusion')),\n    rank INTEGER NOT NULL CHECK(rank>0),\n    image_id TEXT NOT NULL REFERENCES Images(image_id),\n    dA REAL NOT NULL CHECK(dA>=0 AND dA<1e308),\n    dB REAL NOT NULL CHECK(dB>=0 AND dB<1e308),\n    dC1 REAL NOT NULL CHECK(dC1>=0 AND dC1<1e308),\n    dC2 REAL NOT NULL CHECK(dC2>=0 AND dC2<1e308),\n    normalized_a REAL NOT NULL CHECK(normalized_a>=0 AND normalized_a<1e308),\n    normalized_b REAL NOT NULL CHECK(normalized_b>=0 AND normalized_b<1e308),\n    normalized_c1 REAL NOT NULL CHECK(normalized_c1>=0 AND normalized_c1<1e308),\n    normalized_c2 REAL NOT NULL CHECK(normalized_c2>=0 AND normalized_c2<1e308),\n    D REAL NOT NULL CHECK(D>=0 AND D<1e308),\n    score REAL NOT NULL CHECK(score>=0 AND score<1e308),\n    PRIMARY KEY(run_id,mode,rank),\n    UNIQUE(run_id,mode,image_id)\n)"
+    },
+    "FourFeatureRunComponents": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "run_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "calibration_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "kind",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 3,
+          "name": "feature_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "weight",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "median",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "CalibrationComponents",
+          "from": "calibration_id",
+          "to": "calibration_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 1,
+          "table": "CalibrationComponents",
+          "from": "feature_version",
+          "to": "feature_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "FourFeatureVersionLocks",
+          "from": "kind",
+          "to": "kind",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 1,
+          "table": "FourFeatureVersionLocks",
+          "from": "feature_version",
+          "to": "feature_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "FourFeatureRuns",
+          "from": "run_id",
+          "to": "run_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 1,
+          "table": "FourFeatureRuns",
+          "from": "calibration_id",
+          "to": "calibration_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_FourFeatureRunComponents_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "run_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 3,
+              "name": "feature_version"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_FourFeatureRunComponents_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "run_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 2,
+              "name": "kind"
+            }
+          ]
+        }
+      ],
+      "count": 24,
+      "ddl": "CREATE TABLE FourFeatureRunComponents (\n    run_id TEXT NOT NULL,\n    calibration_id TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    feature_version TEXT NOT NULL,\n    weight REAL NOT NULL CHECK(weight>=0 AND weight<=1.000000000001),\n    median REAL NOT NULL CHECK(median>=0 AND median<1e308),\n    PRIMARY KEY(run_id,kind),\n    UNIQUE(run_id,feature_version),\n    FOREIGN KEY(run_id,calibration_id) REFERENCES FourFeatureRuns(run_id,calibration_id),\n    FOREIGN KEY(kind,feature_version) REFERENCES FourFeatureVersionLocks(kind,feature_version),\n    FOREIGN KEY(calibration_id,feature_version) REFERENCES CalibrationComponents(calibration_id,feature_version)\n)"
+    },
+    "FourFeatureRuns": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "run_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "query_image_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "query_path",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "query_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "calibration_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "weight_a",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "weight_b",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "weight_c1",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "weight_c2",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "top_k",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "missing_reason",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "gallery_intersection_count",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "candidate_count",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 15,
+          "name": "self_exclusion_count",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 16,
+          "name": "ranked_candidate_count",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 17,
+          "name": "provenance_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "FourFeatureCalibrations",
+          "from": "calibration_id",
+          "to": "calibration_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "Images",
+          "from": "query_image_id",
+          "to": "image_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "FourFeatureRuns_query",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 2,
+              "name": "query_image_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "created_at"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_FourFeatureRuns_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "run_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 5,
+              "name": "calibration_id"
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "name": "sqlite_autoindex_FourFeatureRuns_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "run_id"
+            }
+          ]
+        }
+      ],
+      "count": 6,
+      "ddl": "CREATE TABLE FourFeatureRuns (\n    run_id TEXT NOT NULL PRIMARY KEY,\n    created_at TEXT NOT NULL,\n    query_image_id TEXT NOT NULL REFERENCES Images(image_id),\n    query_path TEXT NOT NULL,\n    query_sha256 TEXT NOT NULL CHECK(length(query_sha256)=64),\n    calibration_id TEXT NOT NULL REFERENCES FourFeatureCalibrations(calibration_id),\n    weight_a REAL NOT NULL CHECK(weight_a>=0 AND weight_a<=1.000000000001),\n    weight_b REAL NOT NULL CHECK(weight_b>=0 AND weight_b<=1.000000000001),\n    weight_c1 REAL NOT NULL CHECK(weight_c1>=0 AND weight_c1<=1.000000000001),\n    weight_c2 REAL NOT NULL CHECK(weight_c2>=0 AND weight_c2<=1.000000000001),\n    top_k INTEGER NOT NULL CHECK(top_k>0),\n    status TEXT NOT NULL CHECK(status IN ('ok','fusion_unavailable')),\n    missing_reason TEXT,\n    gallery_intersection_count INTEGER NOT NULL CHECK(gallery_intersection_count=1437),\n    candidate_count INTEGER NOT NULL CHECK(candidate_count>=0),\n    self_exclusion_count INTEGER NOT NULL CHECK(self_exclusion_count IN (0,1)),\n    ranked_candidate_count INTEGER NOT NULL CHECK(ranked_candidate_count>=0),\n    provenance_json TEXT NOT NULL,\n    UNIQUE(run_id,calibration_id),\n    CHECK(abs(weight_a+weight_b+weight_c1+weight_c2-1)<=1e-12),\n    CHECK(candidate_count=gallery_intersection_count-self_exclusion_count),\n    CHECK((status='ok' AND missing_reason IS NULL AND ranked_candidate_count=candidate_count)\n       OR (status='fusion_unavailable' AND missing_reason IS NOT NULL AND ranked_candidate_count=0))\n)"
+    },
+    "FourFeatureVectorBindings": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "image_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "feature_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "source_row_index",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "source_vector_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "source_image_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "FeatureVectors",
+          "from": "image_id",
+          "to": "image_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 1,
+          "table": "FeatureVectors",
+          "from": "feature_version",
+          "to": "feature_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_FourFeatureVectorBindings_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 1,
+              "name": "feature_version"
+            },
+            {
+              "seqno": 1,
+              "cid": 2,
+              "name": "source_row_index"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_FourFeatureVectorBindings_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "image_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "feature_version"
+            }
+          ]
+        }
+      ],
+      "count": 5751,
+      "ddl": "CREATE TABLE FourFeatureVectorBindings (\n    image_id TEXT NOT NULL,\n    feature_version TEXT NOT NULL,\n    source_row_index INTEGER NOT NULL CHECK(source_row_index>=0),\n    source_vector_sha256 TEXT NOT NULL CHECK(length(source_vector_sha256)=64),\n    source_image_sha256 TEXT NOT NULL CHECK(length(source_image_sha256)=64),\n    PRIMARY KEY(image_id,feature_version),\n    UNIQUE(feature_version,source_row_index),\n    FOREIGN KEY(image_id,feature_version) REFERENCES FeatureVectors(image_id,feature_version)\n)"
+    },
+    "FourFeatureVersionLocks": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "kind",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "feature_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "version_record_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "vector_artifact_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "FeatureVersions",
+          "from": "feature_version",
+          "to": "feature_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_FourFeatureVersionLocks_3",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "kind"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "feature_version"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_FourFeatureVersionLocks_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 1,
+              "name": "feature_version"
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "name": "sqlite_autoindex_FourFeatureVersionLocks_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "kind"
+            }
+          ]
+        }
+      ],
+      "count": 4,
+      "ddl": "CREATE TABLE FourFeatureVersionLocks (\n    kind TEXT NOT NULL PRIMARY KEY CHECK(kind IN ('a','b','c1','c2')),\n    feature_version TEXT NOT NULL UNIQUE REFERENCES FeatureVersions(feature_version),\n    version_record_sha256 TEXT NOT NULL CHECK(length(version_record_sha256)=64),\n    vector_artifact_sha256 TEXT NOT NULL CHECK(length(vector_artifact_sha256)=64),\n    UNIQUE(kind,feature_version)\n)"
+    },
+    "Images": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "image_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "filename",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "image_path",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "source",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "image_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "width",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "height",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "dataset_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "person_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "catalog_row_index",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "a_row_index",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "metadata_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Persons",
+          "from": "person_id",
+          "to": "person_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "DatasetVersions",
+          "from": "dataset_version",
+          "to": "dataset_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "Images_hash",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 4,
+              "name": "image_hash"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_Images_5",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "image_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 10,
+              "name": "a_row_index"
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "name": "sqlite_autoindex_Images_4",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 7,
+              "name": "dataset_version"
+            },
+            {
+              "seqno": 1,
+              "cid": 10,
+              "name": "a_row_index"
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "name": "sqlite_autoindex_Images_3",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 7,
+              "name": "dataset_version"
+            },
+            {
+              "seqno": 1,
+              "cid": 9,
+              "name": "catalog_row_index"
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "name": "sqlite_autoindex_Images_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 7,
+              "name": "dataset_version"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "filename"
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "name": "sqlite_autoindex_Images_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "image_id"
+            }
+          ]
+        }
+      ],
+      "count": 1438,
+      "ddl": "CREATE TABLE Images (\n    image_id TEXT NOT NULL PRIMARY KEY,\n    filename TEXT NOT NULL,\n    image_path TEXT NOT NULL,\n    source TEXT NOT NULL,\n    image_hash TEXT NOT NULL CHECK (length(image_hash) = 64),\n    width INTEGER NOT NULL CHECK (width > 0),\n    height INTEGER NOT NULL CHECK (height > 0),\n    dataset_version TEXT NOT NULL REFERENCES DatasetVersions(dataset_version),\n    person_id TEXT REFERENCES Persons(person_id),\n    catalog_row_index INTEGER NOT NULL CHECK (catalog_row_index >= 0),\n    a_row_index INTEGER NOT NULL CHECK (a_row_index >= 0),\n    metadata_json TEXT NOT NULL,\n    UNIQUE (dataset_version, filename),\n    UNIQUE (dataset_version, catalog_row_index),\n    UNIQUE (dataset_version, a_row_index),\n    UNIQUE (image_id, a_row_index)\n)"
+    },
+    "NormalizationStages": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "feature_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "stage_index",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "stage_name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "stats_data",
+          "type": "BLOB",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "stats_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "source_path",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "FeatureVersions",
+          "from": "feature_version",
+          "to": "feature_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_NormalizationStages_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "feature_version"
+            },
+            {
+              "seqno": 1,
+              "cid": 2,
+              "name": "stage_name"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_NormalizationStages_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "feature_version"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "stage_index"
+            }
+          ]
+        }
+      ],
+      "count": 3,
+      "ddl": "CREATE TABLE NormalizationStages (\n    feature_version TEXT NOT NULL REFERENCES FeatureVersions(feature_version),\n    stage_index INTEGER NOT NULL CHECK (stage_index > 0),\n    stage_name TEXT NOT NULL,\n    stats_data BLOB NOT NULL,\n    stats_sha256 TEXT NOT NULL CHECK (length(stats_sha256) = 64),\n    source_path TEXT NOT NULL,\n    PRIMARY KEY (feature_version, stage_index),\n    UNIQUE (feature_version, stage_name)\n)"
+    },
+    "Persons": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "person_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "source_namespace",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "source_person_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "evidence_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_Persons_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 1,
+              "name": "source_namespace"
+            },
+            {
+              "seqno": 1,
+              "cid": 2,
+              "name": "source_person_id"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_Persons_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "person_id"
+            }
+          ]
+        }
+      ],
+      "count": 407,
+      "ddl": "CREATE TABLE Persons (\n    person_id TEXT NOT NULL PRIMARY KEY,\n    source_namespace TEXT NOT NULL,\n    source_person_id TEXT NOT NULL CHECK (length(source_person_id) > 0),\n    evidence_json TEXT NOT NULL,\n    UNIQUE (source_namespace, source_person_id)\n)"
+    },
+    "QueryVectors": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "run_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "feature_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "vector_data",
+          "type": "BLOB",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "dtype",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "dimension",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "vector_sha256",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "missing_reason",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "FeatureVersions",
+          "from": "feature_version",
+          "to": "feature_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 1,
+          "table": "FeatureVersions",
+          "from": "dtype",
+          "to": "dtype",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 2,
+          "table": "FeatureVersions",
+          "from": "dimension",
+          "to": "dimension",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "RetrievalRuns",
+          "from": "run_id",
+          "to": "run_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_QueryVectors_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "run_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "feature_version"
+            }
+          ]
+        }
+      ],
+      "count": 36,
+      "ddl": "CREATE TABLE QueryVectors (\n    run_id TEXT NOT NULL REFERENCES RetrievalRuns(run_id),\n    feature_version TEXT NOT NULL,\n    vector_data BLOB,\n    dtype TEXT NOT NULL,\n    dimension INTEGER NOT NULL,\n    vector_sha256 TEXT,\n    status TEXT NOT NULL CHECK (status IN ('valid', 'missing')),\n    missing_reason TEXT,\n    PRIMARY KEY (run_id, feature_version),\n    FOREIGN KEY (feature_version, dtype, dimension) REFERENCES FeatureVersions(feature_version, dtype, dimension),\n    CHECK ((status = 'valid' AND vector_data IS NOT NULL AND vector_sha256 IS NOT NULL\n            AND length(vector_sha256) = 64 AND missing_reason IS NULL\n            AND length(vector_data) = dimension * CASE WHEN dtype IN ('<f4', '>f4') THEN 4 ELSE 8 END)\n        OR (status = 'missing' AND vector_data IS NULL AND vector_sha256 IS NULL\n            AND missing_reason IS NOT NULL AND length(missing_reason) > 0))\n)"
+    },
+    "RetrievalResults": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "run_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "rank",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "image_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "dA",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "dB",
+          "type": "REAL",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "normalized_a",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "normalized_b",
+          "type": "REAL",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "D_AB",
+          "type": "REAL",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "score",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "Images",
+          "from": "image_id",
+          "to": "image_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "RetrievalRuns",
+          "from": "run_id",
+          "to": "run_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_RetrievalResults_2",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "run_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 2,
+              "name": "image_id"
+            }
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_RetrievalResults_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "run_id"
+            },
+            {
+              "seqno": 1,
+              "cid": 1,
+              "name": "rank"
+            }
+          ]
+        }
+      ],
+      "count": 80,
+      "ddl": "CREATE TABLE RetrievalResults (\n    run_id TEXT NOT NULL REFERENCES RetrievalRuns(run_id),\n    rank INTEGER NOT NULL CHECK (rank > 0),\n    image_id TEXT NOT NULL REFERENCES Images(image_id),\n    dA REAL NOT NULL CHECK (dA >= 0),\n    dB REAL CHECK (dB >= 0),\n    normalized_a REAL NOT NULL CHECK (normalized_a >= 0),\n    normalized_b REAL CHECK (normalized_b >= 0),\n    D_AB REAL CHECK (D_AB >= 0),\n    score REAL NOT NULL CHECK (score >= 0),\n    PRIMARY KEY (run_id, rank),\n    UNIQUE (run_id, image_id),\n    CHECK ((dB IS NULL AND normalized_b IS NULL AND D_AB IS NULL)\n        OR (dB IS NOT NULL AND normalized_b IS NOT NULL AND D_AB IS NOT NULL))\n)"
+    },
+    "RetrievalRuns": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "run_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "query_image_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "query_path",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "query_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "mode",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "weight_a",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "weight_b",
+          "type": "REAL",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "calibration_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "feature_version_a",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "feature_version_b",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "top_k",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "missing_reason",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "excluded_ids_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 15,
+          "name": "provenance_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "CalibrationComponents",
+          "from": "calibration_id",
+          "to": "calibration_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 1,
+          "table": "CalibrationComponents",
+          "from": "feature_version_b",
+          "to": "feature_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "CalibrationComponents",
+          "from": "calibration_id",
+          "to": "calibration_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 1,
+          "table": "CalibrationComponents",
+          "from": "feature_version_a",
+          "to": "feature_version",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "Calibrations",
+          "from": "calibration_id",
+          "to": "calibration_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 3,
+          "seq": 0,
+          "table": "Images",
+          "from": "query_image_id",
+          "to": "image_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_RetrievalRuns_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "columns": [
+            {
+              "seqno": 0,
+              "cid": 0,
+              "name": "run_id"
+            }
+          ]
+        }
+      ],
+      "count": 18,
+      "ddl": "CREATE TABLE RetrievalRuns (\n    run_id TEXT NOT NULL PRIMARY KEY,\n    created_at TEXT NOT NULL,\n    query_image_id TEXT REFERENCES Images(image_id),\n    query_path TEXT NOT NULL,\n    query_hash TEXT NOT NULL CHECK (length(query_hash) = 64),\n    mode TEXT NOT NULL CHECK (mode IN ('A', 'B', 'AB')),\n    weight_a REAL NOT NULL CHECK (weight_a >= 0),\n    weight_b REAL NOT NULL CHECK (weight_b >= 0),\n    calibration_id TEXT NOT NULL REFERENCES Calibrations(calibration_id),\n    feature_version_a TEXT NOT NULL,\n    feature_version_b TEXT NOT NULL,\n    top_k INTEGER NOT NULL CHECK (top_k > 0),\n    status TEXT NOT NULL CHECK (status IN ('valid', 'missing_B')),\n    missing_reason TEXT,\n    excluded_ids_json TEXT NOT NULL,\n    provenance_json TEXT NOT NULL,\n    CHECK (abs(weight_a + weight_b - 1.0) < 1e-12),\n    CHECK ((status = 'valid' AND missing_reason IS NULL) OR\n           (status = 'missing_B' AND missing_reason IS NOT NULL)),\n    FOREIGN KEY (calibration_id, feature_version_a) REFERENCES CalibrationComponents(calibration_id, feature_version),\n    FOREIGN KEY (calibration_id, feature_version_b) REFERENCES CalibrationComponents(calibration_id, feature_version)\n)"
+    },
+    "SchemaInfo": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "version",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "report_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "implementation_decisions",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "count": 1,
+      "ddl": "CREATE TABLE SchemaInfo (\n    version INTEGER PRIMARY KEY CHECK (version = 1),\n    report_sha256 TEXT NOT NULL CHECK (length(report_sha256) = 64),\n    created_at TEXT NOT NULL,\n    implementation_decisions TEXT NOT NULL\n)"
+    }
+  },
+  "user_version": 1
+}

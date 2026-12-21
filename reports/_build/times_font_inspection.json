@@ -1,0 +1,1570 @@
+[
+  {
+    "path": "C:\\Windows\\Fonts\\times.ttf",
+    "bytes": 1190952,
+    "sha256": "0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Arrunta",
+        "Navadno",
+        "Normaali",
+        "Normal",
+        "Normale",
+        "Normalny",
+        "Normál",
+        "Normálne",
+        "Regular",
+        "Standaard",
+        "Standard",
+        "normal",
+        "obyčejné",
+        "thường",
+        "Κανονικά",
+        "Обычный"
+      ],
+      "3": [
+        "Monotype:Times New Roman Regular (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman"
+      ],
+      "5": [
+        "Version 7.13"
+      ],
+      "6": [
+        "TimesNewRomanPSMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 64,
+    "headRevision": 7.1300048828125,
+    "glyphs": 3680,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "JSTF",
+      "meta"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\Fonts\\timesbd.ttf",
+    "bytes": 1170312,
+    "sha256": "cb8f85dedb0ab01792baad20da28d26773485ac9c21e112bb5c511a8b2001eee",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Bold",
+        "Fet",
+        "Fett",
+        "Félkövér",
+        "Gras",
+        "Grassetto",
+        "Halvfet",
+        "Kalın",
+        "Krepko",
+        "Lihavoitu",
+        "Lodia",
+        "Negreta",
+        "Negrita",
+        "Negrito",
+        "Pogrubiona",
+        "Tučné",
+        "Vet",
+        "fed",
+        "tučné",
+        "đậm",
+        "Έντονα",
+        "Полужирный"
+      ],
+      "3": [
+        "Monotype:Times New Roman Bold (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman Bold",
+        "Times New Roman Fet",
+        "Times New Roman Fett",
+        "Times New Roman Félkövér",
+        "Times New Roman Gras",
+        "Times New Roman Grassetto",
+        "Times New Roman Halvfet",
+        "Times New Roman Kalın",
+        "Times New Roman Krepko",
+        "Times New Roman Lihavoitu",
+        "Times New Roman Lodia",
+        "Times New Roman Negreta",
+        "Times New Roman Negrita",
+        "Times New Roman Negrito",
+        "Times New Roman Pogrubiona",
+        "Times New Roman Tučné",
+        "Times New Roman Vet",
+        "Times New Roman fed",
+        "Times New Roman tučné",
+        "Times New Roman đậm",
+        "Times New Roman Έντονα",
+        "Times New Roman Полужирный"
+      ],
+      "5": [
+        "Version 7.13"
+      ],
+      "6": [
+        "TimesNewRomanPS-BoldMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 32,
+    "headRevision": 7.1300048828125,
+    "glyphs": 3680,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "JSTF",
+      "meta"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\Fonts\\timesbi.ttf",
+    "bytes": 904428,
+    "sha256": "5d78b5c66ac8e9c3fc94bd4ead792e1127f5f3faa29f768ff9b599339afe95bf",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Bold Italic",
+        "Fet Kursiv",
+        "Fett Kursiv",
+        "Félkövér dőlt",
+        "Gras Italique",
+        "Grassetto Corsivo",
+        "Halvfet Kursiv",
+        "Kalın İtalik",
+        "Krepko poševno",
+        "Lihavoitu Kursivoi",
+        "Lodi etzana",
+        "Negreta cursiva",
+        "Negrita Cursiva",
+        "Negrito Itálico",
+        "Pogrubiona kursywa",
+        "Tučná kurzíva",
+        "Vet Cursief",
+        "fed kursiv",
+        "nghiêng đậm",
+        "tučné kurzíva",
+        "Έντονα Πλάγια",
+        "Полужирный Курсив"
+      ],
+      "3": [
+        "Monotype:Times New Roman Bold Italic (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman Bold Italic",
+        "Times New Roman Fet Kursiv",
+        "Times New Roman Fett Kursiv",
+        "Times New Roman Félkövér dőlt",
+        "Times New Roman Gras Italique",
+        "Times New Roman Grassetto Corsivo",
+        "Times New Roman Halvfet Kursiv",
+        "Times New Roman Kalın İtalik",
+        "Times New Roman Krepko poševno",
+        "Times New Roman Lihavoitu Kursivoi",
+        "Times New Roman Lodi etzana",
+        "Times New Roman Negreta cursiva",
+        "Times New Roman Negrita Cursiva",
+        "Times New Roman Negrito Itálico",
+        "Times New Roman Pogrubiona kursywa",
+        "Times New Roman Tučná kurzíva",
+        "Times New Roman Vet Cursief",
+        "Times New Roman fed kursiv",
+        "Times New Roman nghiêng đậm",
+        "Times New Roman tučné kurzíva",
+        "Times New Roman Έντονα Πλάγια",
+        "Times New Roman Полужирный Курсив"
+      ],
+      "5": [
+        "Version 7.13"
+      ],
+      "6": [
+        "TimesNewRomanPS-BoldItalicMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 33,
+    "headRevision": 7.1300048828125,
+    "glyphs": 2985,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "meta"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\Fonts\\timesi.ttf",
+    "bytes": 963084,
+    "sha256": "11e6aae7436a5f2442eada66493d1767c78dde02acedc0afa6e7d0afeb0f3a14",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Corsivo",
+        "Cursief",
+        "Cursiva",
+        "Dőlt",
+        "Etzana",
+        "Italic",
+        "Italique",
+        "Itálico",
+        "Kursiv",
+        "Kursivoitu",
+        "Kurzíva",
+        "Poševno",
+        "cursiva",
+        "kursiv",
+        "kursywa",
+        "kurzíva",
+        "nghiêng",
+        "İtalik",
+        "Πλάγια",
+        "Курсив"
+      ],
+      "3": [
+        "Monotype:Times New Roman Italic (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman Corsivo",
+        "Times New Roman Cursief",
+        "Times New Roman Cursiva",
+        "Times New Roman Dőlt",
+        "Times New Roman Etzana",
+        "Times New Roman Italic",
+        "Times New Roman Italique",
+        "Times New Roman Itálico",
+        "Times New Roman Kursiv",
+        "Times New Roman Kursivoitu",
+        "Times New Roman Kurzíva",
+        "Times New Roman Poševno",
+        "Times New Roman cursiva",
+        "Times New Roman kursiv",
+        "Times New Roman kursywa",
+        "Times New Roman kurzíva",
+        "Times New Roman nghiêng",
+        "Times New Roman İtalik",
+        "Times New Roman Πλάγια",
+        "Times New Roman Курсив"
+      ],
+      "5": [
+        "Version 7.13"
+      ],
+      "6": [
+        "TimesNewRomanPS-ItalicMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 1,
+    "headRevision": 7.1300048828125,
+    "glyphs": 2985,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "meta"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-f..etype-timesnewroman_31bf3856ad364e35_10.0.26100.1_none_da632f5801e3ddfb\\times.ttf",
+    "bytes": 1201620,
+    "sha256": "f2cb777422a10368904d3f691e650e39da862fe723389056324927df540a35ec",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Arrunta",
+        "Navadno",
+        "Normaali",
+        "Normal",
+        "Normale",
+        "Normalny",
+        "Normál",
+        "Normálne",
+        "Regular",
+        "Standaard",
+        "Standard",
+        "normal",
+        "obyčejné",
+        "thường",
+        "Κανονικά",
+        "Обычный"
+      ],
+      "3": [
+        "Monotype:Times New Roman Regular (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman"
+      ],
+      "5": [
+        "Version 7.05"
+      ],
+      "6": [
+        "TimesNewRomanPSMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 64,
+    "headRevision": 7.0500030517578125,
+    "glyphs": 3677,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "JSTF",
+      "meta",
+      "DSIG"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-f..etype-timesnewroman_31bf3856ad364e35_10.0.26100.1_none_da632f5801e3ddfb\\timesbd.ttf",
+    "bytes": 1180596,
+    "sha256": "85b680fc9d8fee549191dc823f31d777b37181d298b470bd615cf066920a4a51",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Bold",
+        "Fet",
+        "Fett",
+        "Félkövér",
+        "Gras",
+        "Grassetto",
+        "Halvfet",
+        "Kalın",
+        "Krepko",
+        "Lihavoitu",
+        "Lodia",
+        "Negreta",
+        "Negrita",
+        "Negrito",
+        "Pogrubiona",
+        "Tučné",
+        "Vet",
+        "fed",
+        "tučné",
+        "đậm",
+        "Έντονα",
+        "Полужирный"
+      ],
+      "3": [
+        "Monotype:Times New Roman Bold (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman Bold",
+        "Times New Roman Fet",
+        "Times New Roman Fett",
+        "Times New Roman Félkövér",
+        "Times New Roman Gras",
+        "Times New Roman Grassetto",
+        "Times New Roman Halvfet",
+        "Times New Roman Kalın",
+        "Times New Roman Krepko",
+        "Times New Roman Lihavoitu",
+        "Times New Roman Lodia",
+        "Times New Roman Negreta",
+        "Times New Roman Negrita",
+        "Times New Roman Negrito",
+        "Times New Roman Pogrubiona",
+        "Times New Roman Tučné",
+        "Times New Roman Vet",
+        "Times New Roman fed",
+        "Times New Roman tučné",
+        "Times New Roman đậm",
+        "Times New Roman Έντονα",
+        "Times New Roman Полужирный"
+      ],
+      "5": [
+        "Version 7.05"
+      ],
+      "6": [
+        "TimesNewRomanPS-BoldMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 32,
+    "headRevision": 7.0500030517578125,
+    "glyphs": 3677,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "JSTF",
+      "meta",
+      "DSIG"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-f..etype-timesnewroman_31bf3856ad364e35_10.0.26100.1_none_da632f5801e3ddfb\\timesbi.ttf",
+    "bytes": 920012,
+    "sha256": "ffb7862e680bfa5967a4ed34d0cdd2b01417e9c698e8d0dc1fcc5302e3f26dbf",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Bold Italic",
+        "Fet Kursiv",
+        "Fett Kursiv",
+        "Félkövér dőlt",
+        "Gras Italique",
+        "Grassetto Corsivo",
+        "Halvfet Kursiv",
+        "Kalın İtalik",
+        "Krepko poševno",
+        "Lihavoitu Kursivoi",
+        "Lodi etzana",
+        "Negreta cursiva",
+        "Negrita Cursiva",
+        "Negrito Itálico",
+        "Pogrubiona kursywa",
+        "Tučná kurzíva",
+        "Vet Cursief",
+        "fed kursiv",
+        "nghiêng đậm",
+        "tučné kurzíva",
+        "Έντονα Πλάγια",
+        "Полужирный Курсив"
+      ],
+      "3": [
+        "Monotype:Times New Roman Bold Italic (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman Bold Italic",
+        "Times New Roman Fet Kursiv",
+        "Times New Roman Fett Kursiv",
+        "Times New Roman Félkövér dőlt",
+        "Times New Roman Gras Italique",
+        "Times New Roman Grassetto Corsivo",
+        "Times New Roman Halvfet Kursiv",
+        "Times New Roman Kalın İtalik",
+        "Times New Roman Krepko poševno",
+        "Times New Roman Lihavoitu Kursivoi",
+        "Times New Roman Lodi etzana",
+        "Times New Roman Negreta cursiva",
+        "Times New Roman Negrita Cursiva",
+        "Times New Roman Negrito Itálico",
+        "Times New Roman Pogrubiona kursywa",
+        "Times New Roman Tučná kurzíva",
+        "Times New Roman Vet Cursief",
+        "Times New Roman fed kursiv",
+        "Times New Roman nghiêng đậm",
+        "Times New Roman tučné kurzíva",
+        "Times New Roman Έντονα Πλάγια",
+        "Times New Roman Полужирный Курсив"
+      ],
+      "5": [
+        "Version 7.05"
+      ],
+      "6": [
+        "TimesNewRomanPS-BoldItalicMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 33,
+    "headRevision": 7.0500030517578125,
+    "glyphs": 2982,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "meta",
+      "DSIG"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-f..etype-timesnewroman_31bf3856ad364e35_10.0.26100.1_none_da632f5801e3ddfb\\timesi.ttf",
+    "bytes": 978952,
+    "sha256": "4b6d2004937d292f183af258c27d7f7f931783ad0e03d441822768dc02145ded",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Corsivo",
+        "Cursief",
+        "Cursiva",
+        "Dőlt",
+        "Etzana",
+        "Italic",
+        "Italique",
+        "Itálico",
+        "Kursiv",
+        "Kursivoitu",
+        "Kurzíva",
+        "Poševno",
+        "cursiva",
+        "kursiv",
+        "kursywa",
+        "kurzíva",
+        "nghiêng",
+        "İtalik",
+        "Πλάγια",
+        "Курсив"
+      ],
+      "3": [
+        "Monotype:Times New Roman Italic (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman Corsivo",
+        "Times New Roman Cursief",
+        "Times New Roman Cursiva",
+        "Times New Roman Dőlt",
+        "Times New Roman Etzana",
+        "Times New Roman Italic",
+        "Times New Roman Italique",
+        "Times New Roman Itálico",
+        "Times New Roman Kursiv",
+        "Times New Roman Kursivoitu",
+        "Times New Roman Kurzíva",
+        "Times New Roman Poševno",
+        "Times New Roman cursiva",
+        "Times New Roman kursiv",
+        "Times New Roman kursywa",
+        "Times New Roman kurzíva",
+        "Times New Roman nghiêng",
+        "Times New Roman İtalik",
+        "Times New Roman Πλάγια",
+        "Times New Roman Курсив"
+      ],
+      "5": [
+        "Version 7.05"
+      ],
+      "6": [
+        "TimesNewRomanPS-ItalicMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 1,
+    "headRevision": 7.0500030517578125,
+    "glyphs": 2982,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "meta",
+      "DSIG"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-f..etype-timesnewroman_31bf3856ad364e35_10.0.26100.8521_none_79288d624964556a\\times.ttf",
+    "bytes": 1190736,
+    "sha256": "931c5de5c70401d9324d5014c123802b4fb753000360ceb2f56c589403cd58c5",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Arrunta",
+        "Navadno",
+        "Normaali",
+        "Normal",
+        "Normale",
+        "Normalny",
+        "Normál",
+        "Normálne",
+        "Regular",
+        "Standaard",
+        "Standard",
+        "normal",
+        "obyčejné",
+        "thường",
+        "Κανονικά",
+        "Обычный"
+      ],
+      "3": [
+        "Monotype:Times New Roman Regular (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman"
+      ],
+      "5": [
+        "Version 7.12"
+      ],
+      "6": [
+        "TimesNewRomanPSMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 64,
+    "headRevision": 7.1199951171875,
+    "glyphs": 3678,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "JSTF",
+      "meta"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-f..etype-timesnewroman_31bf3856ad364e35_10.0.26100.8521_none_79288d624964556a\\timesbd.ttf",
+    "bytes": 1170096,
+    "sha256": "54fbe2c70af7c85a97bed0573227e3ccc4b2486012e3ca2a40c6bc77065846f5",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Bold",
+        "Fet",
+        "Fett",
+        "Félkövér",
+        "Gras",
+        "Grassetto",
+        "Halvfet",
+        "Kalın",
+        "Krepko",
+        "Lihavoitu",
+        "Lodia",
+        "Negreta",
+        "Negrita",
+        "Negrito",
+        "Pogrubiona",
+        "Tučné",
+        "Vet",
+        "fed",
+        "tučné",
+        "đậm",
+        "Έντονα",
+        "Полужирный"
+      ],
+      "3": [
+        "Monotype:Times New Roman Bold (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman Bold",
+        "Times New Roman Fet",
+        "Times New Roman Fett",
+        "Times New Roman Félkövér",
+        "Times New Roman Gras",
+        "Times New Roman Grassetto",
+        "Times New Roman Halvfet",
+        "Times New Roman Kalın",
+        "Times New Roman Krepko",
+        "Times New Roman Lihavoitu",
+        "Times New Roman Lodia",
+        "Times New Roman Negreta",
+        "Times New Roman Negrita",
+        "Times New Roman Negrito",
+        "Times New Roman Pogrubiona",
+        "Times New Roman Tučné",
+        "Times New Roman Vet",
+        "Times New Roman fed",
+        "Times New Roman tučné",
+        "Times New Roman đậm",
+        "Times New Roman Έντονα",
+        "Times New Roman Полужирный"
+      ],
+      "5": [
+        "Version 7.12"
+      ],
+      "6": [
+        "TimesNewRomanPS-BoldMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 32,
+    "headRevision": 7.1199951171875,
+    "glyphs": 3678,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "JSTF",
+      "meta"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-f..etype-timesnewroman_31bf3856ad364e35_10.0.26100.8521_none_79288d624964556a\\timesbi.ttf",
+    "bytes": 904204,
+    "sha256": "3a29d114cb5229e8dbda5bef6c69be4a210a13b7277de4d66e9fc86963226f6c",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Bold Italic",
+        "Fet Kursiv",
+        "Fett Kursiv",
+        "Félkövér dőlt",
+        "Gras Italique",
+        "Grassetto Corsivo",
+        "Halvfet Kursiv",
+        "Kalın İtalik",
+        "Krepko poševno",
+        "Lihavoitu Kursivoi",
+        "Lodi etzana",
+        "Negreta cursiva",
+        "Negrita Cursiva",
+        "Negrito Itálico",
+        "Pogrubiona kursywa",
+        "Tučná kurzíva",
+        "Vet Cursief",
+        "fed kursiv",
+        "nghiêng đậm",
+        "tučné kurzíva",
+        "Έντονα Πλάγια",
+        "Полужирный Курсив"
+      ],
+      "3": [
+        "Monotype:Times New Roman Bold Italic (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman Bold Italic",
+        "Times New Roman Fet Kursiv",
+        "Times New Roman Fett Kursiv",
+        "Times New Roman Félkövér dőlt",
+        "Times New Roman Gras Italique",
+        "Times New Roman Grassetto Corsivo",
+        "Times New Roman Halvfet Kursiv",
+        "Times New Roman Kalın İtalik",
+        "Times New Roman Krepko poševno",
+        "Times New Roman Lihavoitu Kursivoi",
+        "Times New Roman Lodi etzana",
+        "Times New Roman Negreta cursiva",
+        "Times New Roman Negrita Cursiva",
+        "Times New Roman Negrito Itálico",
+        "Times New Roman Pogrubiona kursywa",
+        "Times New Roman Tučná kurzíva",
+        "Times New Roman Vet Cursief",
+        "Times New Roman fed kursiv",
+        "Times New Roman nghiêng đậm",
+        "Times New Roman tučné kurzíva",
+        "Times New Roman Έντονα Πλάγια",
+        "Times New Roman Полужирный Курсив"
+      ],
+      "5": [
+        "Version 7.12"
+      ],
+      "6": [
+        "TimesNewRomanPS-BoldItalicMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 33,
+    "headRevision": 7.1199951171875,
+    "glyphs": 2983,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "meta"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-f..etype-timesnewroman_31bf3856ad364e35_10.0.26100.8521_none_79288d624964556a\\timesi.ttf",
+    "bytes": 962864,
+    "sha256": "e7f7a88b65188328aea58670f955022e23c712f55679524729da1e4e03c49d88",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Corsivo",
+        "Cursief",
+        "Cursiva",
+        "Dőlt",
+        "Etzana",
+        "Italic",
+        "Italique",
+        "Itálico",
+        "Kursiv",
+        "Kursivoitu",
+        "Kurzíva",
+        "Poševno",
+        "cursiva",
+        "kursiv",
+        "kursywa",
+        "kurzíva",
+        "nghiêng",
+        "İtalik",
+        "Πλάγια",
+        "Курсив"
+      ],
+      "3": [
+        "Monotype:Times New Roman Italic (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman Corsivo",
+        "Times New Roman Cursief",
+        "Times New Roman Cursiva",
+        "Times New Roman Dőlt",
+        "Times New Roman Etzana",
+        "Times New Roman Italic",
+        "Times New Roman Italique",
+        "Times New Roman Itálico",
+        "Times New Roman Kursiv",
+        "Times New Roman Kursivoitu",
+        "Times New Roman Kurzíva",
+        "Times New Roman Poševno",
+        "Times New Roman cursiva",
+        "Times New Roman kursiv",
+        "Times New Roman kursywa",
+        "Times New Roman kurzíva",
+        "Times New Roman nghiêng",
+        "Times New Roman İtalik",
+        "Times New Roman Πλάγια",
+        "Times New Roman Курсив"
+      ],
+      "5": [
+        "Version 7.12"
+      ],
+      "6": [
+        "TimesNewRomanPS-ItalicMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 1,
+    "headRevision": 7.1199951171875,
+    "glyphs": 2983,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "meta"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-f..etype-timesnewroman_31bf3856ad364e35_10.0.26100.9818_none_79067fc2497e4074\\times.ttf",
+    "bytes": 1190952,
+    "sha256": "0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Arrunta",
+        "Navadno",
+        "Normaali",
+        "Normal",
+        "Normale",
+        "Normalny",
+        "Normál",
+        "Normálne",
+        "Regular",
+        "Standaard",
+        "Standard",
+        "normal",
+        "obyčejné",
+        "thường",
+        "Κανονικά",
+        "Обычный"
+      ],
+      "3": [
+        "Monotype:Times New Roman Regular (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman"
+      ],
+      "5": [
+        "Version 7.13"
+      ],
+      "6": [
+        "TimesNewRomanPSMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 64,
+    "headRevision": 7.1300048828125,
+    "glyphs": 3680,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "JSTF",
+      "meta"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-f..etype-timesnewroman_31bf3856ad364e35_10.0.26100.9818_none_79067fc2497e4074\\timesbd.ttf",
+    "bytes": 1170312,
+    "sha256": "cb8f85dedb0ab01792baad20da28d26773485ac9c21e112bb5c511a8b2001eee",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Bold",
+        "Fet",
+        "Fett",
+        "Félkövér",
+        "Gras",
+        "Grassetto",
+        "Halvfet",
+        "Kalın",
+        "Krepko",
+        "Lihavoitu",
+        "Lodia",
+        "Negreta",
+        "Negrita",
+        "Negrito",
+        "Pogrubiona",
+        "Tučné",
+        "Vet",
+        "fed",
+        "tučné",
+        "đậm",
+        "Έντονα",
+        "Полужирный"
+      ],
+      "3": [
+        "Monotype:Times New Roman Bold (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman Bold",
+        "Times New Roman Fet",
+        "Times New Roman Fett",
+        "Times New Roman Félkövér",
+        "Times New Roman Gras",
+        "Times New Roman Grassetto",
+        "Times New Roman Halvfet",
+        "Times New Roman Kalın",
+        "Times New Roman Krepko",
+        "Times New Roman Lihavoitu",
+        "Times New Roman Lodia",
+        "Times New Roman Negreta",
+        "Times New Roman Negrita",
+        "Times New Roman Negrito",
+        "Times New Roman Pogrubiona",
+        "Times New Roman Tučné",
+        "Times New Roman Vet",
+        "Times New Roman fed",
+        "Times New Roman tučné",
+        "Times New Roman đậm",
+        "Times New Roman Έντονα",
+        "Times New Roman Полужирный"
+      ],
+      "5": [
+        "Version 7.13"
+      ],
+      "6": [
+        "TimesNewRomanPS-BoldMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 32,
+    "headRevision": 7.1300048828125,
+    "glyphs": 3680,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "JSTF",
+      "meta"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-f..etype-timesnewroman_31bf3856ad364e35_10.0.26100.9818_none_79067fc2497e4074\\timesbi.ttf",
+    "bytes": 904428,
+    "sha256": "5d78b5c66ac8e9c3fc94bd4ead792e1127f5f3faa29f768ff9b599339afe95bf",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Bold Italic",
+        "Fet Kursiv",
+        "Fett Kursiv",
+        "Félkövér dőlt",
+        "Gras Italique",
+        "Grassetto Corsivo",
+        "Halvfet Kursiv",
+        "Kalın İtalik",
+        "Krepko poševno",
+        "Lihavoitu Kursivoi",
+        "Lodi etzana",
+        "Negreta cursiva",
+        "Negrita Cursiva",
+        "Negrito Itálico",
+        "Pogrubiona kursywa",
+        "Tučná kurzíva",
+        "Vet Cursief",
+        "fed kursiv",
+        "nghiêng đậm",
+        "tučné kurzíva",
+        "Έντονα Πλάγια",
+        "Полужирный Курсив"
+      ],
+      "3": [
+        "Monotype:Times New Roman Bold Italic (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman Bold Italic",
+        "Times New Roman Fet Kursiv",
+        "Times New Roman Fett Kursiv",
+        "Times New Roman Félkövér dőlt",
+        "Times New Roman Gras Italique",
+        "Times New Roman Grassetto Corsivo",
+        "Times New Roman Halvfet Kursiv",
+        "Times New Roman Kalın İtalik",
+        "Times New Roman Krepko poševno",
+        "Times New Roman Lihavoitu Kursivoi",
+        "Times New Roman Lodi etzana",
+        "Times New Roman Negreta cursiva",
+        "Times New Roman Negrita Cursiva",
+        "Times New Roman Negrito Itálico",
+        "Times New Roman Pogrubiona kursywa",
+        "Times New Roman Tučná kurzíva",
+        "Times New Roman Vet Cursief",
+        "Times New Roman fed kursiv",
+        "Times New Roman nghiêng đậm",
+        "Times New Roman tučné kurzíva",
+        "Times New Roman Έντονα Πλάγια",
+        "Times New Roman Полужирный Курсив"
+      ],
+      "5": [
+        "Version 7.13"
+      ],
+      "6": [
+        "TimesNewRomanPS-BoldItalicMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 33,
+    "headRevision": 7.1300048828125,
+    "glyphs": 2985,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "meta"
+    ],
+    "table_errors": {}
+  },
+  {
+    "path": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-f..etype-timesnewroman_31bf3856ad364e35_10.0.26100.9818_none_79067fc2497e4074\\timesi.ttf",
+    "bytes": 963084,
+    "sha256": "11e6aae7436a5f2442eada66493d1767c78dde02acedc0afa6e7d0afeb0f3a14",
+    "names": {
+      "1": [
+        "Times New Roman"
+      ],
+      "2": [
+        "Corsivo",
+        "Cursief",
+        "Cursiva",
+        "Dőlt",
+        "Etzana",
+        "Italic",
+        "Italique",
+        "Itálico",
+        "Kursiv",
+        "Kursivoitu",
+        "Kurzíva",
+        "Poševno",
+        "cursiva",
+        "kursiv",
+        "kursywa",
+        "kurzíva",
+        "nghiêng",
+        "İtalik",
+        "Πλάγια",
+        "Курсив"
+      ],
+      "3": [
+        "Monotype:Times New Roman Italic (Microsoft)"
+      ],
+      "4": [
+        "Times New Roman Corsivo",
+        "Times New Roman Cursief",
+        "Times New Roman Cursiva",
+        "Times New Roman Dőlt",
+        "Times New Roman Etzana",
+        "Times New Roman Italic",
+        "Times New Roman Italique",
+        "Times New Roman Itálico",
+        "Times New Roman Kursiv",
+        "Times New Roman Kursivoitu",
+        "Times New Roman Kurzíva",
+        "Times New Roman Poševno",
+        "Times New Roman cursiva",
+        "Times New Roman kursiv",
+        "Times New Roman kursywa",
+        "Times New Roman kurzíva",
+        "Times New Roman nghiêng",
+        "Times New Roman İtalik",
+        "Times New Roman Πλάγια",
+        "Times New Roman Курсив"
+      ],
+      "5": [
+        "Version 7.13"
+      ],
+      "6": [
+        "TimesNewRomanPS-ItalicMT"
+      ],
+      "8": [
+        "The Monotype Corporation"
+      ],
+      "13": [
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\n\r\nThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\n\r\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.\r\rThe following license, based on the MIT license (http://en.wikipedia.org/wiki/MIT_License), applies to the OpenType Layout logic for Biblical Hebrew “Layout Logic” as jointly developed by Ralph Hancock and John Hudson. \r\rPermission is hereby granted, free of charge, to any person obtaining a copy of the OpenType Layout logic for Biblical Hebrew and associated documentation files (the “Layout Logic Software”), to deal in the Layout Logic Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Layout Logic Software, and to permit persons to whom the Layout Logic Software is furnished to do so, subject to the following conditions:\r\rThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Layout Logic Software.\r\rTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      ]
+    },
+    "fsType": 8,
+    "fsSelection": 1,
+    "headRevision": 7.1300048828125,
+    "glyphs": 2985,
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "LTSH",
+      "VDMX",
+      "hdmx",
+      "cmap",
+      "fpgm",
+      "prep",
+      "cvt ",
+      "loca",
+      "glyf",
+      "kern",
+      "name",
+      "post",
+      "gasp",
+      "PCLT",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "meta"
+    ],
+    "table_errors": {}
+  }
+]

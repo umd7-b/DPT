@@ -1,0 +1,789 @@
+{
+  "input_docx": "D:\\TuNam4\\portrait-retrieval\\reports\\BAO_CAO_BTL_HE_CSDL_DA_PHUONG_TIEN_FULL.docx",
+  "input_docx_sha256": "0f7df60e056bc225fef39c81fa237b80da7452a0b37f06d28cbe0c3d548fecd5",
+  "input_pdf": "D:\\TuNam4\\portrait-retrieval\\reports\\_build\\lo_first\\BAO_CAO_BTL_HE_CSDL_DA_PHUONG_TIEN_FULL.pdf",
+  "input_pdf_sha256": "26f554882156d7e334c000374d54069c653a9e398463521b60e47962bfcc3463",
+  "pdf_pages": 60,
+  "pdf_outline_entries": 59,
+  "toc_entries": 59,
+  "mismatch_count": 6,
+  "changed_fields": 6,
+  "all_entries_resolved": true,
+  "only_cached_toc_pageref_digit_bytes_changed": true,
+  "source_sections": 1,
+  "source_page_number_starts": [
+    "1"
+  ],
+  "mappings": [
+    {
+      "title": "YÊU CẦU ĐỀ BÀI",
+      "bookmark": "_Toc246534991",
+      "old_page": 4,
+      "new_page": 4,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        16072,
+        16073
+      ]
+    },
+    {
+      "title": "PHẦN 1: XÂY DỰNG BỘ DỮ LIỆU",
+      "bookmark": "_Toc246534992",
+      "old_page": 5,
+      "new_page": 5,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        17280,
+        17281
+      ]
+    },
+    {
+      "title": "1.1. Mô tả dữ liệu",
+      "bookmark": "_Toc246534993",
+      "old_page": 5,
+      "new_page": 5,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        18475,
+        18476
+      ]
+    },
+    {
+      "title": "1.2. Tiêu chí lựa chọn",
+      "bookmark": "_Toc246534994",
+      "old_page": 6,
+      "new_page": 6,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        19673,
+        19674
+      ]
+    },
+    {
+      "title": "1.3. Tiền xử lý và chuẩn hóa ảnh",
+      "bookmark": "_Toc246534995",
+      "old_page": 6,
+      "new_page": 6,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        20886,
+        20887
+      ]
+    },
+    {
+      "title": "1.4. Đặc điểm giống và khác nhau của các chân dung",
+      "bookmark": "_Toc246534996",
+      "old_page": 7,
+      "new_page": 7,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        22120,
+        22121
+      ]
+    },
+    {
+      "title": "1.4.1. Đặc điểm giống nhau",
+      "bookmark": "_Toc246534997",
+      "old_page": 7,
+      "new_page": 7,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        23324,
+        23325
+      ]
+    },
+    {
+      "title": "1.4.2. Đặc điểm khác nhau",
+      "bookmark": "_Toc246534998",
+      "old_page": 7,
+      "new_page": 7,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        24526,
+        24527
+      ]
+    },
+    {
+      "title": "PHẦN 2: XÂY DỰNG BỘ THUỘC TÍNH",
+      "bookmark": "_Toc246534999",
+      "old_page": 8,
+      "new_page": 8,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        25736,
+        25737
+      ]
+    },
+    {
+      "title": "2.1. Nguyên tắc xây dựng bộ thuộc tính",
+      "bookmark": "_Toc246535000",
+      "old_page": 8,
+      "new_page": 8,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        26955,
+        26956
+      ]
+    },
+    {
+      "title": "2.2. Bộ thuộc tính A: Đặc trưng hình học khuôn mặt (150 chiều)",
+      "bookmark": "_Toc246535001",
+      "old_page": 9,
+      "new_page": 9,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        28204,
+        28205
+      ]
+    },
+    {
+      "title": "2.2.1. Định nghĩa",
+      "bookmark": "_Toc246535002",
+      "old_page": 9,
+      "new_page": 9,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        29395,
+        29396
+      ]
+    },
+    {
+      "title": "2.2.2. Quy trình trích xuất",
+      "bookmark": "_Toc246535003",
+      "old_page": 9,
+      "new_page": 9,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        30596,
+        30597
+      ]
+    },
+    {
+      "title": "2.2.3. Thành phần của bộ A",
+      "bookmark": "_Toc246535004",
+      "old_page": 10,
+      "new_page": 10,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        31799,
+        31801
+      ]
+    },
+    {
+      "title": "2.2.4. Lý do lựa chọn",
+      "bookmark": "_Toc246535005",
+      "old_page": 11,
+      "new_page": 12,
+      "changed": true,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        32996,
+        32998
+      ]
+    },
+    {
+      "title": "2.2.5. Giá trị thông tin",
+      "bookmark": "_Toc246535006",
+      "old_page": 12,
+      "new_page": 12,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        34195,
+        34197
+      ]
+    },
+    {
+      "title": "2.3. Bộ thuộc tính B: Đặc trưng hình ảnh (144 chiều)",
+      "bookmark": "_Toc246535007",
+      "old_page": 12,
+      "new_page": 12,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        35432,
+        35434
+      ]
+    },
+    {
+      "title": "2.3.1. B1 - Histogram màu HSV của vùng da và tóc (96 chiều)",
+      "bookmark": "_Toc246535008",
+      "old_page": 13,
+      "new_page": 13,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        36670,
+        36672
+      ]
+    },
+    {
+      "title": "2.3.2. B2 - Mô-men màu CIE-Lab (12 chiều mỗi vùng)",
+      "bookmark": "_Toc246535009",
+      "old_page": 13,
+      "new_page": 14,
+      "changed": true,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        37898,
+        37900
+      ]
+    },
+    {
+      "title": "2.3.3. B3 - Thống kê Hue vòng (12 chiều mỗi vùng)",
+      "bookmark": "_Toc246535010",
+      "old_page": 14,
+      "new_page": 14,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        39127,
+        39129
+      ]
+    },
+    {
+      "title": "2.4. Bộ thuộc tính C: Đặc trưng kết cấu và cấu trúc biên khuôn mặt (560 chiều)",
+      "bookmark": "_Toc246535011",
+      "old_page": 14,
+      "new_page": 14,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        40399,
+        40401
+      ]
+    },
+    {
+      "title": "2.4.1. Định nghĩa",
+      "bookmark": "_Toc246535012",
+      "old_page": 14,
+      "new_page": 14,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        41591,
+        41593
+      ]
+    },
+    {
+      "title": "2.4.2. Quy trình trích xuất",
+      "bookmark": "_Toc246535013",
+      "old_page": 14,
+      "new_page": 15,
+      "changed": true,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        42793,
+        42795
+      ]
+    },
+    {
+      "title": "2.4.3. Thành phần của bộ C",
+      "bookmark": "_Toc246535014",
+      "old_page": 15,
+      "new_page": 16,
+      "changed": true,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        43997,
+        43999
+      ]
+    },
+    {
+      "title": "2.4.4. Lý do lựa chọn",
+      "bookmark": "_Toc246535015",
+      "old_page": 16,
+      "new_page": 16,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        45194,
+        45196
+      ]
+    },
+    {
+      "title": "2.4.5. Giá trị thông tin",
+      "bookmark": "_Toc246535016",
+      "old_page": 16,
+      "new_page": 17,
+      "changed": true,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        46393,
+        46395
+      ]
+    },
+    {
+      "title": "2.5. Kết hợp, chuẩn hóa và tổng hợp bộ thuộc tính",
+      "bookmark": "_Toc246535017",
+      "old_page": 17,
+      "new_page": 17,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        47630,
+        47632
+      ]
+    },
+    {
+      "title": "2.5.1. Vector đặc trưng của một ảnh",
+      "bookmark": "_Toc246535018",
+      "old_page": 17,
+      "new_page": 17,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        48846,
+        48848
+      ]
+    },
+    {
+      "title": "2.5.2. Chuẩn hóa",
+      "bookmark": "_Toc246535019",
+      "old_page": 18,
+      "new_page": 18,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        50036,
+        50038
+      ]
+    },
+    {
+      "title": "2.5.3. Kết hợp độ đo tương đồng",
+      "bookmark": "_Toc246535020",
+      "old_page": 18,
+      "new_page": 19,
+      "changed": true,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        51251,
+        51253
+      ]
+    },
+    {
+      "title": "2.5.4. Kết luận",
+      "bookmark": "_Toc246535021",
+      "old_page": 19,
+      "new_page": 19,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        52441,
+        52443
+      ]
+    },
+    {
+      "title": "PHẦN 3: TRIỂN KHAI TRÍCH XUẤT ĐẶC TRƯNG VÀ XÂY DỰNG CƠ SỞ DỮ LIỆU",
+      "bookmark": "_Toc246535022",
+      "old_page": 20,
+      "new_page": 20,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        53699,
+        53701
+      ]
+    },
+    {
+      "title": "3.1. Môi trường và công nghệ triển khai",
+      "bookmark": "_Toc246535023",
+      "old_page": 20,
+      "new_page": 20,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        54919,
+        54921
+      ]
+    },
+    {
+      "title": "3.2. Kiến trúc tổng thể hệ thống trích xuất",
+      "bookmark": "_Toc246535024",
+      "old_page": 21,
+      "new_page": 21,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        56147,
+        56149
+      ]
+    },
+    {
+      "title": "3.3. Triển khai Bộ A — 150 chiều",
+      "bookmark": "_Toc246535025",
+      "old_page": 22,
+      "new_page": 22,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        57358,
+        57360
+      ]
+    },
+    {
+      "title": "3.4. Triển khai Bộ B — 144 chiều",
+      "bookmark": "_Toc246535026",
+      "old_page": 24,
+      "new_page": 24,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        58569,
+        58571
+      ]
+    },
+    {
+      "title": "3.5. Triển khai Bộ C1 — LBP 236 chiều",
+      "bookmark": "_Toc246535027",
+      "old_page": 25,
+      "new_page": 25,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        59785,
+        59787
+      ]
+    },
+    {
+      "title": "3.6. Triển khai Bộ C2 — Root-HOG 324 chiều",
+      "bookmark": "_Toc246535028",
+      "old_page": 27,
+      "new_page": 27,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        61006,
+        61008
+      ]
+    },
+    {
+      "title": "3.7. Kết quả trích xuất đặc trưng toàn kho",
+      "bookmark": "_Toc246535029",
+      "old_page": 30,
+      "new_page": 30,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        62231,
+        62233
+      ]
+    },
+    {
+      "title": "3.8. Thiết kế cơ sở dữ liệu",
+      "bookmark": "_Toc246535030",
+      "old_page": 30,
+      "new_page": 30,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        63440,
+        63442
+      ]
+    },
+    {
+      "title": "3.9. Quy trình nhập và quản trị dữ liệu",
+      "bookmark": "_Toc246535031",
+      "old_page": 36,
+      "new_page": 36,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        64662,
+        64664
+      ]
+    },
+    {
+      "title": "3.10. Kiểm thử cơ sở dữ liệu",
+      "bookmark": "_Toc246535032",
+      "old_page": 37,
+      "new_page": 37,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        65872,
+        65874
+      ]
+    },
+    {
+      "title": "PHẦN 4: XÂY DỰNG HỆ THỐNG TÌM KIẾM ẢNH TƯƠNG ĐỒNG VÀ ĐÁNH GIÁ KẾT QUẢ",
+      "bookmark": "_Toc246535033",
+      "old_page": 39,
+      "new_page": 39,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        67139,
+        67141
+      ]
+    },
+    {
+      "title": "4.1. Mục tiêu và yêu cầu hệ thống",
+      "bookmark": "_Toc246535034",
+      "old_page": 39,
+      "new_page": 39,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        68354,
+        68356
+      ]
+    },
+    {
+      "title": "4.2. Sơ đồ khối và dữ liệu vào/ra của hệ thống — yêu cầu 4a",
+      "bookmark": "_Toc246535035",
+      "old_page": 39,
+      "new_page": 39,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        69607,
+        69609
+      ]
+    },
+    {
+      "title": "4.3. Tính toán độ tương đồng",
+      "bookmark": "_Toc246535036",
+      "old_page": 43,
+      "new_page": 43,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        70816,
+        70818
+      ]
+    },
+    {
+      "title": "4.4. Ví dụ tính toán trung gian — đáp ứng yêu cầu 4b",
+      "bookmark": "_Toc246535037",
+      "old_page": 44,
+      "new_page": 44,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        72053,
+        72055
+      ]
+    },
+    {
+      "title": "4.5. Minh họa năm phương pháp truy vấn",
+      "bookmark": "_Toc246535038",
+      "old_page": 46,
+      "new_page": 46,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        73270,
+        73272
+      ]
+    },
+    {
+      "title": "4.6. Truy vấn bằng ảnh import từ bên ngoài gallery",
+      "bookmark": "_Toc246535039",
+      "old_page": 48,
+      "new_page": 48,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        74501,
+        74503
+      ]
+    },
+    {
+      "title": "4.7. Kết quả kiểm thử hệ thống",
+      "bookmark": "_Toc246535040",
+      "old_page": 52,
+      "new_page": 52,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        75714,
+        75716
+      ]
+    },
+    {
+      "title": "4.8. Đánh giá kết quả — yêu cầu 4c",
+      "bookmark": "_Toc246535041",
+      "old_page": 54,
+      "new_page": 54,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        76931,
+        76933
+      ]
+    },
+    {
+      "title": "4.8.1. Tính đúng đắn và tính nhất quán",
+      "bookmark": "_Toc246535042",
+      "old_page": 54,
+      "new_page": 54,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        78151,
+        78153
+      ]
+    },
+    {
+      "title": "4.8.2. Độ bao phủ dữ liệu và xử lý thiếu đặc trưng",
+      "bookmark": "_Toc246535043",
+      "old_page": 54,
+      "new_page": 54,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        79391,
+        79393
+      ]
+    },
+    {
+      "title": "4.8.3. Kết quả truy hồi và vai trò từng bộ đặc trưng",
+      "bookmark": "_Toc246535044",
+      "old_page": 54,
+      "new_page": 54,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        80630,
+        80632
+      ]
+    },
+    {
+      "title": "4.8.4. Hiệu năng và phạm vi phép đo",
+      "bookmark": "_Toc246535045",
+      "old_page": 55,
+      "new_page": 55,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        81844,
+        81846
+      ]
+    },
+    {
+      "title": "4.8.5. Hạn chế hiện tại và các điểm cần xác minh",
+      "bookmark": "_Toc246535046",
+      "old_page": 56,
+      "new_page": 56,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        83079,
+        83081
+      ]
+    },
+    {
+      "title": "4.8.6. Hướng phát triển",
+      "bookmark": "_Toc246535047",
+      "old_page": 57,
+      "new_page": 57,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        84279,
+        84281
+      ]
+    },
+    {
+      "title": "4.9. Kết luận",
+      "bookmark": "_Toc246535048",
+      "old_page": 57,
+      "new_page": 57,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        85467,
+        85469
+      ]
+    },
+    {
+      "title": "TÀI LIỆU THAM KHẢO",
+      "bookmark": "_Toc246535049",
+      "old_page": 59,
+      "new_page": 59,
+      "changed": false,
+      "match_source": "PDF outline exact normalized title + page text confirmation",
+      "heading_text_confirmed_on_page": true,
+      "xml_digit_byte_span": [
+        86661,
+        86663
+      ]
+    }
+  ],
+  "plan_only": true,
+  "output_docx": null,
+  "other_zip_members_byte_exact": null
+}
